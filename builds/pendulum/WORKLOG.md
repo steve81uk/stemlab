@@ -25,3 +25,5 @@ Horizontal 36 mm sensor, level optical axis. Nominal two-metre silhouette. Push,
 | Medium | 35 | 2.55 | 78% |
 | Wide | 24 | 4.55 | 44% |
 | Extreme wide | 18 | 4.75 | 42% |
+
+Run python -m scripts.rebuild to reproduce the two jobs. Reuse the original measured envelope arrays and stem paths, never the old lyric markers.

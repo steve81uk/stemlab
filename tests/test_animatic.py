@@ -42,3 +42,10 @@ class Tools(unittest.TestCase):
                         self.assertGreater(c['aim_z']+h/2, 1.92)
                         if 'wide' in kind:
                             self.assertTrue(.4 <= 2/h <= .5)
+
+    def test_portrait_job(self):
+        portrait, landscape = (json.loads((PACK / p).read_text()) for p in ('portrait_job.json', 'blender_job.json'))
+        self.assertEqual(portrait['resolution'], [1080, 1920])
+        for a,b in zip(portrait['scenes'], landscape['scenes'], strict=True):
+            self.assertAlmostEqual(a['focal'] / b['focal'], 256/81)
+            self.assertEqual(a['frame_height'], b['frame_height'])
