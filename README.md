@@ -45,8 +45,34 @@ uvicorn app.main:app --reload
 
 FFmpeg and libsndfile must be installed on your system.
 
+## Mutation Deck API
+
+After separating a track, create deterministic alternate arrangements from its stems:
+
+```bash
+curl -X POST http://localhost:8000/api/mutate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "job_id": "YOUR_JOB_ID",
+    "count": 4,
+    "grid_beats": 2,
+    "strength": 45,
+    "locked": ["vocals"]
+  }'
+```
+
+- `count`: number of variations, 1–8.
+- `grid_beats`: slice length in beats, 1–8.
+- `strength`: how aggressively slices are reordered and processed, 0–100.
+- `locked`: stem names to leave untouched.
+- `seed`: optional integer. Reuse it to reproduce the same variations.
+
+Each result includes a WAV URL and a recipe containing the exact segment order and seed. A strength of `0` produces an unchanged render.
+
 ## Roadmap
 
+- Mutation Deck browser UI with variation contact sheet.
+- Effect cards: reverse, stutter, gate, filter and drive.
 - Project library and saved mixes.
 - Stem export with gain settings.
 - Beat grid and synced region editing.

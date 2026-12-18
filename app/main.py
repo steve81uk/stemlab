@@ -10,6 +10,9 @@ import numpy as np
 import soundfile as sf
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from app.mutation import new_seed, render_variation
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path(os.getenv("STEMLAB_DATA", BASE_DIR.parent / "data")).resolve()
@@ -23,7 +26,16 @@ MODEL = "htdemucs_6s"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-app = FastAPI(title="StemLab", version="0.1.0")
+app = FastAPI(title="StemLab", version="0.2.0")
+
+
+class MutationRequest(BaseModel):
+    job_id: str
+    count: int = Field(default=4, ge=1, le=8)
+    grid_beats: int = Field(default=2, ge=1, le=8)
+    strength: int = Field(default=45, ge=0, le=100)
+    seed: int | None = None
+    locked: list[str] = Field(default_factory=list)
 
 
 def analyse(path: Path) -> dict:
@@ -98,6 +110,69 @@ async def separate(file: UploadFile = File(...)) -> dict:
         "key": info["key"],
         "duration": info["duration"],
         "stems": stems,
+    }
+
+
+@app.post("/api/mutate")
+def mutate(request: MutationRequest) -> dict:
+    job_dir = OUTPUT_DIR / request.job_id
+    if not job_dir.exists():
+        raise HTTPException(404, "Project not found")
+
+    vocals = sorted(job_dir.rglob("vocals.wav"))
+    if not vocals:
+        raise HTTPException(404, "No separated stems found for this project")
+    track_dir = vocals[0].parent
+    stems = sorted((path.stem.lower(), path) for path in track_dir.glob("*.wav"))
+    if not stems:
+        raise HTTPException(404, "No WAV stems found")
+
+    first = sf.info(str(stems[0][1]))
+    total_frames = int(first.frames)
+    samplerate = int(first.samplerate)
+    bpm = 120.0
+    uploads = sorted(UPLOAD_DIR.glob(f"{request.job_id}.*"))
+    if uploads:
+        bpm = float(analyse(uploads[0])["bpm"] or 120.0)
+
+    base_seed = request.seed if request.seed is not None else new_seed()
+    locked = {name.lower() for name in request.locked}
+    variation_dir = job_dir / "variations"
+    variations = []
+
+    for index in range(request.count):
+        seed = (base_seed + index) & 0xFFFFFFFF
+        variation_id = f"{seed:08x}"
+        target = variation_dir / f"{variation_id}.wav"
+        recipe = render_variation(
+            stems=stems,
+            bpm=bpm,
+            total_frames=total_frames,
+            samplerate=samplerate,
+            grid_beats=request.grid_beats,
+            strength=request.strength,
+            seed=seed,
+            locked=locked,
+            output=target,
+        )
+        rel = target.relative_to(DATA_DIR).as_posix()
+        variations.append(
+            {
+                "id": variation_id,
+                "seed": seed,
+                "url": f"/media/{rel}",
+                "duration": recipe["duration"],
+                "recipe": recipe,
+            }
+        )
+
+    return {
+        "job_id": request.job_id,
+        "bpm": round(float(bpm), 1),
+        "grid_beats": request.grid_beats,
+        "strength": request.strength,
+        "locked": sorted(locked),
+        "variations": variations,
     }
 
 
