@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "project_id": "dda8ccb6e39945398b39aeb3ba4b076b",
+  "theme": "The Royal Practice Exam. A metronome fines Wolfgang one tick for every imperfection. When the room runs out of wall, he offers it a chair.",
+  "emotional_arc": [
+    "inspection",
+    "defiance",
+    "embarrassment",
+    "duet"
+  ],
+  "visual_motifs": [
+    "brass crown",
+    "paper tally",
+    "folding chair",
+    "one crooked floorboard"
+  ],
+  "palette": [
+    "petrol blue",
+    "bone white",
+    "tarnished gold",
+    "late amber"
+  ],
+  "characters": [
+    {
+      "name": "Wolfgang",
+      "description": "Hyperreal grey wolf, dark tailored coat, blue tie. His left ear gives away what his face refuses to."
+    },
+    {
+      "name": "His Tickness",
+      "description": "Walnut metronome with a tiny crown balanced on the sliding weight. Terrified of missing a beat."
+    }
+  ],
+  "locations": [
+    "Windowless practice room with upright piano and two folding chairs"
+  ],
+  "camera_language": "Square to the wall until the rap breaks the axis. Let the final camera sway with both players.",
+  "rules": [
+    "Dark comedy, no gore",
+    "Hold the pulse at 138 in 4/4. Change grouping through gestures.",
+    "Keep crown and eyes near centre for portrait crops.",
+    "Hard black at 226 seconds. Exclude the remaining fade."
+  ]
+}

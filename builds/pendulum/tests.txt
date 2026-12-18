@@ -1,0 +1,32 @@
+test_blender (unittest.loader._FailedTest.test_blender) ... ERROR
+test_adapter_output_is_valid (test_pipeline.CompositionTests.test_adapter_output_is_valid) ... ok
+test_overlap_in_sequential_layer_is_caught (test_pipeline.CompositionTests.test_overlap_in_sequential_layer_is_caught) ... ok
+test_srt_and_vtt (test_pipeline.ExportTests.test_srt_and_vtt) ... ok
+test_built_lyrics_pass_validation (test_pipeline.LyricsTests.test_built_lyrics_pass_validation) ... ok
+test_grouping_splits_on_sentence_and_gap (test_pipeline.LyricsTests.test_grouping_splits_on_sentence_and_gap) ... ok
+test_missing_timestamps_are_filled_not_dropped (test_pipeline.LyricsTests.test_missing_timestamps_are_filled_not_dropped) ... ok
+test_ids_unique_and_fields_present (test_pipeline.RegistryTests.test_ids_unique_and_fields_present) ... ok
+test_install_is_dry_run_without_approval (test_pipeline.RegistryTests.test_install_is_dry_run_without_approval) ... ok
+test_plan_rejects_unknown_and_flags_consent (test_pipeline.RegistryTests.test_plan_rejects_unknown_and_flags_consent) ... ok
+test_style_tools_exist_in_registry (test_pipeline.RegistryTests.test_style_tools_exist_in_registry) ... ok
+test_unsafe_package_name_blocked (test_pipeline.RegistryTests.test_unsafe_package_name_blocked) ... ok
+
+======================================================================
+ERROR: test_blender (unittest.loader._FailedTest.test_blender)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_blender
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/stemlab/tests/test_blender.py", line 10, in <module>
+    import soundfile as sf
+ModuleNotFoundError: No module named 'soundfile'
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.148s
+
+FAILED (errors=1)

@@ -1,0 +1,1893 @@
+{
+  "schema_version": "1.0",
+  "composition_id": "comp_main",
+  "project_id": "dda8ccb6e39945398b39aeb3ba4b076b",
+  "style_id": "hyperreal-film",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "duration": 226.0,
+  "layers": [
+    {
+      "id": "titles",
+      "name": "Titles",
+      "mode": "ABSOLUTE",
+      "clips": [
+        {
+          "clip_id": "title_001",
+          "kind": "text",
+          "timeline_range": [
+            0.0,
+            3.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {},
+          "text": "The Pendulum Leans"
+        }
+      ]
+    },
+    {
+      "id": "lyrics",
+      "name": "Lyrics",
+      "mode": "ABSOLUTE",
+      "clips": [
+        {
+          "clip_id": "clip_L001",
+          "kind": "text",
+          "timeline_range": [
+            16.82,
+            17.48
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L001"
+          },
+          "text": "It moved again."
+        },
+        {
+          "clip_id": "clip_L002",
+          "kind": "text",
+          "timeline_range": [
+            19.442,
+            20.922
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L002"
+          },
+          "text": "It moved again."
+        },
+        {
+          "clip_id": "clip_L003",
+          "kind": "text",
+          "timeline_range": [
+            23.784,
+            24.525
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L003"
+          },
+          "text": "It moved again."
+        },
+        {
+          "clip_id": "clip_L004",
+          "kind": "text",
+          "timeline_range": [
+            27.806,
+            29.667
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L004"
+          },
+          "text": "Wolfgang walks into the practice room."
+        },
+        {
+          "clip_id": "clip_L005",
+          "kind": "text",
+          "timeline_range": [
+            30.668,
+            33.33
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L005"
+          },
+          "text": "The metronome is wearing tiny crown."
+        },
+        {
+          "clip_id": "clip_L006",
+          "kind": "text",
+          "timeline_range": [
+            33.73,
+            36.031
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L006"
+          },
+          "text": "He says, keep it steady, keep it low."
+        },
+        {
+          "clip_id": "clip_L007",
+          "kind": "text",
+          "timeline_range": [
+            36.131,
+            40.634
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L007"
+          },
+          "text": "It smirks and it winds itself down."
+        },
+        {
+          "clip_id": "clip_L008",
+          "kind": "text",
+          "timeline_range": [
+            40.694,
+            42.395
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L008"
+          },
+          "text": "He nods on the downbeat."
+        },
+        {
+          "clip_id": "clip_L009",
+          "kind": "text",
+          "timeline_range": [
+            43.756,
+            45.537
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L009"
+          },
+          "text": "It nods back a little late."
+        },
+        {
+          "clip_id": "clip_L010",
+          "kind": "text",
+          "timeline_range": [
+            47.171,
+            49.412
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L010"
+          },
+          "text": "He says that's not a groove, that's a rumour He"
+        },
+        {
+          "clip_id": "clip_L011",
+          "kind": "text",
+          "timeline_range": [
+            49.512,
+            58.017
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L011"
+          },
+          "text": "says you're early, wolf, I'm great But the pendulum grins"
+        },
+        {
+          "clip_id": "clip_L012",
+          "kind": "text",
+          "timeline_range": [
+            58.037,
+            65.782
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L012"
+          },
+          "text": "The pendulum leans The whole room slips out of its"
+        },
+        {
+          "clip_id": "clip_L013",
+          "kind": "text",
+          "timeline_range": [
+            65.982,
+            73.626
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L013"
+          },
+          "text": "seams Tick, tick, tick It moved again I was on"
+        },
+        {
+          "clip_id": "clip_L014",
+          "kind": "text",
+          "timeline_range": [
+            73.646,
+            76.328
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L014"
+          },
+          "text": "the eatin', it was not my friend"
+        },
+        {
+          "clip_id": "clip_L015",
+          "kind": "text",
+          "timeline_range": [
+            77.972,
+            83.436
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L015"
+          },
+          "text": "Moved again Wolfgang counts and Wolfgang does not win"
+        },
+        {
+          "clip_id": "clip_L016",
+          "kind": "text",
+          "timeline_range": [
+            84.356,
+            85.777
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L016"
+          },
+          "text": "Wolfgang does not win"
+        },
+        {
+          "clip_id": "clip_L017",
+          "kind": "text",
+          "timeline_range": [
+            95.145,
+            96.987
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L017"
+          },
+          "text": "Wolfgang does not."
+        },
+        {
+          "clip_id": "clip_L018",
+          "kind": "text",
+          "timeline_range": [
+            97.127,
+            98.909
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L018"
+          },
+          "text": "The floor goes crooked, the walls go thin."
+        },
+        {
+          "clip_id": "clip_L019",
+          "kind": "text",
+          "timeline_range": [
+            98.949,
+            100.53
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L019"
+          },
+          "text": "The kick drum trips on the stairs, not there."
+        },
+        {
+          "clip_id": "clip_L020",
+          "kind": "text",
+          "timeline_range": [
+            100.59,
+            102.292
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L020"
+          },
+          "text": "We clats in the gap, what the clap should be."
+        },
+        {
+          "clip_id": "clip_L021",
+          "kind": "text",
+          "timeline_range": [
+            102.332,
+            104.014
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L021"
+          },
+          "text": "The gap says, sorry, I'm out of air."
+        },
+        {
+          "clip_id": "clip_L022",
+          "kind": "text",
+          "timeline_range": [
+            104.034,
+            104.954
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L022"
+          },
+          "text": "I told her to take a break."
+        },
+        {
+          "clip_id": "clip_L023",
+          "kind": "text",
+          "timeline_range": [
+            105.014,
+            106.075
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L023"
+          },
+          "text": "It took a rest, the whole rest."
+        },
+        {
+          "clip_id": "clip_L024",
+          "kind": "text",
+          "timeline_range": [
+            106.156,
+            107.497
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L024"
+          },
+          "text": "No sound, again, not impressed."
+        },
+        {
+          "clip_id": "clip_L025",
+          "kind": "text",
+          "timeline_range": [
+            107.537,
+            109.259
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L025"
+          },
+          "text": "He stomps and suckles it, chomps and rain."
+        },
+        {
+          "clip_id": "clip_L026",
+          "kind": "text",
+          "timeline_range": [
+            109.319,
+            111.16
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L026"
+          },
+          "text": "It hums a different phrase."
+        },
+        {
+          "clip_id": "clip_L027",
+          "kind": "text",
+          "timeline_range": [
+            111.18,
+            111.24
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L027"
+          },
+          "text": "And"
+        },
+        {
+          "clip_id": "clip_L028",
+          "kind": "text",
+          "timeline_range": [
+            112.502,
+            113.823
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L028"
+          },
+          "text": "moved again."
+        },
+        {
+          "clip_id": "clip_L029",
+          "kind": "text",
+          "timeline_range": [
+            114.824,
+            117.106
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L029"
+          },
+          "text": "I was on the beat and it was not my"
+        },
+        {
+          "clip_id": "clip_L030",
+          "kind": "text",
+          "timeline_range": [
+            117.266,
+            118.087
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L030"
+          },
+          "text": "friend."
+        },
+        {
+          "clip_id": "clip_L031",
+          "kind": "text",
+          "timeline_range": [
+            120.517,
+            125.919
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L031"
+          },
+          "text": "Wolfgang count, some Wolfgang does an outburst Scratch, scratch, snap,"
+        },
+        {
+          "clip_id": "clip_L032",
+          "kind": "text",
+          "timeline_range": [
+            125.939,
+            128.079
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L032"
+          },
+          "text": "stutter, stop The pendulum's a drummer and it will not"
+        },
+        {
+          "clip_id": "clip_L033",
+          "kind": "text",
+          "timeline_range": [
+            128.139,
+            130.7
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L033"
+          },
+          "text": "drop Black crumble cut, Wolfgang's on the floor When the"
+        },
+        {
+          "clip_id": "clip_L034",
+          "kind": "text",
+          "timeline_range": [
+            130.72,
+            133.12
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L034"
+          },
+          "text": "floor is shut, tight, tight, tight, tight The clock has"
+        },
+        {
+          "clip_id": "clip_L035",
+          "kind": "text",
+          "timeline_range": [
+            133.14,
+            135.941
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L035"
+          },
+          "text": "your cups and the hiccups talk I said stop it,"
+        },
+        {
+          "clip_id": "clip_L036",
+          "kind": "text",
+          "timeline_range": [
+            136.341,
+            141.383
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L036"
+          },
+          "text": "show me both hands Very professional, I've seen the face"
+        },
+        {
+          "clip_id": "clip_L037",
+          "kind": "text",
+          "timeline_range": [
+            141.423,
+            145.404
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L037"
+          },
+          "text": "It swings both ways and I still lose I asked"
+        },
+        {
+          "clip_id": "clip_L038",
+          "kind": "text",
+          "timeline_range": [
+            145.464,
+            149.185
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L038"
+          },
+          "text": "for a pause, it gave me a groove"
+        },
+        {
+          "clip_id": "clip_L039",
+          "kind": "text",
+          "timeline_range": [
+            173.585,
+            177.506
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L039"
+          },
+          "text": "No drums, no tick Just a baritone and a room"
+        },
+        {
+          "clip_id": "clip_L040",
+          "kind": "text",
+          "timeline_range": [
+            178.266,
+            181.686
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L040"
+          },
+          "text": "The woodblock waits at the edge of the tune He"
+        },
+        {
+          "clip_id": "clip_L041",
+          "kind": "text",
+          "timeline_range": [
+            181.766,
+            185.607
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L041"
+          },
+          "text": "sings the pulse that he thinks is true"
+        },
+        {
+          "clip_id": "clip_L042",
+          "kind": "text",
+          "timeline_range": [
+            187.127,
+            188.568
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L042"
+          },
+          "text": "It sings it back"
+        },
+        {
+          "clip_id": "clip_L043",
+          "kind": "text",
+          "timeline_range": [
+            190.448,
+            192.108
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L043"
+          },
+          "text": "And it almost is"
+        },
+        {
+          "clip_id": "clip_L044",
+          "kind": "text",
+          "timeline_range": [
+            193.908,
+            195.509
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L044"
+          },
+          "text": "Then the quiet leans in"
+        },
+        {
+          "clip_id": "clip_L045",
+          "kind": "text",
+          "timeline_range": [
+            197.709,
+            199.069
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L045"
+          },
+          "text": "The beat comes home"
+        },
+        {
+          "clip_id": "clip_L046",
+          "kind": "text",
+          "timeline_range": [
+            204.765,
+            207.908
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L046"
+          },
+          "text": "Move again, I fell off the beat and it caught"
+        },
+        {
+          "clip_id": "clip_L047",
+          "kind": "text",
+          "timeline_range": [
+            207.948,
+            209.189
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L047"
+          },
+          "text": "me then."
+        },
+        {
+          "clip_id": "clip_L048",
+          "kind": "text",
+          "timeline_range": [
+            210.69,
+            213.713
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L048"
+          },
+          "text": "Move again, Wolfgang counts"
+        },
+        {
+          "clip_id": "clip_L049",
+          "kind": "text",
+          "timeline_range": [
+            214.874,
+            216.236
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L049"
+          },
+          "text": "and nobody wins."
+        },
+        {
+          "clip_id": "clip_L050",
+          "kind": "text",
+          "timeline_range": [
+            219.619,
+            223.142
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "line_id": "L050"
+          },
+          "text": "Wolfgang counts, nobody wins."
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "name": "Effects",
+      "mode": "EFFECT",
+      "clips": []
+    },
+    {
+      "id": "characters",
+      "name": "Characters",
+      "mode": "ABSOLUTE",
+      "clips": []
+    },
+    {
+      "id": "scenes",
+      "name": "Scenes",
+      "mode": "SEQUENTIAL",
+      "clips": [
+        {
+          "clip_id": "clip_S001",
+          "kind": "scene",
+          "timeline_range": [
+            0.0,
+            10.5
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "count-in",
+            "shot_type": "extreme close",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "count-in",
+            "scene_id": "S001",
+            "lyric_line_ids": [
+              "L001"
+            ],
+            "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797449918976.jpg"
+          },
+          "asset_id": "S001",
+          "prompt": "hyperreal-film Wolfgang, saturday-cartoon pendulum, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Rack from a crooked floorboard to a tiny crown. A grey paw straightens the board. The crown tilts.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Rack from a crooked floorboard to a tiny crown. A grey paw straightens the board. The crown tilts."
+        },
+        {
+          "clip_id": "clip_S002",
+          "kind": "scene",
+          "timeline_range": [
+            10.5,
+            27.8
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "intro",
+            "shot_type": "wide",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "intro",
+            "scene_id": "S002",
+            "lyric_line_ids": [
+              "L001",
+              "L002",
+              "L003"
+            ],
+            "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797451153284.jpg"
+          },
+          "asset_id": "S002",
+          "prompt": "hyperreal-film Wolfgang, saturday-cartoon pendulum, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Wolfgang unfolds a chair. The cartoon weight draws a quivering red line across the empty chair beside him.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Wolfgang unfolds a chair. The cartoon weight draws a quivering red line across the empty chair beside him."
+        },
+        {
+          "clip_id": "clip_S003",
+          "kind": "scene",
+          "timeline_range": [
+            27.8,
+            41.6
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "verse 1",
+            "shot_type": "medium",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "verse 1",
+            "scene_id": "S003",
+            "lyric_line_ids": [
+              "L004",
+              "L005",
+              "L006",
+              "L007",
+              "L008"
+            ],
+            "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797449853188.jpg"
+          },
+          "asset_id": "S003",
+          "prompt": "hyperreal-film Wolfgang, saturday-cartoon pendulum, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. He sits precisely on the beat. The metronome scoots one inch left to put him off centre.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "He sits precisely on the beat. The metronome scoots one inch left to put him off centre."
+        },
+        {
+          "clip_id": "clip_S004",
+          "kind": "scene",
+          "timeline_range": [
+            41.6,
+            54.6
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "verse 1",
+            "shot_type": "close",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "verse 1",
+            "scene_id": "S004",
+            "lyric_line_ids": [
+              "L008",
+              "L009",
+              "L010",
+              "L011"
+            ],
+            "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797449918976.jpg"
+          },
+          "asset_id": "S004",
+          "prompt": "hyperreal-film Wolfgang, saturday-cartoon pendulum, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Track his pupils chasing the weight. His left ear ticks once. A paper notch drops from the crown.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Track his pupils chasing the weight. His left ear ticks once. A paper notch drops from the crown."
+        },
+        {
+          "clip_id": "clip_S005",
+          "kind": "scene",
+          "timeline_range": [
+            54.6,
+            69.6
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "pre-chorus",
+            "shot_type": "medium close",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "pre-chorus",
+            "scene_id": "S005",
+            "lyric_line_ids": [
+              "L011",
+              "L012",
+              "L013"
+            ],
+            "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797449918976.jpg"
+          },
+          "asset_id": "S005",
+          "prompt": "hyperreal-film Wolfgang, saturday-cartoon pendulum, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Tilt with a paper ladder of fines climbing the wall. He holds out a wastebasket. It climbs around it.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Tilt with a paper ladder of fines climbing the wall. He holds out a wastebasket. It climbs around it."
+        },
+        {
+          "clip_id": "clip_S006",
+          "kind": "scene",
+          "timeline_range": [
+            69.6,
+            83.4
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "chorus 1",
+            "shot_type": "wide",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "chorus 1",
+            "scene_id": "S006",
+            "lyric_line_ids": [
+              "L013",
+              "L014",
+              "L015"
+            ],
+            "look": "paper-cut wall counter against hyperreal-film",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797451153284.jpg"
+          },
+          "asset_id": "S006",
+          "prompt": "paper-cut wall counter against hyperreal-film, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Wall tallies fold out in groups of three, three, two. Every eighth notch bows to the crown.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Wall tallies fold out in groups of three, three, two. Every eighth notch bows to the crown."
+        },
+        {
+          "clip_id": "clip_S007",
+          "kind": "scene",
+          "timeline_range": [
+            83.4,
+            97.2
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "chorus 1",
+            "shot_type": "close",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "chorus 1",
+            "scene_id": "S007",
+            "lyric_line_ids": [
+              "L015",
+              "L016",
+              "L017",
+              "L018"
+            ],
+            "look": "paper-cut wall counter against hyperreal-film",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797449918976.jpg"
+          },
+          "asset_id": "S007",
+          "prompt": "paper-cut wall counter against hyperreal-film, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Push through a cutout. Wolfgang quietly files one tick in his breast pocket.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Push through a cutout. Wolfgang quietly files one tick in his breast pocket."
+        },
+        {
+          "clip_id": "clip_S008",
+          "kind": "scene",
+          "timeline_range": [
+            97.2,
+            111.3
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "verse 2",
+            "shot_type": "medium",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "verse 2",
+            "scene_id": "S008",
+            "lyric_line_ids": [
+              "L018",
+              "L019",
+              "L020",
+              "L021",
+              "L022",
+              "L023",
+              "L024",
+              "L025",
+              "L026",
+              "L027"
+            ],
+            "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797451153284.jpg"
+          },
+          "asset_id": "S008",
+          "prompt": "hyperreal-film Wolfgang, saturday-cartoon pendulum, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. He places the stolen tick under the short chair leg. The cartoon pendulum stretches down for a closer look.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "He places the stolen tick under the short chair leg. The cartoon pendulum stretches down for a closer look."
+        },
+        {
+          "clip_id": "clip_S009",
+          "kind": "scene",
+          "timeline_range": [
+            111.3,
+            125.2
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "chorus 2",
+            "shot_type": "wide",
+            "camera": "centred, level lens",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "chorus 2",
+            "scene_id": "S009",
+            "lyric_line_ids": [
+              "L028",
+              "L029",
+              "L030",
+              "L031"
+            ],
+            "look": "paper-cut wall counter against hyperreal-film",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797451153284.jpg"
+          },
+          "asset_id": "S009",
+          "prompt": "paper-cut wall counter against hyperreal-film, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. The paper counter winds round the room and catches the crown. One last notch springs loose.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "The paper counter winds round the room and catches the crown. One last notch springs loose."
+        },
+        {
+          "clip_id": "clip_S010",
+          "kind": "scene",
+          "timeline_range": [
+            125.2,
+            130.4
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "rap",
+            "shot_type": "extreme close",
+            "camera": "snap zoom and hold",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "rap",
+            "scene_id": "S010",
+            "lyric_line_ids": [
+              "L031",
+              "L032",
+              "L033"
+            ],
+            "look": "anime-cel",
+            "director_id": "kinetic-maximalist",
+            "reference_sheet": "1797449126756.jpg"
+          },
+          "asset_id": "S010",
+          "prompt": "anime-cel, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Snap into a black ink eye. Cyan speed lines converge on the pupil. Two-frame ivory impact as the lid shuts.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Snap into a black ink eye. Cyan speed lines converge on the pupil. Two-frame ivory impact as the lid shuts."
+        },
+        {
+          "clip_id": "clip_S011",
+          "kind": "scene",
+          "timeline_range": [
+            130.4,
+            135.6
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "rap",
+            "shot_type": "medium",
+            "camera": "snap zoom and hold",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "rap",
+            "scene_id": "S011",
+            "lyric_line_ids": [
+              "L033",
+              "L034",
+              "L035"
+            ],
+            "look": "anime-cel",
+            "director_id": "kinetic-maximalist",
+            "reference_sheet": "1797449126756.jpg"
+          },
+          "asset_id": "S011",
+          "prompt": "anime-cel, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Whip left. Wolfgang ducks a ribbon of fines, coat tails smearing into a staff. Freeze on the straight tie.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Whip left. Wolfgang ducks a ribbon of fines, coat tails smearing into a staff. Freeze on the straight tie."
+        },
+        {
+          "clip_id": "clip_S012",
+          "kind": "scene",
+          "timeline_range": [
+            135.6,
+            140.8
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "rap",
+            "shot_type": "close",
+            "camera": "snap zoom and hold",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "rap",
+            "scene_id": "S012",
+            "lyric_line_ids": [
+              "L035",
+              "L036"
+            ],
+            "look": "anime-cel",
+            "director_id": "kinetic-maximalist",
+            "reference_sheet": "1797449126756.jpg"
+          },
+          "asset_id": "S012",
+          "prompt": "anime-cel, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Reverse angle. Speed lines pin the crown in midair. A single ink impact splits its shadow in five.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Reverse angle. Speed lines pin the crown in midair. A single ink impact splits its shadow in five."
+        },
+        {
+          "clip_id": "clip_S013",
+          "kind": "scene",
+          "timeline_range": [
+            140.8,
+            145.5
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "rap",
+            "shot_type": "wide",
+            "camera": "snap zoom and hold",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "rap",
+            "scene_id": "S013",
+            "lyric_line_ids": [
+              "L036",
+              "L037",
+              "L038"
+            ],
+            "look": "anime-cel",
+            "director_id": "kinetic-maximalist",
+            "reference_sheet": "1797449126756.jpg"
+          },
+          "asset_id": "S013",
+          "prompt": "anime-cel, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Track sideways past repeated cel poses. He outruns the tally by standing still on a sliding floorboard.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Track sideways past repeated cel poses. He outruns the tally by standing still on a sliding floorboard."
+        },
+        {
+          "clip_id": "clip_S014",
+          "kind": "scene",
+          "timeline_range": [
+            145.5,
+            149.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "rap",
+            "shot_type": "medium close",
+            "camera": "snap zoom and hold",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "rap",
+            "scene_id": "S014",
+            "lyric_line_ids": [
+              "L038"
+            ],
+            "look": "anime-cel",
+            "director_id": "kinetic-maximalist",
+            "reference_sheet": "1797449126756.jpg"
+          },
+          "asset_id": "S014",
+          "prompt": "anime-cel, grey wolf in dark suit and tiny crowned walnut metronome in a practice room. Punch in on one raised eyebrow. A two-frame silhouette sends the crown spinning out of shot.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Punch in on one raised eyebrow. A two-frame silhouette sends the crown spinning out of shot."
+        },
+        {
+          "clip_id": "clip_S015",
+          "kind": "scene",
+          "timeline_range": [
+            149.0,
+            173.6
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "instrumental break (0.8s lead-in)",
+            "shot_type": "wide",
+            "camera": "locked tripod",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "Drum-free 149–160, instrumental from 149.8",
+            "scene_id": "S015",
+            "lyric_line_ids": [
+              "L038",
+              "L039"
+            ],
+            "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797451153284.jpg"
+          },
+          "asset_id": "S015",
+          "prompt": "hyperreal-film Wolfgang, saturday-cartoon pendulum, grey wolf in dark suit and walnut metronome and a loose tiny gold crown in a practice room. Lock off before the drums vanish. Hold through the 149.8 boundary and 160 return. The crown rolls across frame, circles a chair leg and drops flat. Neither looks down.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Lock off before the drums vanish. Hold through the 149.8 boundary and 160 return. The crown rolls across frame, circles a chair leg and drops flat. Neither looks down."
+        },
+        {
+          "clip_id": "clip_S016",
+          "kind": "scene",
+          "timeline_range": [
+            173.6,
+            202.4
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "bridge",
+            "shot_type": "wide",
+            "camera": "unbroken slow dolly",
+            "lighting": "cyan edge and tungsten piano lamp",
+            "transition": "cut",
+            "audio_event": "bridge",
+            "scene_id": "S016",
+            "lyric_line_ids": [
+              "L039",
+              "L040",
+              "L041",
+              "L042",
+              "L043",
+              "L044",
+              "L045"
+            ],
+            "look": "papercraft-diorama",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797451176976.jpg"
+          },
+          "asset_id": "S016",
+          "prompt": "papercraft-diorama, grey wolf in dark suit and walnut metronome and a loose tiny gold crown in a practice room. One continuous tabletop dolly into a folded paper room. On the sparse pulse a paper paw pulls up the spare chair. Its crease becomes a ramp for the little ruler.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "One continuous tabletop dolly into a folded paper room. On the sparse pulse a paper paw pulls up the spare chair. Its crease becomes a ramp for the little ruler."
+        },
+        {
+          "clip_id": "clip_S017",
+          "kind": "scene",
+          "timeline_range": [
+            202.4,
+            216.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "final chorus",
+            "shot_type": "medium",
+            "camera": "gentle lateral sway",
+            "lighting": "amber window bounce",
+            "transition": "cut",
+            "audio_event": "final chorus",
+            "scene_id": "S017",
+            "lyric_line_ids": [
+              "L046",
+              "L047",
+              "L048",
+              "L049"
+            ],
+            "look": "warm hyperreal-film",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797449132722.jpg"
+          },
+          "asset_id": "S017",
+          "prompt": "warm hyperreal-film, grey wolf in dark suit and walnut metronome and a loose tiny gold crown in a practice room. The paper seams become warm wood grain. Wolfgang and the uncrowned metronome lean together. The wall counter folds into a paper fan.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "The paper seams become warm wood grain. Wolfgang and the uncrowned metronome lean together. The wall counter folds into a paper fan."
+        },
+        {
+          "clip_id": "clip_S018",
+          "kind": "scene",
+          "timeline_range": [
+            216.0,
+            226
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "section": "final chorus",
+            "shot_type": "close",
+            "camera": "gentle lateral sway",
+            "lighting": "amber window bounce",
+            "transition": "hard black",
+            "audio_event": "final chorus",
+            "scene_id": "S018",
+            "lyric_line_ids": [
+              "L049",
+              "L050"
+            ],
+            "look": "warm hyperreal-film",
+            "director_id": "symmetrist",
+            "reference_sheet": "1797449918976.jpg"
+          },
+          "asset_id": "S018",
+          "prompt": "warm hyperreal-film, grey wolf in dark suit and walnut metronome and a loose tiny gold crown in a practice room. Sway with both faces. His ear and the weight settle at the same angle. The tiny crown now levels the chair. Cut hard to black before it wobbles.",
+          "negative_prompt": "gore, extra limbs, logos, captions",
+          "description": "Sway with both faces. His ear and the weight settle at the same angle. The tiny crown now levels the chair. Cut hard to black before it wobbles."
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "name": "Background",
+      "mode": "SEQUENTIAL",
+      "clips": [
+        {
+          "clip_id": "bg_001",
+          "kind": "color",
+          "timeline_range": [
+            0.0,
+            226.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {},
+          "color": "#08090c"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "Audio",
+      "mode": "AUDIO",
+      "clips": [
+        {
+          "clip_id": "audio_bass",
+          "kind": "audio",
+          "timeline_range": [
+            0.0,
+            226.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "stem": "bass"
+          },
+          "asset_path": "outputs/dda8ccb6e39945398b39aeb3ba4b076b/htdemucs_6s/dda8ccb6e39945398b39aeb3ba4b076b/bass.wav"
+        },
+        {
+          "clip_id": "audio_drums",
+          "kind": "audio",
+          "timeline_range": [
+            0.0,
+            226.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "stem": "drums"
+          },
+          "asset_path": "outputs/dda8ccb6e39945398b39aeb3ba4b076b/htdemucs_6s/dda8ccb6e39945398b39aeb3ba4b076b/drums.wav"
+        },
+        {
+          "clip_id": "audio_guitar",
+          "kind": "audio",
+          "timeline_range": [
+            0.0,
+            226.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "stem": "guitar"
+          },
+          "asset_path": "outputs/dda8ccb6e39945398b39aeb3ba4b076b/htdemucs_6s/dda8ccb6e39945398b39aeb3ba4b076b/guitar.wav"
+        },
+        {
+          "clip_id": "audio_other",
+          "kind": "audio",
+          "timeline_range": [
+            0.0,
+            226.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "stem": "other"
+          },
+          "asset_path": "outputs/dda8ccb6e39945398b39aeb3ba4b076b/htdemucs_6s/dda8ccb6e39945398b39aeb3ba4b076b/other.wav"
+        },
+        {
+          "clip_id": "audio_piano",
+          "kind": "audio",
+          "timeline_range": [
+            0.0,
+            226.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "stem": "piano"
+          },
+          "asset_path": "outputs/dda8ccb6e39945398b39aeb3ba4b076b/htdemucs_6s/dda8ccb6e39945398b39aeb3ba4b076b/piano.wav"
+        },
+        {
+          "clip_id": "audio_vocals",
+          "kind": "audio",
+          "timeline_range": [
+            0.0,
+            226.0
+          ],
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1.0,
+            "rotation": 0
+          },
+          "opacity": 1.0,
+          "effects": [],
+          "metadata": {
+            "stem": "vocals"
+          },
+          "asset_path": "outputs/dda8ccb6e39945398b39aeb3ba4b076b/htdemucs_6s/dda8ccb6e39945398b39aeb3ba4b076b/vocals.wav"
+        }
+      ]
+    }
+  ]
+}

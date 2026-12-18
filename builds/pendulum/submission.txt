@@ -1,0 +1,14 @@
+ideas <Response [200 OK]>
+draft {"detail":"Create lyrics.json first"}
+rap 70 0.717
+bridge 45 0.8256444444444444
+lyrics <Response [200 OK]> {"schema_version":"1.0","project_id":"dda8ccb6e39945398b39aeb3ba4b076b","title":"The Pendulum Leans"
+<Response [200 OK]> {"saved":true,"scenes":18}
+composition <Response [200 OK]>
+job <Response [200 OK]> {"saved":true,"scenes":18,"frames":6780,"command":["blender","-b","-P","/workspace/stemlab/blender/stemlab_rig.py","--","/tmp/pendulum-run/projects/dda8ccb6e39945398b39aeb3ba4b076b/blender_job.json","--stride","2","--save","/tmp/pendulum-run/projects/dda8ccb6e39945398b39aeb3ba4b076b/marionette.blend"]}
+blender -b -P /workspace/stemlab/blender/stemlab_rig.py -- /tmp/pendulum-run/projects/dda8ccb6e39945398b39aeb3ba4b076b/blender_job.json --stride 2 --save /tmp/pendulum-run/projects/dda8ccb6e39945398b39aeb3ba4b076b/marionette.blend
+storyboard validation: [] composition validation: []
+18 scenes, contiguous 0–226, rap director scoped, frame starts match
+50 lines; 4 stem envelopes
+nearest vocal anchors: ['S001']
+Words below 0.5: 46

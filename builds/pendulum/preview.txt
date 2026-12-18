@@ -1,0 +1,7 @@
+18 contiguous scenes, 0–226s, frames: 6780 composition errors: []
+blender -b -P /workspace/stemlab/blender/stemlab_rig.py -- builds/pendulum/blender_job.json --stride 2 --save /tmp/pendulum.blend
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender/4.3/extensions').
+Info: Saved "pendulum.blend"
+Blender 4.3.2
+
+Blender quit

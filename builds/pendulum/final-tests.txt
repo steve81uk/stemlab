@@ -1,0 +1,24 @@
+test_command_is_a_list_without_shell (test_blender.BridgeTests.test_command_is_a_list_without_shell) ... ok
+test_job_has_frames_scenes_and_markers (test_blender.BridgeTests.test_job_has_frames_scenes_and_markers) ... ok
+test_shot_mapping_prefers_specific_phrases (test_blender.BridgeTests.test_shot_mapping_prefers_specific_phrases) ... ok
+test_loud_second_half_gives_higher_envelope (test_blender.EnvelopeTests.test_loud_second_half_gives_higher_envelope) ... ok
+test_blender_script_compiles (test_blender.RigSpecTests.test_blender_script_compiles) ... ok
+test_bones_are_a_valid_tree (test_blender.RigSpecTests.test_bones_are_a_valid_tree) ... ok
+test_reactive_map_is_valid (test_blender.RigSpecTests.test_reactive_map_is_valid) ... ok
+test_sides_are_symmetric (test_blender.RigSpecTests.test_sides_are_symmetric) ... ok
+test_adapter_output_is_valid (test_pipeline.CompositionTests.test_adapter_output_is_valid) ... ok
+test_overlap_in_sequential_layer_is_caught (test_pipeline.CompositionTests.test_overlap_in_sequential_layer_is_caught) ... ok
+test_srt_and_vtt (test_pipeline.ExportTests.test_srt_and_vtt) ... ok
+test_built_lyrics_pass_validation (test_pipeline.LyricsTests.test_built_lyrics_pass_validation) ... ok
+test_grouping_splits_on_sentence_and_gap (test_pipeline.LyricsTests.test_grouping_splits_on_sentence_and_gap) ... ok
+test_missing_timestamps_are_filled_not_dropped (test_pipeline.LyricsTests.test_missing_timestamps_are_filled_not_dropped) ... ok
+test_ids_unique_and_fields_present (test_pipeline.RegistryTests.test_ids_unique_and_fields_present) ... ok
+test_install_is_dry_run_without_approval (test_pipeline.RegistryTests.test_install_is_dry_run_without_approval) ... ok
+test_plan_rejects_unknown_and_flags_consent (test_pipeline.RegistryTests.test_plan_rejects_unknown_and_flags_consent) ... ok
+test_style_tools_exist_in_registry (test_pipeline.RegistryTests.test_style_tools_exist_in_registry) ... ok
+test_unsafe_package_name_blocked (test_pipeline.RegistryTests.test_unsafe_package_name_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.220s
+
+OK
