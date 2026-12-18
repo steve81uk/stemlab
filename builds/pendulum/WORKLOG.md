@@ -72,3 +72,63 @@ Second pass adds an opening identity, reverse coverage on three shots, depth-dep
 ## Cache inspection
 
 The read-only --check-cache probe reported 4/18 hits mid-render, correctly identifying the only four finished scenes. It does not need the master or create output. Editing a shot or its active envelope samples changes its digest. Tested corruption handling and dependency isolation. Shared art and rig code changes conservatively invalidate the entire stage.
+
+## Delivery audit
+
+Two complete animated drafts. First 307.263 s render and 391.987 s including all encodes. Final 318.530 s render (0.04698 s/frame wall time) and 381.458 s including encodes. Two concurrent CPU workers. First shots of pass two shared CPU with the previous encode, tests and review. These production timings are not an isolated engine benchmark. Baseline only rendered 720 frames, no whole-film baseline exists. Original per-frame S001 0.1677, S010/S011 0.2055 and S016 0.1187 s. Warm frame-only run skipped S001–S018 in 7.430 s.
+
+Old occupancy estimates use the original evaluated mesh vertices projected through each marker camera every 15 frames, clipped to the gate. New values are mean on-screen heights of the drawn silhouettes before foreground occlusion, all frames except final black. In close shots these are visible fractions, not whole-body size. Process seconds per frame below include concurrent workers and startup. Audio r compares the decoded MP4 with the original master for each complete interval at zero lag.
+
+| Shot | Old height | Ink height | Head margin | Audio r | s/frame |
+|---|---:|---:|---:|---:|---:|
+| S001 | 85.1% | 92.4% | 10px | 0.99814 | 0.19588 |
+| S002 | 19.5% | 42.4% | 106px | 0.99669 | 0.14866 |
+| S003 | 49.1% | 69.3% | 55px | 0.99793 | 0.11223 |
+| S004 | 74.7% | 87.4% | 21px | 0.99730 | 0.08968 |
+| S005 | 73.3% | 77.7% | 75px | 0.99748 | 0.07577 |
+| S006 | 19.5% | 41.2% | 106px | 0.99808 | 0.07956 |
+| S007 | 74.7% | 87.0% | 9px | 0.99749 | 0.08257 |
+| S008 | 49.2% | 74.8% | 52px | 0.99740 | 0.08168 |
+| S009 | 19.5% | 41.1% | 107px | 0.99799 | 0.06191 |
+| S010 | 84.8% | 88.8% | 8px | 0.99836 | 0.06766 |
+| S011 | 48.9% | 78.3% | 48px | 0.99830 | 0.07349 |
+| S012 | 74.4% | 84.9% | 12px | 0.99824 | 0.06251 |
+| S013 | 19.5% | 44.0% | 104px | 0.99696 | 0.08286 |
+| S014 | 73.3% | 76.6% | 75px | 0.99790 | 0.09091 |
+| S015 | 19.5% | 42.4% | 106px | 0.99854 | 0.06910 |
+| S016 | 19.4% | 43.5% | 104px | 0.99870 | 0.09051 |
+| S017 | 49.3% | 75.4% | 48px | 0.99855 | 0.07820 |
+| S018 | 74.9% | 87.9% | 7px | 0.99668 | 0.06503 |
+
+Viewed three frames per final shot (5%, 49%, 93%) plus development sheets and verified all decoded streams. S010 opens on the actor with a short light wash before cutting wider at 130.4 s. S015 keeps a single wide through the dropout. S016 reads as a layered theatre with a folded ramp. The last two shots share the fan motif and warm palette. Some hands float near props. The character face is identifiable even in the wide but subtle acting still reads best in close shots.
+
+## Remaining work
+
+1. Pin the chair, fingers, shim and crown to contact points.
+2. Animate seated legs and replace repeated conducting poses with line-specific actions.
+3. Introduce mouth shapes from the existing alignment. Current jaw is envelope-only.
+4. Review the 16 unacknowledged duration warnings before adding any child shots.
+5. Test a complete portrait render and verify social safe areas before publishing.
+
+## Lint output
+
+```text
+S001: 10.5s outside symmetrist 3–8s
+S002: 17.3s outside symmetrist 3–8s
+S003: 13.8s outside symmetrist 3–8s
+S004: 13s outside symmetrist 3–8s
+S005: 15s outside symmetrist 3–8s
+S006: 13.8s outside symmetrist 3–8s
+S007: 13.8s outside symmetrist 3–8s
+S008: 14.1s outside symmetrist 3–8s
+S009: 13.9s outside symmetrist 3–8s
+S010: 5.2s outside kinetic-maximalist 0.5–3s
+S011: 5.2s outside kinetic-maximalist 0.5–3s
+S012: 5.2s outside kinetic-maximalist 0.5–3s
+S013: 4.7s outside kinetic-maximalist 0.5–3s
+S014: 3.5s outside kinetic-maximalist 0.5–3s
+S015: 24.6s outside symmetrist 3–8s (acknowledged: Hold across the entire drum dropout and crown roll.)
+S016: 28.8s outside symmetrist 3–8s (acknowledged: One continuous paper-room dolly through the bridge.)
+S017: 13.6s outside symmetrist 3–8s
+S018: 10s outside symmetrist 3–8s
+```
