@@ -65,3 +65,39 @@ class Tools(unittest.TestCase):
             for frame in json.loads((Path(d)/'bounds.json').read_text()):
                 x,y,right,bottom = frame['head']
                 self.assertTrue(0 < x < right < 639 and 0 < y < bottom < 359)
+
+
+class RenderTests(unittest.TestCase):
+    def test_scene_cache(self):
+        from scripts.film import scene_key
+        job=json.loads((PACK/'blender_job.json').read_text())
+        a,b=job['scenes'][:2]
+
+        def key(shot):
+            return scene_key(job,shot,640,360,'v1')
+
+        first,second=key(a),key(b)
+        job['envelopes']['stems']['bass'][10]+=.02
+        self.assertNotEqual(first,key(a))
+        self.assertEqual(second,key(b))
+        b['look']='new'
+        self.assertNotEqual(second,key(b))
+        self.assertNotEqual(key(b),scene_key(job,b,640,360,'v2'))
+
+    def test_cancel(self):
+        import sys
+        import threading
+        from scripts.film import run
+        stop=threading.Event()
+        threading.Timer(.1,stop.set).start()
+        with self.assertRaises(InterruptedError):
+            run([sys.executable,'-c','import time; time.sleep(4)'],stop)
+
+    def test_invalid_png(self):
+        from scripts.film import valid
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            (p/'done.json').write_text('{"hashes":[]}')
+            (p/'000001.png').write_bytes(b'truncated')
+            self.assertFalse(valid(p,dict(frame=1,end_frame=2),640,360))
