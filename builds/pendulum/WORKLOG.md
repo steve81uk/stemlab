@@ -12,3 +12,16 @@ Resolve audio before saving so relocating a blend does not silently drop the mas
 ## Bulk motion
 
 Blender 4.3.2, stride 2. The first benchmark outside the repo missed the app import, corrected by adding the working directory. Original insertion 15.638767 s, bulk F-curves 0.083656 s. Saved 15.555 s (99.46%). Across 36 channels at every seventh frame including interpolated values, 34,884 samples had max absolute difference 0.0. Reproduce with blender/compare_motion.py and the rig from 23e762d. This measures motion construction only.
+
+## Move and framing decisions
+
+Horizontal 36 mm sensor, level optical axis. Nominal two-metre silhouette. Push, pull, pan, sway, dolly, locked and snap presets are sampled in the rig. For a pan the camera trucks laterally to preserve the face plane. A separate portrait lens scales by 256/81. Floor and wall are geometry in the reference rig.
+
+| Shot | Lens mm | Height m | 2 m occupancy |
+|---|---:|---:|---:|
+| Extreme close | 135 | .86 | 233% |
+| Close | 85 | 1.15 | 174% |
+| Medium close | 50 | 1.68 | 119% |
+| Medium | 35 | 2.55 | 78% |
+| Wide | 24 | 4.55 | 44% |
+| Extreme wide | 18 | 4.75 | 42% |

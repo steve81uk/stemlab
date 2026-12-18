@@ -27,3 +27,18 @@ class Tools(unittest.TestCase):
             self.assertNotEqual(fail.returncode, 0)
             self.assertIn(b'Missing audio', fail.stderr)
             subprocess.run(cmd + ['--allow-silent'], check=True, capture_output=True)
+
+    def test_moves_and_wides(self):
+        from app.camera import SHOTS, MOVES, camera_plan, camera_at
+        for kind in SHOTS:
+            for move in MOVES:
+                for aspect in (16/9, 9/16):
+                    shot = camera_plan(kind, move, 0, aspect)
+                    self.assertEqual(shot['move'], move)
+                    for i in range(21):
+                        c = camera_at(shot, i/20)
+                        h = c['distance'] * 36 / c['focal'] / aspect
+                        self.assertLess(c['aim_z']-h/2, 1.68)
+                        self.assertGreater(c['aim_z']+h/2, 1.92)
+                        if 'wide' in kind:
+                            self.assertTrue(.4 <= 2/h <= .5)

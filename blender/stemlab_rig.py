@@ -10,6 +10,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.camera import camera_at
 from app.rigspec import BONES, DEFAULT_RADIUS, RADIUS, REACTIVE_MAP  # noqa: E402
 
 
@@ -116,6 +117,15 @@ def build_cameras(scene, job):
         scene.collection.objects.link(cam)
         # Level optical axis along +Y keeps the head plane perpendicular to the lens.
         cam.rotation_euler = (1.5707963267948966, 0, 0)
+        if 'end_camera' in shot:
+            span = max(1, shot['end_frame'] - shot['frame'] - 1)
+            for i in range(21):
+                pose = camera_at(shot, i / 20)
+                frame = shot['frame'] + span * i / 20
+                cam.location = (pose['x'], -pose['distance'], pose['aim_z'])
+                cam_data.lens = pose['focal']
+                cam.keyframe_insert(data_path='location', frame=frame)
+                cam_data.keyframe_insert(data_path='lens', frame=frame)
         marker = scene.timeline_markers.new(shot['id'], frame=shot['frame'])
         marker.camera = cam
         first = first or cam
@@ -212,6 +222,9 @@ def main():
     add_black_frame(scene, job.get('black_frame'))
     add_light_and_world(scene)
     configure_render(scene, job, opts['render'])
+    for location, rotation in [((0, 0, -.03), 0), ((0, 3, 4), 1.57079632679)]:
+        bpy.ops.mesh.primitive_plane_add(size=30, location=location, rotation=(rotation, 0, 0))
+        bpy.context.object.name = 'Backdrop' if rotation else 'Floor'
     if opts['save']:
         bpy.ops.wm.save_as_mainfile(filepath=opts['save'])
     if opts['render']:
