@@ -29,6 +29,8 @@ def face(d, t, s, vocal, beat, gaze, rim, paper):
     if s==10 and t<125.4:
         blink = .07
     for i,x in enumerate((-16,43)):
+        if s in (5,8,12):
+            i=1-i
         with d.at(x,-10):
             if i:
                 d.poly(INK,-18,-8,2,-21,20,-12,17,8,0,16,-17,7)
@@ -110,25 +112,30 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
             reach=min(1, u*4, (1-u)*5)
         right=(76+reach*75,-14-105*reach-10*melody)
         left=(-66,-5-8*drums)
+        if s==1:
+            right=(83+32*f,-69-36*f)
+        if s==3:
+            right=(65+58*f,-14-53*f)
         if s in (4,6,9):
             left=(-106+35*sin(beat),-83-55*drums)
             right=(114,-89+38*cos(beat))
         if s==15:
             right=(72+33*f,-12-134*f**4)
         if s==7:
-            right=(78-51*f,-22-58*f)
+            right=(78-51*f,-62-67*f)
         if rap:
             right=(120+22*cos(beat),-132-74*sin(beat)-40*voice)
             left=(-95+40*cos(beat),-72+71*sin(beat))
         if paper:
             d.poly('ac9788',-10,-65,40,-98,2,11,-24,32,a=.65)
             d.line(BONE,2,-47,-117,-7,-68,4,22)
+            d.poly('e3b175',-44,-86,-8,-68,-42,26,a=.42)
         if s>=17:
             right=(122,-105+42*sin(beat))
             left=(-85,-88-44*sin(beat))
         arm(d,(-54,-124),(-81,-66),left,rim,False)
         arm(d,(55,-122),(87+32*reach,-65-23*reach),right,rim,rap or s in (5,16))
-        if s==7:
+        if s==7 and u<.63:
             d.box(BONE,right[0]-12,right[1]-26,25,23,edge=2)
             d.line('c04732',3,right[0],right[1]-24,right[0],right[1]-8)
         with d.at(0,-215+voice*6,shared+.055*sin(beat)+.09*voice-lean*.5):

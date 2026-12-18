@@ -45,7 +45,37 @@ def frame(job, shot, number, width, height):
         y=349+(375+(cam['aim_z']-1.64)*250)*scale
     elif shot['shot_type']=='medium':
         y-=35
-    room(d,s,t,u,beat,colors,pan)
+    # Background parallax and a reverse axis during the cross-examination.
+    reverse=s in (5,8,12)
+    if reverse:
+        d.c.translate(1280,0)
+        d.c.scale(-1,1)
+    depth=1 if shot['shot_type']=='wide' else 1.23 if shot['shot_type']=='medium' else 1.56
+    with d.at(640,360,0,depth):
+        with d.at(-640,-360):
+            room(d,s,t,u,beat,colors,pan)
+    if s==1 and u<.8 and width>=height:
+        with d.at(742,67):
+            d.c.push_group()
+            d.box(INK,-12,-30,464,113,.86)
+            d.box(lamp,-12,-30,4,113)
+            d.text('THE ABSURDITY BUREAU',rim,8,0,18)
+            d.text('The Pendulum Leans',BONE,6,52,36)
+            d.c.pop_group_to_source()
+            d.c.paint_with_alpha(min(1,10*u,10*(.8-u)))
+    if s in (6,9):
+        # Paper dial turns a full revolution every eight eighth-notes.
+        with d.at(1012,147,beat/4):
+            for j in range(8):
+                with d.at(0,0,j*pi/4):
+                    d.box(lamp if j in (0,3,6) else BONE,-8,-92,16,33,edge=2)
+        d.oval(INK,1012,147,49,49)
+        d.text(f'{int(beat/pi*2)%8+1}',BONE,996,165,48)
+    if s>=17:
+        for j in range(23):
+            with d.at(804,652,(j-11)*.095*(.2+min(1,u*4) if s==17 else 1.2)):
+                d.poly(lamp if j%2 else wall,0,0,-28,-416,28,-416,a=.49)
+                d.line(BONE,1,0,0,-28,-416,a=.4)
     if rap:
         d.box(wall,0,0,1280,720,.68)
         streaks(d,t,colors)
@@ -58,15 +88,17 @@ def frame(job, shot, number, width, height):
         if s==2:
             with d.at(x+125,y,0,scale):
                 chair(d,min(1,2*u))
+    if s==2:
+        d.line('ff4339',4,938,y-82,938-418*min(1,u*3),y-86+3*sin(beat))
     if s==3:
-        with d.at(x-10,y,0,scale):
+        with d.at(x-50,y,0,scale):
             chair(d)
     portrait=width<height
     if portrait:
-        x=588
+        x=573 if wide else 603
         if not wide:
-            scale*=.55
-            y=254+373*scale
+            scale=min(1.13,scale*.48)
+            y=248+369*scale
     d.oval(INK,x,y,132*scale,18*scale,.72)
     if s==13:
         for i in (3,2,1):
@@ -91,11 +123,11 @@ def frame(job, shot, number, width, height):
     if s in (1,10):
         mx=1000-220*pan
     if s==5:
-        with d.at(x+235,y-120,0,scale):
+        with d.at(x+231,674,0,scale):
             d.poly('555462',-35,-46,34,-46,23,8,-24,8,edge=3)
             d.oval(INK,0,-46,34,6)
             for i in range(6):
-                d.box(BONE,-16+3*i,-75-(i+u*7)%6*26,18,21,edge=1)
+                d.box(BONE,-16+3*i+46*sin(t*3+i),-75-(i+u*7)%6*26,18,21,edge=1)
     if s==8:
         with d.at(x+210,y,0,scale):
             chair(d)
@@ -113,14 +145,22 @@ def frame(job, shot, number, width, height):
                     d.poly([wall,dark,rim,'cf9666',BONE][i],0,0,w,0,w*.55,420,w,720,0,720,edge=2)
                     d.line('ffdfa7',2,w,0,w*.55,420,w,720)
 
+        # Fold a flight of paper birds from the wall tally, one at a time.
+        for j in range(7):
+            v=(u*1.5-j*.09)
+            if 0<v<1:
+                with d.at(596+366*v,188+138*v-117*sin(pi*v)+j*12,.17,.56+v*.45):
+                    fold=9+29*sin(beat*.5+j)
+                    d.poly(BONE,-54,-fold,0,0,45,-15,12,16,-10,20,edge=2)
+                    d.poly('caa67a',-16,18,5,-fold,26,-fold-6,10,13,edge=2)
     if s==3:
-        mx-=90*min(1,3*u)
+        mx-=150*min(1,3*u)
     if s==16:
         mx-=180*max(0,(u-.42)/.58)
     my=y if wide else 564
     ms=1.03*scale if wide else min(1.27,scale*.88)
     if portrait:
-        mx=740
+        mx=753
         ms=min(.49,ms)
     if wide:
         with d.at((925-180*min(1,u*2.3) if paper and not portrait else mx),my,0,scale):
@@ -134,6 +174,12 @@ def frame(job, shot, number, width, height):
         d.line(lamp,3,mx-173,my+11,mx+170,my+11)
     with d.at(mx,my,.13*sin(beat) if s>=17 else 0,ms):
         king(d,s,t,u,beat,lamp)
+    if s==7:
+        with d.at(760-116*u,439+260*u, .22-.51*u, .85):
+            d.box(BONE,-67,-40,137,82,edge=4)
+            d.line('a12e34',3,-59,-28,61,-28)
+            d.text('FINE', 'a12e34',-43,12,33)
+            d.line('a12e34',3,-59,26,61,26)
     if s==4:
         with d.at(mx-33-120*u,215+440*u,5*u):
             d.box(BONE,-18,-23,36,46,edge=3)
@@ -170,8 +216,20 @@ def frame(job, shot, number, width, height):
             cx,cy,angle=803,y-9,0
         else:
             cx,cy,angle=mx+124,my+38,.16
+        if s==15:
+            # At the end of the rest, a final hop carries it under a chair foot.
+            travel=max(0,min(1,(u-.47)*2.5))
+            cx+=travel*83
+            cy-=44*abs(sin(travel*pi*3))*(1-travel)
+            angle+=travel*1.2
+        if s>=17:
+            cx,cy=mx+109,my+70
+            d.box('4e2634',cx-11,my+27,22,26,edge=3)
         with d.at(cx,cy,angle,.75 if wide else 1):
             crown(d)
+    if s>=17:
+        # Let the stage light catch the reunited pair.
+        d.box('ffad4d',0,0,1280,720,.055)
     if rap and number-shot['frame']<2 and s in (10,14):
         d.box(BONE,0,0,1280,720,.42)
     # Darken the frame corners without closing down the actors.

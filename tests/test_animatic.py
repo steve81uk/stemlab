@@ -122,3 +122,18 @@ class ReviewTests(unittest.TestCase):
         wave = np.sin(np.arange(8000)*.27)
         self.assertAlmostEqual(sync(wave,wave),1)
         self.assertLess(sync(wave,wave[::-1]),.98)
+
+    @unittest.skipUnless(__import__('shutil').which('blender'), 'Blender unavailable')
+    def test_portrait_midpoints(self):
+        script = """
+import json,runpy
+worker=runpy.run_path('blender/animatic.py')
+job=json.load(open('builds/pendulum/portrait_job.json'))
+for scene in job['scenes']:
+    t=(scene['frame']+scene['end_frame'])//2
+    image=worker['frame'](job,scene,t,270,480)
+    l,t,r,b=image.bounds['head']
+    assert 0<l<r<269 and 0<t<b<479, scene['id']
+"""
+        subprocess.run(['blender','-b','--python-exit-code','1','--python-expr',script],
+                       check=True,cwd=ROOT,capture_output=True)

@@ -62,3 +62,9 @@ Keep the exact start and end of each scene, and create child shots using absolut
 ## Verification method
 
 Use python -m scripts.review builds/pendulum/blender_job.json /tmp/film --clips with the same master path. For every non-black frame record the wolf and head alpha bounding boxes during drawing. Inspect each cut visually as well, since a bounding box alone cannot catch a foreground obstruction. Compare decoded mono audio to the master at 48 kHz in each scene at zero offset. Fail if any head touches an edge, audio correlation falls below .98, a video cannot be decoded, or the final frame is not black.
+
+## Full draft review
+
+First 6,780 PNG run across two workers took 307.263 s. S016 filled 43.5%, up from 19.4%. Reviewed contact frames at 5, 49 and 93% of each shot as they became available. Head bounding boxes cleared the edges but the stage was repetitive. Portrait midpoint tests put the ear at x=0 on S001, S007, S010 and S012. Rejected that crop. Reframed vertical actors independently. All 18 portrait midpoint heads then cleared the frame. This is not a full vertical render.
+
+Second pass adds an opening identity, reverse coverage on three shots, depth-dependent background scaling, a folding fan and a flight of paper birds. Moved the wastebasket up, put the ticket nearer the pocket, added a red inspection line and an eight-tick dial. The seated beat is a crouch. The shim and final crown are diagrammatic rather than simulated contacts. Animated a second full cut to check these changes in context.
