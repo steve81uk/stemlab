@@ -60,7 +60,7 @@ def validate_storyboard(storyboard: dict[str, Any], lyrics: dict[str, Any]) -> l
             errors.append(f"{scene_id}: ends beyond song duration")
 
         refs = scene.get("lyric_line_ids", [])
-        if not refs:
+        if not refs and scene.get("instrumental") is not True:
             errors.append(f"{scene_id}: no lyric line reference")
         for ref in refs:
             if ref not in lines:
@@ -71,3 +71,29 @@ def validate_storyboard(storyboard: dict[str, Any], lyrics: dict[str, Any]) -> l
     if abs(previous_end - duration) > TOLERANCE:
         errors.append(f"Storyboard ends at {previous_end:.2f}s but song lasts {duration:.2f}s")
     return errors
+
+
+def lint_storyboard(storyboard: dict[str, Any], lyrics: dict[str, Any]) -> list[str]:
+    """Return editorial suggestions separately from validation failures."""
+    from app.presets import load_directors
+
+    ranges = {p["id"]: p["shot_seconds"] for p in load_directors()}
+    lines = {line["id"]: line for line in lyrics.get("lines", [])}
+    warnings = []
+    for scene in storyboard["scenes"]:
+        sid = scene.get("id", "scene")
+        start, end = float(scene["start"]), float(scene["end"])
+        for ref in scene.get("lyric_line_ids", []):
+            line = lines.get(ref)
+            if line is None:
+                continue  # Unknown IDs are validation errors.
+            overlap = max(0, min(end, float(line["end"])) - max(start, float(line["start"])))
+            if overlap < 0.25:
+                warnings.append(f"{sid}: {ref} overlaps {overlap:.3f}s (<0.25s)")
+        director = scene.get("director_id")
+        if director in ranges:
+            low, high = ranges[director]
+            duration = round(end - start, 6)
+            if not low <= duration <= high:
+                warnings.append(f"{sid}: {duration:g}s outside {director} {low}–{high}s")
+    return warnings

@@ -10,7 +10,7 @@ from app.composition import storyboard_to_composition, validate_composition
 from app.exports import to_srt, to_vtt
 from app.lyrics import align_with_whisperx, build_lyrics
 from app.presets import load_directors, load_styles
-from app.storyboard import validate_lyrics, validate_storyboard
+from app.storyboard import lint_storyboard, validate_lyrics, validate_storyboard
 
 router = APIRouter(prefix='/api')
 
@@ -124,7 +124,7 @@ def put_storyboard(pid: str, body: dict[str, Any]) -> dict:
     if errors:
         raise HTTPException(422, {'errors': errors})
     _guard(lambda: projects.save(pid, 'storyboard', body))
-    return {'saved': True, 'scenes': len(body['scenes'])}
+    return {'saved': True, 'scenes': len(body['scenes']), 'warnings': lint_storyboard(body, lyrics)}
 
 
 @router.post('/projects/{pid}/composition')

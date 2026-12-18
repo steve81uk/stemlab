@@ -1,6 +1,6 @@
 # The Pendulum Leans · production notes
 
-The master is 241.44 seconds. The picture edit is [0, 226) at 30 fps, exactly 6,780 frames. Cut to black at the out point. The 226.6 outro and remaining fade are outside the edit. Finish audio with a short de-click at the boundary when rendering is authorised.
+The master is 241.44 seconds. The picture edit is [0, 226) at 30 fps, exactly 6,780 frames. Cut to black at the out point. The 226.6 outro and remaining fade are outside the edit. The job fades audio over six frame intervals and finishes on one black frame.
 
 Use the supplied section marks as absolute seconds. Keep the musical grid at 138 BPM in 4/4. StemLab reported 136 BPM (−2 BPM versus the supplied grid). An independent full-mix spectral flux check measured 137.87 BPM (−0.13). That global estimate does not establish local meter changes. Let the counter group eight eighth notes as 3+3+2, then let the rap interrupt the pattern. The wide starts 0.8 seconds before the instrumental section so the entire 149–160 drum dropout plays without a cut. Preserve the bridge pulse in the paper folds.
 
@@ -19,7 +19,7 @@ The 31 JPEG boards in the supplied Drive folder are illustrated pose and style r
 
 The metronome pivots at the escapement. The crown lags each reversal, finally falling free. After the break it stays on the floor until the closing chair reveal. The rig only represents Wolfgang with boxes. Camera notes, paper props, eye acting, style transitions and the final black cut are direction for the eventual render pass.
 
-## Evidence
+## Historical evidence from the first build
 
 - tests.txt captures the initial environment failure. retest.txt uses the existing /tmp/stemdeps on PYTHONPATH.
 - api.txt contains the three endpoint responses and isolated adversarial cases. The test project has a synthetic word solely for checking overwrite and validation. It is unrelated to the song.
@@ -29,13 +29,13 @@ The metronome pivots at the escapement. The crown lags each reversal, finally fa
 
 ## Alignment and handoff
 
-WhisperX small (English, CPU int8) ran on vocals.wav via app.lyrics.align_with_whisperx. The full pass produced 345 words. The first and only song lyrics submission used the words ending by 226 seconds and the picture duration. The saved lyrics were never rewritten. The full-pass review.tsv includes two words outside the edit. Scores are unweighted means by word start in half-open windows, not transcription accuracy. The rap scored 0.717 across 70 words, the bridge 0.826 across 45. Check the flagged words against an authorised lyric sheet before publishing captions.
+The immutable Suno alignment in `lyrics.json` supplies 55 lines. The scene mapping in `scene_lines.json` supersedes the previous WhisperX references. S001 and S007 are instrumental. All 18 shot lengths exceed the advisory director ranges. The original timings are intentional. See `suno-checks.txt` for current evidence. Older transcripts and review.tsv describe the superseded build.
 
-S001 anticipates L001, whose first word enters at 16.82. The held wide spans the tail of L038 and the pickup to L039. The composition copy preserves per-shot direction, look and sheet filenames as extra clip metadata. StemLab’s API adapter otherwise keeps only global style and camera notes.
+The app preserves shot look, director, reference sheet and instrumental status through the composition and job. Blender uses the per-shot aim height and a 36 mm horizontal sensor. The last six frame intervals fade the sound to zero and frame 6780 is black.
 
-The local run used Python 3.12, CPU Torch and torchaudio 2.5.1, Demucs 4.0.1, Librosa 0.10.2.post1 and WhisperX 3.3.1. CTranslate2 4.4.0 failed to import because its shared library requested an executable stack. Version 4.6.0 ran the adapter but violates WhisperX 3.3.1’s declared upper bound. Revalidate a compatible pair before making this a shared environment.
+For unrelated transcription work, use a separate environment for requirements-lyrics.txt because WhisperX 3.7.0 requires NumPy 2. The CPU test with CTranslate2 4.6.0 and Torch 2.7.1 used synthetic silence only. Default Pyannote checkpoint loading failed under Torch’s weights-only policy. A local test with scoped, explicitly allowlisted classes loaded the bundled checkpoint. VAD detected no speech. A forced decode of the same silence hallucinated “you”. The pins alone do not resolve the default checkpoint loader. Never transcribe this master again.
 
-The exact local Blender command is in submission.txt. For a portable proxy build, place the original WAV in the ignored data/uploads directory under the filename in blender_job.json. From the repository root run
+For a portable proxy build, place the original WAV in the ignored data/uploads directory under the filename in blender_job.json. From the repository root run
 
 ```sh
 blender -b -P blender/stemlab_rig.py -- builds/pendulum/blender_job.json --stride 2 --save data/marionette.blend

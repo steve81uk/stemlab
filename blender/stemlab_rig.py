@@ -1,4 +1,4 @@
-# Run inside Blender (not tested in Blender yet; written against the documented bpy API):
+# Run inside Blender 4.3:
 #   blender -b -P blender/stemlab_rig.py -- blender_job.json --save out.blend [--render out.mp4] [--stride 2]
 # Builds the Marionette rig, animates it from stem envelopes, adds cameras bound to timeline markers.
 import json
@@ -97,20 +97,17 @@ def animate(arm_obj, job, stride):
 
 
 def build_cameras(scene, job):
-    target = bpy.data.objects.new('FocusTarget', None)
-    target.location = (0, 0, 1.2)
-    scene.collection.objects.link(target)
     first = None
     for shot in job['scenes']:
         cam_data = bpy.data.cameras.new(shot['id'])
+        cam_data.sensor_fit = 'HORIZONTAL'
+        cam_data.sensor_width = 36
         cam_data.lens = shot['focal']
         cam = bpy.data.objects.new(shot['id'], cam_data)
-        cam.location = (0, -shot['distance'], 1.4)
+        cam.location = (0, -shot['distance'], shot.get('aim_z', 1.2))
         scene.collection.objects.link(cam)
-        track = cam.constraints.new('TRACK_TO')
-        track.target = target
-        track.track_axis = 'TRACK_NEGATIVE_Z'
-        track.up_axis = 'UP_Y'
+        # Level optical axis along +Y keeps the head plane perpendicular to the lens.
+        cam.rotation_euler = (1.5707963267948966, 0, 0)
         marker = scene.timeline_markers.new(shot['id'], frame=shot['frame'])
         marker.camera = cam
         first = first or cam
@@ -122,12 +119,37 @@ def add_lyric_markers(scene, job):
         scene.timeline_markers.new(f"{line['id']}: {line['text'][:40]}", frame=line['frame'])
 
 
-def add_audio(scene, path):
+def add_audio(scene, job):
+    path = job.get('audio_path')
     if not path or not Path(path).exists():
         return
     editor = scene.sequence_editor_create()
     strips = getattr(editor, 'strips', None) or editor.sequences
-    strips.new_sound('song', path, 1, 1)
+    sound = strips.new_sound('song', path, 1, 1)
+    fade = round(job.get('audio_fade_seconds', 0) * job['fps'])
+    if fade:
+        end = job['frames']
+        sound.frame_final_end = end + 1
+        sound.keyframe_insert(data_path='volume', frame=max(1, end - fade))
+        sound.volume = 0
+        sound.keyframe_insert(data_path='volume', frame=end)
+
+
+def add_black_frame(scene, frame):
+    if not frame:
+        return
+    scene.use_nodes = True
+    tree = scene.node_tree
+    tree.nodes.clear()
+    source = tree.nodes.new('CompositorNodeRLayers')
+    mix = tree.nodes.new('CompositorNodeMixRGB')
+    output = tree.nodes.new('CompositorNodeComposite')
+    tree.links.new(source.outputs['Image'], mix.inputs[1])
+    tree.links.new(mix.outputs[0], output.inputs['Image'])
+    mix.inputs[2].default_value = (0, 0, 0, 1)
+    for number, value in ((frame - 1, 0), (frame, 1)):
+        mix.inputs[0].default_value = value
+        mix.inputs[0].keyframe_insert(data_path='default_value', frame=number)
 
 
 def add_light_and_world(scene):
@@ -172,7 +194,8 @@ def main():
     animate(arm_obj, job, opts['stride'])
     build_cameras(scene, job)
     add_lyric_markers(scene, job)
-    add_audio(scene, job.get('audio_path'))
+    add_audio(scene, job)
+    add_black_frame(scene, job.get('black_frame'))
     add_light_and_world(scene)
     configure_render(scene, job, opts['render'])
     if opts['save']:

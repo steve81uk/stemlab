@@ -10,18 +10,21 @@ SCRIPT = ROOT / 'blender' / 'stemlab_rig.py'
 
 # First keyword match wins, so specific phrases come before general ones.
 SHOTS = [
-    ('extreme wide', 18, 18.0), ('extreme close', 135, 2.0), ('medium close', 50, 4.5),
-    ('close', 85, 3.0), ('medium', 35, 7.0), ('wide', 24, 12.0),
+    ('extreme wide', 18, 18.0, 1.0), ('extreme close', 135, 2.4, 1.8),
+    ('medium close', 50, 4.5, 1.5), ('close', 85, 3.0, 1.75),
+    ('medium', 35, 7.0, 1.2), ('wide', 24, 12.0, 1.0),
 ]
-DEFAULT_SHOT = (35, 7.0)
 
 
 def shot_camera(shot_type: str | None) -> dict[str, float]:
     text = (shot_type or '').lower()
-    for keyword, focal, distance in SHOTS:
+    for keyword, focal, distance, aim in SHOTS:
         if keyword in text:
-            return {'focal': focal, 'distance': distance}
-    return {'focal': DEFAULT_SHOT[0], 'distance': DEFAULT_SHOT[1]}
+            break
+    else:
+        focal, distance, aim = 35, 7.0, 1.2
+    return {'focal': focal, 'distance': distance, 'aim_z': aim,
+            'frame_height': distance * 36 / focal * 9 / 16}
 
 
 def _frame(seconds: float, fps: float) -> int:
@@ -40,12 +43,18 @@ def build_job(composition: dict[str, Any], lyrics: dict[str, Any], envelopes: di
             'id': meta.get('scene_id', clip['clip_id']), 'start': start, 'end': end,
             'frame': _frame(start, fps), 'end_frame': _frame(end, fps),
             'shot_type': meta.get('shot_type'), 'camera_note': meta.get('camera'),
+            'instrumental': meta.get('instrumental', False),
+            **{key: meta.get(key) for key in ('look', 'director_id', 'reference_sheet')},
             **shot_camera(meta.get('shot_type')),
         })
+    end_black = next((clip for layer in composition['layers'] if layer['id'] == 'effects'
+                      for clip in layer['clips'] if clip['clip_id'] == 'end_black'), None)
     duration = float(composition['duration'])
     return {
         'schema_version': '1.0', 'project_id': composition.get('project_id', ''), 'rig': 'marionette',
         'fps': fps, 'frames': _frame(duration, fps) - 1, 'duration': duration,
+        'black_frame': _frame(duration, fps) - 1 if end_black else None,
+        'audio_fade_seconds': end_black['audio_fade_seconds'] if end_black else 0,
         'resolution': list(resolution), 'audio_path': audio_path,
         'style': {'id': style['id'], 'name': style['name']} if style else None,
         'envelopes': envelopes, 'scenes': scenes,

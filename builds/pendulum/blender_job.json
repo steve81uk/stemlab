@@ -5,6 +5,8 @@
   "fps": 30,
   "frames": 6780,
   "duration": 226.0,
+  "black_frame": 6780,
+  "audio_fade_seconds": 0.2,
   "resolution": [
     1920,
     1080
@@ -32,8 +34,14 @@
       "end_frame": 316,
       "shot_type": "extreme close",
       "camera_note": "centred, level lens",
+      "instrumental": true,
+      "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797449918976.jpg",
       "focal": 135,
-      "distance": 2.0
+      "distance": 2.4,
+      "aim_z": 1.8,
+      "frame_height": 0.35999999999999993
     },
     {
       "id": "S002",
@@ -43,8 +51,14 @@
       "end_frame": 835,
       "shot_type": "wide",
       "camera_note": "centred, level lens",
+      "instrumental": false,
+      "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797451153284.jpg",
       "focal": 24,
-      "distance": 12.0
+      "distance": 12.0,
+      "aim_z": 1.0,
+      "frame_height": 10.125
     },
     {
       "id": "S003",
@@ -54,8 +68,14 @@
       "end_frame": 1249,
       "shot_type": "medium",
       "camera_note": "centred, level lens",
+      "instrumental": false,
+      "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797449853188.jpg",
       "focal": 35,
-      "distance": 7.0
+      "distance": 7.0,
+      "aim_z": 1.2,
+      "frame_height": 4.05
     },
     {
       "id": "S004",
@@ -65,8 +85,14 @@
       "end_frame": 1639,
       "shot_type": "close",
       "camera_note": "centred, level lens",
+      "instrumental": false,
+      "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797449918976.jpg",
       "focal": 85,
-      "distance": 3.0
+      "distance": 3.0,
+      "aim_z": 1.75,
+      "frame_height": 0.7147058823529411
     },
     {
       "id": "S005",
@@ -76,8 +102,14 @@
       "end_frame": 2089,
       "shot_type": "medium close",
       "camera_note": "centred, level lens",
+      "instrumental": false,
+      "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797449918976.jpg",
       "focal": 50,
-      "distance": 4.5
+      "distance": 4.5,
+      "aim_z": 1.5,
+      "frame_height": 1.8225000000000002
     },
     {
       "id": "S006",
@@ -87,8 +119,14 @@
       "end_frame": 2503,
       "shot_type": "wide",
       "camera_note": "centred, level lens",
+      "instrumental": false,
+      "look": "paper-cut wall counter against hyperreal-film",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797451153284.jpg",
       "focal": 24,
-      "distance": 12.0
+      "distance": 12.0,
+      "aim_z": 1.0,
+      "frame_height": 10.125
     },
     {
       "id": "S007",
@@ -98,8 +136,14 @@
       "end_frame": 2917,
       "shot_type": "close",
       "camera_note": "centred, level lens",
+      "instrumental": true,
+      "look": "paper-cut wall counter against hyperreal-film",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797449918976.jpg",
       "focal": 85,
-      "distance": 3.0
+      "distance": 3.0,
+      "aim_z": 1.75,
+      "frame_height": 0.7147058823529411
     },
     {
       "id": "S008",
@@ -109,8 +153,14 @@
       "end_frame": 3340,
       "shot_type": "medium",
       "camera_note": "centred, level lens",
+      "instrumental": false,
+      "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797451153284.jpg",
       "focal": 35,
-      "distance": 7.0
+      "distance": 7.0,
+      "aim_z": 1.2,
+      "frame_height": 4.05
     },
     {
       "id": "S009",
@@ -120,8 +170,14 @@
       "end_frame": 3757,
       "shot_type": "wide",
       "camera_note": "centred, level lens",
+      "instrumental": false,
+      "look": "paper-cut wall counter against hyperreal-film",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797451153284.jpg",
       "focal": 24,
-      "distance": 12.0
+      "distance": 12.0,
+      "aim_z": 1.0,
+      "frame_height": 10.125
     },
     {
       "id": "S010",
@@ -131,8 +187,14 @@
       "end_frame": 3913,
       "shot_type": "extreme close",
       "camera_note": "snap zoom and hold",
+      "instrumental": false,
+      "look": "anime-cel",
+      "director_id": "kinetic-maximalist",
+      "reference_sheet": "1797449126756.jpg",
       "focal": 135,
-      "distance": 2.0
+      "distance": 2.4,
+      "aim_z": 1.8,
+      "frame_height": 0.35999999999999993
     },
     {
       "id": "S011",
@@ -142,8 +204,14 @@
       "end_frame": 4069,
       "shot_type": "medium",
       "camera_note": "snap zoom and hold",
+      "instrumental": false,
+      "look": "anime-cel",
+      "director_id": "kinetic-maximalist",
+      "reference_sheet": "1797449126756.jpg",
       "focal": 35,
-      "distance": 7.0
+      "distance": 7.0,
+      "aim_z": 1.2,
+      "frame_height": 4.05
     },
     {
       "id": "S012",
@@ -153,8 +221,14 @@
       "end_frame": 4225,
       "shot_type": "close",
       "camera_note": "snap zoom and hold",
+      "instrumental": false,
+      "look": "anime-cel",
+      "director_id": "kinetic-maximalist",
+      "reference_sheet": "1797449126756.jpg",
       "focal": 85,
-      "distance": 3.0
+      "distance": 3.0,
+      "aim_z": 1.75,
+      "frame_height": 0.7147058823529411
     },
     {
       "id": "S013",
@@ -164,8 +238,14 @@
       "end_frame": 4366,
       "shot_type": "wide",
       "camera_note": "snap zoom and hold",
+      "instrumental": false,
+      "look": "anime-cel",
+      "director_id": "kinetic-maximalist",
+      "reference_sheet": "1797449126756.jpg",
       "focal": 24,
-      "distance": 12.0
+      "distance": 12.0,
+      "aim_z": 1.0,
+      "frame_height": 10.125
     },
     {
       "id": "S014",
@@ -175,8 +255,14 @@
       "end_frame": 4471,
       "shot_type": "medium close",
       "camera_note": "snap zoom and hold",
+      "instrumental": false,
+      "look": "anime-cel",
+      "director_id": "kinetic-maximalist",
+      "reference_sheet": "1797449126756.jpg",
       "focal": 50,
-      "distance": 4.5
+      "distance": 4.5,
+      "aim_z": 1.5,
+      "frame_height": 1.8225000000000002
     },
     {
       "id": "S015",
@@ -186,8 +272,14 @@
       "end_frame": 5209,
       "shot_type": "wide",
       "camera_note": "locked tripod",
+      "instrumental": false,
+      "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797451153284.jpg",
       "focal": 24,
-      "distance": 12.0
+      "distance": 12.0,
+      "aim_z": 1.0,
+      "frame_height": 10.125
     },
     {
       "id": "S016",
@@ -197,8 +289,14 @@
       "end_frame": 6073,
       "shot_type": "wide",
       "camera_note": "unbroken slow dolly",
+      "instrumental": false,
+      "look": "papercraft-diorama",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797451176976.jpg",
       "focal": 24,
-      "distance": 12.0
+      "distance": 12.0,
+      "aim_z": 1.0,
+      "frame_height": 10.125
     },
     {
       "id": "S017",
@@ -208,8 +306,14 @@
       "end_frame": 6481,
       "shot_type": "medium",
       "camera_note": "gentle lateral sway",
+      "instrumental": false,
+      "look": "warm hyperreal-film",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797449132722.jpg",
       "focal": 35,
-      "distance": 7.0
+      "distance": 7.0,
+      "aim_z": 1.2,
+      "frame_height": 4.05
     },
     {
       "id": "S018",
@@ -219,260 +323,291 @@
       "end_frame": 6781,
       "shot_type": "close",
       "camera_note": "gentle lateral sway",
+      "instrumental": false,
+      "look": "warm hyperreal-film",
+      "director_id": "symmetrist",
+      "reference_sheet": "1797449918976.jpg",
       "focal": 85,
-      "distance": 3.0
+      "distance": 3.0,
+      "aim_z": 1.75,
+      "frame_height": 0.7147058823529411
     }
   ],
   "lyrics": [
     {
       "id": "L001",
-      "frame": 506,
-      "text": "It moved again."
+      "frame": 317,
+      "text": "tick tick tick, it moved again."
     },
     {
       "id": "L002",
-      "frame": 584,
-      "text": "It moved again."
+      "frame": 413,
+      "text": "tick tick tick, it moved again."
     },
     {
       "id": "L003",
-      "frame": 715,
-      "text": "It moved again."
+      "frame": 834,
+      "text": "wolfgang walks into the practice room."
     },
     {
       "id": "L004",
-      "frame": 835,
-      "text": "Wolfgang walks into the practice room."
+      "frame": 922,
+      "text": "the metronome is wearing a tiny crown."
     },
     {
       "id": "L005",
-      "frame": 921,
-      "text": "The metronome is wearing tiny crown."
+      "frame": 1012,
+      "text": "he says keep it steady. keep it low."
     },
     {
       "id": "L006",
-      "frame": 1013,
-      "text": "He says, keep it steady, keep it low."
+      "frame": 1084,
+      "text": "it smirks and it winds itself down."
     },
     {
       "id": "L007",
-      "frame": 1085,
-      "text": "It smirks and it winds itself down."
+      "frame": 1220,
+      "text": "he nods on the downbeat."
     },
     {
       "id": "L008",
-      "frame": 1222,
-      "text": "He nods on the downbeat."
+      "frame": 1312,
+      "text": "it nods back a little late."
     },
     {
       "id": "L009",
-      "frame": 1314,
-      "text": "It nods back a little late."
+      "frame": 1414,
+      "text": "he says that's not a groove, that's a rumour."
     },
     {
       "id": "L010",
-      "frame": 1416,
-      "text": "He says that's not a groove, that's a rumour He"
+      "frame": 1479,
+      "text": "it says you're early, wolf. i'm great."
     },
     {
       "id": "L011",
-      "frame": 1486,
-      "text": "says you're early, wolf, I'm great But the pendulum grins"
+      "frame": 1638,
+      "text": "the pendulum grins."
     },
     {
       "id": "L012",
-      "frame": 1742,
-      "text": "The pendulum leans The whole room slips out of its"
+      "frame": 1743,
+      "text": "the pendulum leans."
     },
     {
       "id": "L013",
-      "frame": 1980,
-      "text": "seams Tick, tick, tick It moved again I was on"
+      "frame": 1846,
+      "text": "the whole room slips out of its seams."
     },
     {
       "id": "L014",
-      "frame": 2210,
-      "text": "the eatin', it was not my friend"
+      "frame": 2088,
+      "text": "tick tick tick, it moved again."
     },
     {
       "id": "L015",
-      "frame": 2340,
-      "text": "Moved again Wolfgang counts and Wolfgang does not win"
+      "frame": 2184,
+      "text": "i was on the beat and it was not my friend."
     },
     {
       "id": "L016",
-      "frame": 2532,
-      "text": "Wolfgang does not win"
+      "frame": 2297,
+      "text": "tick tick tick, it moved again."
     },
     {
       "id": "L017",
-      "frame": 2855,
-      "text": "Wolfgang does not."
+      "frame": 2386,
+      "text": "wolfgang counts, and wolfgang does not win."
     },
     {
       "id": "L018",
       "frame": 2915,
-      "text": "The floor goes crooked, the walls go thin."
+      "text": "the floor goes crooked."
     },
     {
       "id": "L019",
-      "frame": 2969,
-      "text": "The kick drum trips on the stairs, not there."
+      "frame": 2944,
+      "text": "the walls go thin."
     },
     {
       "id": "L020",
-      "frame": 3019,
-      "text": "We clats in the gap, what the clap should be."
+      "frame": 2969,
+      "text": "the kick drum trips on a stair that's not there."
     },
     {
       "id": "L021",
-      "frame": 3071,
-      "text": "The gap says, sorry, I'm out of air."
+      "frame": 3020,
+      "text": "he claps in the gap where the clap should be."
     },
     {
       "id": "L022",
-      "frame": 3122,
-      "text": "I told her to take a break."
+      "frame": 3071,
+      "text": "the gap says sorry, i'm out of air."
     },
     {
       "id": "L023",
-      "frame": 3151,
-      "text": "It took a rest, the whole rest."
+      "frame": 3122,
+      "text": "i told it take a break."
     },
     {
       "id": "L024",
-      "frame": 3186,
-      "text": "No sound, again, not impressed."
+      "frame": 3150,
+      "text": "it took a rest."
     },
     {
       "id": "L025",
-      "frame": 3227,
-      "text": "He stomps and suckles it, chomps and rain."
+      "frame": 3171,
+      "text": "a whole rest. no sound."
     },
     {
       "id": "L026",
-      "frame": 3281,
-      "text": "It hums a different phrase."
+      "frame": 3200,
+      "text": "i am not impressed."
     },
     {
       "id": "L027",
-      "frame": 3336,
-      "text": "And"
+      "frame": 3227,
+      "text": "he stomps in circles."
     },
     {
       "id": "L028",
-      "frame": 3376,
-      "text": "moved again."
+      "frame": 3256,
+      "text": "it counts in rain."
     },
     {
       "id": "L029",
-      "frame": 3446,
-      "text": "I was on the beat and it was not my"
+      "frame": 3280,
+      "text": "it hums a different refrain."
     },
     {
       "id": "L030",
-      "frame": 3519,
-      "text": "friend."
+      "frame": 3339,
+      "text": "tick tick tick, it moved again."
     },
     {
       "id": "L031",
-      "frame": 3617,
-      "text": "Wolfgang count, some Wolfgang does an outburst Scratch, scratch, snap,"
+      "frame": 3435,
+      "text": "i was on the beat and it was not my friend."
     },
     {
       "id": "L032",
-      "frame": 3779,
-      "text": "stutter, stop The pendulum's a drummer and it will not"
+      "frame": 3547,
+      "text": "tick tick tick, it moved again."
     },
     {
       "id": "L033",
-      "frame": 3845,
-      "text": "drop Black crumble cut, Wolfgang's on the floor When the"
+      "frame": 3637,
+      "text": "wolfgang counts, and wolfgang does not win."
     },
     {
       "id": "L034",
-      "frame": 3923,
-      "text": "floor is shut, tight, tight, tight, tight The clock has"
+      "frame": 3755,
+      "text": "scratch, snap, stutter, stop."
     },
     {
       "id": "L035",
-      "frame": 3995,
-      "text": "your cups and the hiccups talk I said stop it,"
+      "frame": 3803,
+      "text": "the pendulum's a drummer and it will not drop."
     },
     {
       "id": "L036",
-      "frame": 4091,
-      "text": "show me both hands Very professional, I've seen the face"
+      "frame": 3858,
+      "text": "click, clack, crumble, cut."
     },
     {
       "id": "L037",
-      "frame": 4244,
-      "text": "It swings both ways and I still lose I asked"
+      "frame": 3886,
+      "text": "wolfgang's on the floor and the floor is shut."
     },
     {
       "id": "L038",
-      "frame": 4365,
-      "text": "for a pause, it gave me a groove"
+      "frame": 3943,
+      "text": "tight tick, tight tock,"
     },
     {
       "id": "L039",
-      "frame": 5209,
-      "text": "No drums, no tick Just a baritone and a room"
+      "frame": 3980,
+      "text": "the clock has hiccups and the hiccups talk."
     },
     {
       "id": "L040",
-      "frame": 5349,
-      "text": "The woodblock waits at the edge of the tune He"
+      "frame": 4046,
+      "text": "i said stop. it showed me both hands."
     },
     {
       "id": "L041",
-      "frame": 5454,
-      "text": "sings the pulse that he thinks is true"
+      "frame": 4145,
+      "text": "very professional. i've seen the face."
     },
     {
       "id": "L042",
-      "frame": 5615,
-      "text": "It sings it back"
+      "frame": 4242,
+      "text": "it swings both ways and i still lose."
     },
     {
       "id": "L043",
-      "frame": 5714,
-      "text": "And it almost is"
+      "frame": 4347,
+      "text": "i asked for a pause. it gave me a bruise."
     },
     {
       "id": "L044",
-      "frame": 5818,
-      "text": "Then the quiet leans in"
+      "frame": 5209,
+      "text": "no drums. no tick."
     },
     {
       "id": "L045",
-      "frame": 5932,
-      "text": "The beat comes home"
+      "frame": 5262,
+      "text": "just a baritone and a room."
     },
     {
       "id": "L046",
-      "frame": 6144,
-      "text": "Move again, I fell off the beat and it caught"
+      "frame": 5350,
+      "text": "the woodblock waits at the edge of the tune."
     },
     {
       "id": "L047",
-      "frame": 6239,
-      "text": "me then."
+      "frame": 5449,
+      "text": "he sings the pulse that he thinks is true."
     },
     {
       "id": "L048",
-      "frame": 6322,
-      "text": "Move again, Wolfgang counts"
+      "frame": 5614,
+      "text": "it sings it back and it almost is."
     },
     {
       "id": "L049",
-      "frame": 6447,
-      "text": "and nobody wins."
+      "frame": 5818,
+      "text": "then the quiet leans in."
     },
     {
       "id": "L050",
+      "frame": 5933,
+      "text": "the beat comes home."
+    },
+    {
+      "id": "L051",
+      "frame": 6072,
+      "text": "tick tick tick, we moved again."
+    },
+    {
+      "id": "L052",
+      "frame": 6168,
+      "text": "i fell off the beat and it caught me then."
+    },
+    {
+      "id": "L053",
+      "frame": 6278,
+      "text": "tick tick tick, we moved again."
+    },
+    {
+      "id": "L054",
+      "frame": 6368,
+      "text": "wolfgang counts, and nobody wins."
+    },
+    {
+      "id": "L055",
       "frame": 6590,
-      "text": "Wolfgang counts, nobody wins."
+      "text": "wolfgang counts, and nobody wins."
     }
   ]
 }

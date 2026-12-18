@@ -8,6 +8,8 @@ A dark trip-hop baritone, a burst of rap and a very expensive raised eyebrow. Co
 
 Music by The Absurdity Bureau. This video edit cuts to black at 3:46, ahead of the album track’s fade.
 
+AI disclosure — AI tools assisted the music and visual development of this project.
+
 ## Chapters
 
 00:00 The royal inspection
@@ -21,6 +23,7 @@ Music by The Absurdity Bureau. This video edit cuts to black at 3:46, ahead of t
 02:29 Instrumental break
 02:53 Bridge
 03:22 Final chorus
+03:46 Outro — cut to black
 
 ## Tags
 
@@ -41,3 +44,7 @@ One eyebrow versus a crowned metronome. Count four through the rap. #ThePendulum
 ## Reels
 
 The drums disappear. A tiny crown rolls across the floor. Who blinks first? #TheAbsurdityBureau #TripHop
+
+## Production note
+
+The 03:46 outro marks the end of the edit. YouTube may ignore a chapter with no remaining runtime. Only the 9:16 safe zones have a supplied source. The 1:1 and 4:5 margins are unverified placeholders.
