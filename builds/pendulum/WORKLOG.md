@@ -31,3 +31,9 @@ Run python -m scripts.rebuild to reproduce the two jobs. Reuse the original meas
 ## Looks
 
 18 four-colour keys shared between the 3D light, background and coat material and the illustrative pass. Punchier keys on kinetic shots. The light holds through each shot.
+
+## Artwork review
+
+Rejected a shaded box render for editorial review. The delivery pass is drawn with Pycairo inside Blender workers using the same camera plan, stem data and colour keys. The separate rig remains a technical 3D blocking pass. Wolfgang is an articulated drawing, based on the grey tufted turnaround, dark coat and cyan eyepiece on sheet 1797451153284.jpg. The walnut antagonist conducts in half time. New hands point, pocket a fine, conduct and offer a chair. The rap uses ink streaks and ghost poses. The bridge uses cutout shadows, fold lines and a sliding ramp.
+
+Rendered a midpoint sheet for all 18 scenes. The first composition cut off the jaw in S001 and S010. Offset the aim for the illustrated skull and scaled down the ears' framing. Second pass initially failed on a missing GOLD import, fixed it. Second sheet exposed tight upper margins, an ungrounded ramp and paper crossing the face. Adjusted the close framing again, anchored the ramp, routed flying fines upstage and added per-frame alpha bounds for the head and full silhouette.

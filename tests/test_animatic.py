@@ -54,3 +54,14 @@ class Tools(unittest.TestCase):
         from app.art import palette
         shots = json.loads((PACK / 'blender_job.json').read_text())['scenes']
         self.assertEqual(len(set(map(palette, shots))), 18)
+
+    @unittest.skipUnless(__import__('shutil').which('blender'), 'Blender unavailable')
+    def test_ink(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(['blender','-b','--python-exit-code','1','-P',str(ROOT / 'blender/animatic.py'),
+                            '--',str(PACK / 'blender_job.json'),'S010','3757','3758','640','360',d],
+                           check=True, capture_output=True)
+            for frame in json.loads((Path(d)/'bounds.json').read_text()):
+                x,y,right,bottom = frame['head']
+                self.assertTrue(0 < x < right < 639 and 0 < y < bottom < 359)
