@@ -1,0 +1,51 @@
+name: Deploy Hugging Face Space
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'space/**'
+      - 'app/**'
+      - 'requirements.txt'
+      - '.github/workflows/space.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: stemlab-space
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare Space build context
+        run: |
+          cp -R app requirements.txt space/
+          python -m pip install huggingface_hub==0.36.0
+      - name: Upload to Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ secrets.HF_SPACE }}
+        run: |
+          : "${HF_TOKEN:?Set the HF_TOKEN repository secret}"
+          : "${HF_SPACE:?Set HF_SPACE to owner/space-name}"
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+
+          HfApi(token=os.environ["HF_TOKEN"]).upload_folder(
+              repo_id=os.environ["HF_SPACE"],
+              repo_type="space",
+              folder_path="space",
+              delete_patterns=["app/*"],
+              commit_message=f"Deploy StemLab {os.environ['GITHUB_SHA']}",
+          )
+          PY
