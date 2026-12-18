@@ -108,3 +108,17 @@ class RenderTests(unittest.TestCase):
         warnings=lint_storyboard(read('storyboard'),read('lyrics'))
         self.assertEqual(len(warnings),18)
         self.assertEqual([w[:4] for w in warnings if 'acknowledged' in w],['S015','S016'])
+
+
+class ReviewTests(unittest.TestCase):
+    def test_visible_bounds(self):
+        from scripts.review import margins
+        height, margin = margins([{'head':[5,10,40,25], 'wolf':[2,10,40,59]}], 100, 100)
+        self.assertEqual((height, margin),(.5,5))
+
+    def test_audio_offset(self):
+        import numpy as np
+        from scripts.review import sync
+        wave = np.sin(np.arange(8000)*.27)
+        self.assertAlmostEqual(sync(wave,wave),1)
+        self.assertLess(sync(wave,wave[::-1]),.98)

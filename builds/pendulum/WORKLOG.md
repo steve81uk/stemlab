@@ -58,3 +58,7 @@ Keep the exact start and end of each scene, and create child shots using absolut
 | S007 | 88.0, 92.6 | Cutout, stolen ticket, breast pocket |
 | S008 | 101.9, 106.6 | Wobble, paper shim, inspection |
 | S009 | 115.9, 120.6 | Curl, entanglement, recoil |
+
+## Verification method
+
+Use python -m scripts.review builds/pendulum/blender_job.json /tmp/film --clips with the same master path. For every non-black frame record the wolf and head alpha bounding boxes during drawing. Inspect each cut visually as well, since a bounding box alone cannot catch a foreground obstruction. Compare decoded mono audio to the master at 48 kHz in each scene at zero offset. Fail if any head touches an edge, audio correlation falls below .98, a video cannot be decoded, or the final frame is not black.
