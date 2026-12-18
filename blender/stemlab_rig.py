@@ -10,6 +10,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.art import palette, rgb
 from app.camera import camera_at
 from app.rigspec import BONES, DEFAULT_RADIUS, RADIUS, REACTIVE_MAP  # noqa: E402
 
@@ -225,6 +226,22 @@ def main():
     for location, rotation in [((0, 0, -.03), 0), ((0, 3, 4), 1.57079632679)]:
         bpy.ops.mesh.primitive_plane_add(size=30, location=location, rotation=(rotation, 0, 0))
         bpy.context.object.name = 'Backdrop' if rotation else 'Floor'
+    tint = bpy.data.materials.new('Coat')
+    tint.use_nodes = True
+    bpy.data.objects['MarionetteBody'].data.materials.append(tint)
+    base = tint.node_tree.nodes.get('Principled BSDF').inputs['Base Color']
+    sky = scene.world.node_tree.nodes['Background'].inputs[0]
+    key = bpy.data.lights['Key']
+    for shot in job['scenes']:
+        dark, wall, accent, lamp = palette(shot)
+        for frame in (shot['frame'], shot['end_frame'] - 1):
+            key.color = rgb(lamp)
+            key.energy = 5 if shot.get('director_id') == 'kinetic-maximalist' else 3
+            key.keyframe_insert(data_path='color', frame=frame)
+            key.keyframe_insert(data_path='energy', frame=frame)
+            for socket, value in ((base, wall), (sky, dark)):
+                socket.default_value = (*rgb(value), 1)
+                socket.keyframe_insert(data_path='default_value', frame=frame)
     if opts['save']:
         bpy.ops.wm.save_as_mainfile(filepath=opts['save'])
     if opts['render']:

@@ -27,3 +27,7 @@ Horizontal 36 mm sensor, level optical axis. Nominal two-metre silhouette. Push,
 | Extreme wide | 18 | 4.75 | 42% |
 
 Run python -m scripts.rebuild to reproduce the two jobs. Reuse the original measured envelope arrays and stem paths, never the old lyric markers.
+
+## Looks
+
+18 four-colour keys shared between the 3D light, background and coat material and the illustrative pass. Punchier keys on kinetic shots. The light holds through each shot.

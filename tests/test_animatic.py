@@ -49,3 +49,8 @@ class Tools(unittest.TestCase):
         for a,b in zip(portrait['scenes'], landscape['scenes'], strict=True):
             self.assertAlmostEqual(a['focal'] / b['focal'], 256/81)
             self.assertEqual(a['frame_height'], b['frame_height'])
+
+    def test_looks(self):
+        from app.art import palette
+        shots = json.loads((PACK / 'blender_job.json').read_text())['scenes']
+        self.assertEqual(len(set(map(palette, shots))), 18)
