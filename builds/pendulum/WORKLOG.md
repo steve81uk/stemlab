@@ -43,3 +43,18 @@ Rendered a midpoint sheet for all 18 scenes. The first composition cut off the j
 From the root, run python -m scripts.film builds/pendulum/blender_job.json /tmp/film --workers 2 --width 640 --audio /path/to/master.wav --clips. Use the same command to resume. Ctrl-C or SIGTERM stops workers. An incomplete shot is recomputed. Completed shots require the expected frame count, PNG dimensions, end marker and SHA-256 of every image and silhouette log. One Blender process per shot takes explicit inclusive frame numbers and draws the ink stage to PNG. Hard links assemble the frame timeline without copying storage. FFmpeg encodes directly from the sequence, including the three 8-second extracts. The master is read only during encoding, so changing audio alone does not invalidate frames.
 
 Eight-frame integration trial: cancel exit 130. First complete run 6.238 s. Warm resume skipped S001 and S002 in 0.608 s. Replacing 000005.png with invalid bytes caused just S002 to rerun (4.668 s).
+
+## Editorial options — proposed only
+
+Keep the exact start and end of each scene, and create child shots using absolute seconds only if approved later. All 18 duration advisories remain visible. S015 and S016 explicitly acknowledge their long holds. No editorial split in the delivered movie.
+
+| Parent | Proposed interior cuts | Coverage in order |
+|---|---|---|
+| S002 | 16.3, 22.1 | Room, folding hinge, ruler's red line |
+| S003 | 32.4, 37.0 | Sit, clock slides, off-centre two-shot |
+| S004 | 48.1 | Eye track, twitch and falling ticket |
+| S005 | 59.6, 64.6 | Ticket climb, waiting paw, bypass |
+| S006 | 74.2, 78.8 | Counter, third group, collective bow |
+| S007 | 88.0, 92.6 | Cutout, stolen ticket, breast pocket |
+| S008 | 101.9, 106.6 | Wobble, paper shim, inspection |
+| S009 | 115.9, 120.6 | Curl, entanglement, recoil |

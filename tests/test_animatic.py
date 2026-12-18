@@ -101,3 +101,10 @@ class RenderTests(unittest.TestCase):
             (p/'done.json').write_text('{"hashes":[]}')
             (p/'000001.png').write_bytes(b'truncated')
             self.assertFalse(valid(p,dict(frame=1,end_frame=2),640,360))
+
+    def test_intentional_holds_stay_visible(self):
+        from app.storyboard import lint_storyboard
+        from scripts.rebuild import read
+        warnings=lint_storyboard(read('storyboard'),read('lyrics'))
+        self.assertEqual(len(warnings),18)
+        self.assertEqual([w[:4] for w in warnings if 'acknowledged' in w],['S015','S016'])

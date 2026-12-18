@@ -95,5 +95,7 @@ def lint_storyboard(storyboard: dict[str, Any], lyrics: dict[str, Any]) -> list[
             low, high = ranges[director]
             duration = round(end - start, 6)
             if not low <= duration <= high:
-                warnings.append(f"{sid}: {duration:g}s outside {director} {low}–{high}s")
+                note = scene.get("duration_acknowledgement")
+                suffix = f" (acknowledged: {note})" if note else ""
+                warnings.append(f"{sid}: {duration:g}s outside {director} {low}–{high}s{suffix}")
     return warnings

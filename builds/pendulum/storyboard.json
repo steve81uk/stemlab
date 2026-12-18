@@ -337,7 +337,8 @@
       "audio_event": "Drum-free 149–160, instrumental from 149.8",
       "director_id": "symmetrist",
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
-      "reference_sheet": "1797451153284.jpg"
+      "reference_sheet": "1797451153284.jpg",
+      "duration_acknowledgement": "Hold across the entire drum dropout and crown roll."
     },
     {
       "id": "S016",
@@ -363,7 +364,8 @@
       "audio_event": "bridge",
       "director_id": "symmetrist",
       "look": "papercraft-diorama",
-      "reference_sheet": "1797451176976.jpg"
+      "reference_sheet": "1797451176976.jpg",
+      "duration_acknowledgement": "One continuous paper-room dolly through the bridge."
     },
     {
       "id": "S017",
