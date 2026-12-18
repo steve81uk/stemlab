@@ -1,0 +1,117 @@
+# StemLab capability registry. Every entry is a CANDIDATE until `python -m app.registry verify` confirms it.
+# cat: category  flag: licence or safety flag to review  consent: needs rights holder consent  src: where it was named
+version: 1
+tools:
+  # Core, already used
+  - {id: demucs, repo: facebookresearch/demucs, cat: separation, role: six stem separation, status: core, probe: 'bin:demucs', pip: demucs}
+  - {id: librosa, repo: librosa/librosa, cat: analysis, role: tempo key beats spectrograms, status: core, probe: 'py:librosa', pip: librosa}
+  - {id: ffmpeg, repo: FFmpeg/FFmpeg, cat: render, role: encode mux filters, status: core, probe: 'bin:ffmpeg', flag: lgpl-gpl-build-check}
+  - {id: wavesurfer, repo: katspaugh/wavesurfer.js, cat: ui, role: browser waveforms, status: core, npm: wavesurfer.js}
+  # Lyrics and transcripts
+  - {id: whisperx, repo: m-bain/whisperX, cat: lyrics, role: word level alignment, status: planned, probe: 'py:whisperx', pip: whisperx, src: voice20}
+  - {id: stable-ts, repo: jianfch/stable-ts, cat: lyrics, role: forced alignment of known lyrics, status: planned, probe: 'py:stable_whisper', pip: stable-ts}
+  - {id: whisper, repo: openai/whisper, cat: lyrics, role: speech to text, src: voice20}
+  - {id: faster-whisper, repo: SYSTRAN/faster-whisper, cat: lyrics, role: faster whisper, pip: faster-whisper, src: voice20}
+  - {id: vibevoice, repo: microsoft/VibeVoice, cat: lyrics, role: long audio who said what, src: voice20}
+  # Separation and analysis
+  - {id: uvr, repo: Anjok07/ultimatevocalremovergui, cat: separation, role: vocal remover GUI and models, src: music20}
+  - {id: audio-separator, repo: nomadkaraoke/python-audio-separator, cat: separation, role: scriptable separation, pip: audio-separator, note: path-inferred, src: music20}
+  - {id: essentia, repo: MTG/essentia, cat: analysis, role: music descriptors, flag: agpl-process-boundary, src: music20}
+  - {id: basic-pitch, repo: spotify/basic-pitch, cat: analysis, role: audio to MIDI, pip: basic-pitch, src: music20}
+  # Audio effects and studios
+  - {id: pedalboard, repo: spotify/pedalboard, cat: audio-fx, role: reverb compressor EQ in Python, pip: pedalboard, flag: gpl-check, src: music20}
+  - {id: audacity, repo: audacity/audacity, cat: audio-fx, role: audio editor, flag: gpl-process-boundary, src: music20}
+  - {id: ardour, repo: Ardour/ardour, cat: audio-fx, role: DAW, flag: gpl-process-boundary, src: music20}
+  - {id: lmms, repo: LMMS/lmms, cat: audio-fx, role: DAW, flag: gpl-process-boundary, src: music20}
+  - {id: hydrogen, repo: hydrogen-music/hydrogen, cat: audio-fx, role: drum machine, flag: gpl-process-boundary, src: music20}
+  - {id: mixxx, repo: mixxxdj/mixxx, cat: audio-fx, role: DJ decks, flag: gpl-process-boundary, src: music20}
+  - {id: milkytracker, repo: milkytracker/MilkyTracker, cat: audio-fx, role: tracker, src: music20}
+  - {id: musescore, repo: musescore/MuseScore, cat: audio-fx, role: notation, flag: gpl-process-boundary, src: music20}
+  - {id: vcvrack, repo: VCVRack/Rack, cat: audio-fx, role: modular synth, flag: gpl-process-boundary, src: music20}
+  - {id: surge, repo: surge-synthesizer/surge, cat: audio-fx, role: synth, flag: gpl-process-boundary, src: music20}
+  - {id: vital, repo: mtytel/vital, cat: audio-fx, role: wavetable synth, flag: gpl-process-boundary, src: music20}
+  - {id: sonic-pi, repo: sonic-pi-net/sonic-pi, cat: audio-fx, role: live coded music, src: music20}
+  - {id: juce, repo: juce-framework/JUCE, cat: audio-fx, role: plugin framework, flag: dual-licence-check, src: music20}
+  # Music and sound generation
+  - {id: ace-step, repo: ACE-Step/ACE-Step-1.5, cat: music-gen, role: full songs locally, note: path-inferred, src: voice20}
+  - {id: yue, repo: multimodal-art-projection/YuE, cat: music-gen, role: lyrics to song, src: voice20}
+  - {id: audiocraft, repo: facebookresearch/audiocraft, cat: music-gen, role: music and ambience from text, flag: model-licence-check, src: astra18}
+  - {id: mmaudio, repo: hkchengrex/MMAudio, cat: music-gen, role: sound effects for silent video, src: voice20}
+  # Voice
+  - {id: voxcpm, repo: OpenBMB/VoxCPM, cat: voice, role: voice from description, src: voice20}
+  - {id: chattts, repo: 2noise/ChatTTS, cat: voice, role: dialogue voices, src: voice20}
+  - {id: index-tts, repo: index-tts/index-tts, cat: voice, role: voice clone and emotion, consent: required, src: voice20}
+  - {id: cosyvoice, repo: FunAudioLLM/CosyVoice, cat: voice, role: multilingual voices, consent: required, note: path-inferred, src: voice20}
+  - {id: dia, repo: nari-labs/dia, cat: voice, role: two person dialogue, src: voice20}
+  - {id: kokoro, repo: hexgrad/kokoro, cat: voice, role: tiny CPU voice model, src: voice20}
+  - {id: chatterbox, repo: resemble-ai/chatterbox, cat: voice, role: voiceovers, consent: required, src: elucho17}
+  - {id: rvc, repo: RVC-Project/Retrieval-based-Voice-Conversion-WebUI, cat: voice, role: voice conversion, consent: required, src: voice20}
+  - {id: openvoice, repo: myshell-ai/OpenVoice, cat: voice, role: instant voice cloning, consent: required, src: voice20}
+  - {id: f5-tts, repo: SWivid/F5-TTS, cat: voice, role: zero shot cloning, consent: required, src: voice20}
+  # Video composition and agent skills
+  - {id: hyperframes, repo: heygen-com/hyperframes, cat: compose, role: HTML scenes to MP4, src: [skills10, astra18, motion18]}
+  - {id: remotion, repo: remotion-dev/remotion, cat: compose, role: React video, flag: company-licence-check, src: [skills10, astra18, motion18]}
+  - {id: remotion-skills, repo: remotion-dev/skills, cat: compose, role: agent skills for Remotion, src: skills10}
+  - {id: diffusion-core, repo: diffusionstudio/core, cat: compose, role: layer clip composition engine, src: architecture}
+  - {id: diffusion-agent, repo: diffusionstudio/agent, cat: compose, role: agentic video editing pattern, src: architecture}
+  - {id: openmontage, repo: OpenMontageInc/OpenMontage, cat: compose, role: agent video production, src: skills10}
+  - {id: video-use, repo: browser-use/video-use, cat: compose, role: agent video editing, src: skills10}
+  - {id: video-shotcraft, repo: Vincentwei1021/video-shotcraft, cat: compose, role: shot planning skill, src: skills10}
+  - {id: stickman-director, repo: kaomei/stickman-video-director, cat: compose, role: stick figure animation director, src: skills10}
+  - {id: animated-shorts, repo: mromidev/claude-animated-shorts, cat: compose, role: animated shorts skill, src: skills10}
+  - {id: seedance2-skill, repo: dexhunter/seedance2-skill, cat: compose, role: Seedance prompt skill, src: skills10}
+  - {id: anything2explainer, repo: Vincentwei1021/anything2explainer, cat: compose, role: explainer video skill, src: skills10}
+  - {id: theatre-js, repo: theatre-js/theatre, cat: compose, role: keyframe editor for web motion, src: astra18}
+  - {id: motion-canvas, repo: motion-canvas/motion-canvas, cat: compose, role: code animation, src: motion14}
+  - {id: manim, repo: ManimCommunity/manim, cat: compose, role: explainer animation, src: [motion14, elucho17]}
+  # 2D and 3D graphics
+  - {id: three-js, repo: mrdoob/three.js, cat: graphics, role: 3D in browser, src: [elucho17, motion18]}
+  - {id: r3f, repo: pmndrs/react-three-fiber, cat: graphics, role: three.js as React, src: astra18}
+  - {id: babylon, repo: BabylonJS/Babylon.js, cat: graphics, role: 3D engine, src: astra18}
+  - {id: pixijs, repo: pixijs/pixijs, cat: graphics, role: fast 2D sprites, src: elucho17}
+  - {id: konva, repo: konvajs/konva, cat: graphics, role: 2D canvas, src: motion14}
+  - {id: two-js, repo: jonobr1/two.js, cat: graphics, role: 2D drawing api, src: motion14}
+  - {id: anime-js, repo: juliangarnier/anime, cat: graphics, role: tweened animation, src: [motion14, motion18]}
+  - {id: motion, repo: motiondivision/motion, cat: graphics, role: animation library, src: motion14}
+  - {id: tweenjs, repo: CreateJS/TweenJS, cat: graphics, role: tweening, src: motion14}
+  - {id: lottie-web, repo: airbnb/lottie-web, cat: graphics, role: vector animation playback, src: [motion14, astra18]}
+  - {id: rive, repo: rive-app/rive-react, cat: graphics, role: interactive characters, note: path-inferred, src: motion18}
+  - {id: lygia, repo: patriciogonzalezvivo/lygia, cat: graphics, role: shader function library, src: astra18}
+  - {id: webgl-fluid, repo: PavelDoGreat/WebGL-Fluid-Simulation, cat: graphics, role: smoke and fluid, src: motion18}
+  - {id: three-quarks, repo: Alchemist0823/three.quarks, cat: graphics, role: particles and trails, src: motion18}
+  - {id: gifenc, repo: mattdesl/gifenc, cat: graphics, role: GIF encoding, src: motion14}
+  - {id: shaders-fx, repo: shader-effects-inc/shaders, cat: graphics, role: agent friendly shader effects, src: research}
+  - {id: shadered, repo: dfranx/SHADERed, cat: graphics, role: shader IDE, src: research}
+  - {id: cava, repo: karlstav/cava, cat: graphics, role: audio spectrum reference, src: research}
+  # AI image video and 3D
+  - {id: comfyui, repo: Comfy-Org/ComfyUI, cat: genai, role: node graph for images and video, flag: gpl-process-boundary, src: [astra18, elucho17]}
+  - {id: ltx-video, repo: Lightricks/LTX-Video, cat: genai, role: image to video, flag: model-licence-check, src: elucho17}
+  - {id: real-esrgan, repo: xinntao/Real-ESRGAN, cat: genai, role: upscale frames, src: elucho17}
+  - {id: rife, repo: hzwer/ECCV2022-RIFE, cat: genai, role: frame interpolation slow motion, src: elucho17}
+  - {id: blender-mcp, repo: ahujasid/blender-mcp, cat: 3d, role: agent controls Blender, src: [astra18, elucho17]}
+  - {id: krita, repo: KDE/krita, cat: 3d, role: painting and matte art, flag: gpl-process-boundary, src: astra18}
+  - {id: colmap, repo: colmap/colmap, cat: 3d, role: camera poses from photos, src: astra18}
+  - {id: nerfstudio, repo: nerfstudio-project/nerfstudio, cat: 3d, role: train 3D scenes, src: astra18}
+  - {id: supersplat, repo: playcanvas/supersplat, cat: 3d, role: edit gaussian splats, src: astra18}
+  - {id: unreal-mcp, repo: chongdashu/unreal-mcp, cat: 3d, role: agent controls Unreal, src: astra18}
+  # Agents
+  - {id: codex, repo: openai/codex, cat: agents, role: coding agent CLI, src: motion18}
+  - {id: openai-agents, repo: openai/openai-agents-python, cat: agents, role: multi agent workflows, src: research}
+  - {id: 12-factor-agents, repo: humanlayer/12-factor-agents, cat: agents, role: production agent principles, src: research}
+  - {id: superpowers, repo: obra/superpowers, cat: agents, role: skills methodology, src: research}
+  - {id: awesome-audio-visualization, repo: willianjusten/awesome-audio-visualization, cat: reference, role: curated list, src: research}
+# Names seen in screenshots with truncated URLs. Resolve with `python -m app.registry verify` which lists search candidates.
+backlog:
+  - {id: open-design, hint: sets the whole look before motion}
+  - {id: anidoodle, hint: hand drawn doodles that come alive}
+  - {id: papercraft, hint: pop up paper worlds in code}
+  - {id: lemo-opuscar, hint: 99 film looks}
+  - {id: effectcraft, hint: After Effects style VFX}
+  - {id: hallmark, hint: 50 design styles}
+  - {id: sakuga-vfx, hint: anime impact effects}
+  - {id: anatomy, hint: ideas as take apart machines}
+  - {id: cinetic, hint: launch film plus editable code}
+  - {id: scarlet, hint: cuts footage to a described vibe}
+  - {id: openscreen, hint: screen recordings to demos}
+  - {id: huashu-design, hint: one sentence to launch animation}
+  - {id: oxgoldtooth-blender-rig, url: 'https://oxgoldtooth.github.io/blender-rig/', hint: page could not be fetched; paste its contents to integrate}

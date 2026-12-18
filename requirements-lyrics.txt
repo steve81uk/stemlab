@@ -1,0 +1,3 @@
+# Optional heavy extras for timed lyrics. Install only when needed.
+whisperx
+stable-ts

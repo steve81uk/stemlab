@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"StemLab Agent Capability","type":"object","required":["agent","read","write"],"properties":{"agent":{"type":"string"},"read":{"type":"array","items":{"type":"string"}},"write":{"type":"array","items":{"type":"string"}},"may_install":{"const":false},"may_edit_lyrics":{"const":false}}}

@@ -1,0 +1,48 @@
+- id: symmetrist
+  name: The Symmetrist
+  shot_seconds: [3, 8]
+  cut_on: downbeat
+  camera: [centred locked off, slow push in]
+  transitions: [hard cut, match cut]
+  effects_budget: 0.2
+  rules: [centre the subject, one colour story per section]
+- id: kinetic-maximalist
+  name: The Kinetic Maximalist
+  shot_seconds: [0.5, 3]
+  cut_on: every beat in choruses
+  camera: [whip pan, crash zoom, bullet time]
+  transitions: [whip pan, flash frame, speed ramp]
+  effects_budget: 0.9
+  rules: [never hold a shot past two bars, escalate every chorus]
+- id: documentary-realist
+  name: The Documentary Realist
+  shot_seconds: [4, 12]
+  cut_on: phrase end
+  camera: [handheld, long lens, rack focus]
+  transitions: [hard cut, dissolve]
+  effects_budget: 0.1
+  rules: [no impossible camera moves, keep imperfections]
+- id: animist
+  name: The Animist
+  shot_seconds: [2, 6]
+  cut_on: lyric image
+  camera: [impossible tracking, transformation cut]
+  transitions: [match cut, morph]
+  effects_budget: 0.6
+  rules: [weather mirrors emotion, objects transform on the beat]
+- id: archivist
+  name: The Archivist
+  shot_seconds: [2, 7]
+  cut_on: lyric start
+  camera: [static, slow pan across textures]
+  transitions: [dissolve, glitch cut]
+  effects_budget: 0.5
+  rules: [layer handwritten overlays, treat decay as texture]
+- id: alien-interface
+  name: The Alien Interface
+  shot_seconds: [1, 6]
+  cut_on: spectral change
+  camera: [orbit, radial zoom, passes through objects]
+  transitions: [shape morph, radial wipe]
+  effects_budget: 0.8
+  rules: [no human scale references, colour outside normal palettes]

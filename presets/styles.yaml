@@ -1,0 +1,88 @@
+- id: anime-cel
+  name: Anime cel
+  summary: Flat two tone cel shading with bold ink lines and impact frames
+  palette: [sodium orange, cyan, ink black]
+  camera: [snap zoom, whip pan, low angle hero]
+  motion: [smear frames, speed lines, impact frames on downbeats]
+  transitions: [hard cut on snare, whip pan]
+  effects: [speed lines, screen shake, chromatic pulse]
+  prompt_suffix: anime key frame, cel shading, bold ink lines, dramatic perspective
+  negative: photorealistic, 3d render, text, watermark
+  tools: [comfyui, ltx-video, anime-js]
+- id: manga-panel
+  name: Manga panel
+  summary: Black and white halftone panels with gutters and sound effect lettering
+  palette: [black, white, one accent red]
+  camera: [panel split, extreme close up, vertical reveal]
+  motion: [panel by panel reveal, held frames, ink bleed]
+  transitions: [panel wipe, cut to black]
+  effects: [halftone, speed lines, onomatopoeia overlays]
+  prompt_suffix: manga page, screentone, high contrast ink, dynamic panel composition
+  negative: colour photo, 3d render, watermark
+  tools: [comfyui, konva, pixijs]
+- id: saturday-cartoon
+  name: Saturday cartoon
+  summary: Bright squash and stretch cartoon with simple shapes
+  palette: [primary red, sky blue, sunny yellow]
+  camera: [locked off wide, bouncy push in]
+  motion: [squash and stretch, bounce, overshoot]
+  transitions: [iris wipe, star wipe]
+  effects: [smear, stars on impact, paper texture]
+  prompt_suffix: 2d cartoon, thick outlines, flat colours, expressive faces
+  negative: photorealistic, gritty, text
+  tools: [lottie-web, rive, anime-js]
+- id: hyperreal-film
+  name: Hyperreal film
+  summary: Photoreal cinematic look with shallow depth and film grain
+  palette: [teal shadows, warm highlights]
+  camera: [anamorphic push in, handheld, long lens]
+  motion: [natural motion blur, slow motion on chorus]
+  transitions: [match cut, light leak]
+  effects: [film grain, halation, lens flare]
+  prompt_suffix: cinematic still, 35mm, shallow depth of field, natural light
+  negative: cartoon, text, watermark, extra fingers
+  tools: [comfyui, ltx-video, real-esrgan, rife]
+- id: documentary-16mm
+  name: Documentary 16mm
+  summary: Observational footage with imperfect framing and archival texture
+  palette: [faded olive, tobacco, cream]
+  camera: [handheld, rack focus, long lens]
+  motion: [slight shake, held takes]
+  transitions: [hard cut, dissolve]
+  effects: [16mm grain, gate weave, dust]
+  prompt_suffix: 16mm documentary frame, available light, imperfect framing
+  negative: glossy, cgi, text
+  tools: [comfyui, ffmpeg]
+- id: cyberpunk-neon
+  name: Cyberpunk neon
+  summary: Rain slick night city with neon signage and glitch
+  palette: [magenta, cyan, deep black]
+  camera: [dutch angle, slow orbit, low track]
+  motion: [glitch stutter, parallax rain]
+  transitions: [glitch cut, flash frame]
+  effects: [bloom, scanlines, chromatic aberration]
+  prompt_suffix: neon noir city at night, wet streets, volumetric haze
+  negative: daylight, text, brand logos
+  tools: [three-js, shaders-fx, webgl-fluid]
+- id: papercraft-diorama
+  name: Papercraft diorama
+  summary: Layered paper cut scenes with soft shadows
+  palette: [kraft brown, teal, coral]
+  camera: [parallax slide, top down, tilt shift]
+  motion: [stepped frame rate, fold and unfold]
+  transitions: [page turn, paper tear]
+  effects: [paper grain, drop shadows, light wobble]
+  prompt_suffix: layered paper cut diorama, soft shadows, handmade texture
+  negative: photoreal, glossy, text
+  tools: [three-js, r3f, pixijs]
+- id: alien-interface
+  name: Fifty first century interface
+  summary: Non human visual language with radial layouts and impossible colour
+  palette: [ultraviolet, bone white, deep ocean]
+  camera: [orbit, radial zoom, impossible dolly through objects]
+  motion: [morphing glyphs, orbiting data, time echo]
+  transitions: [shape morph, radial wipe]
+  effects: [spectral trails, refraction, ghost frames]
+  prompt_suffix: alien technology interface, radial geometry, luminous glyphs, non human design
+  negative: human hands, readable text, brand logos
+  tools: [three-quarks, lygia, shaders-fx]
