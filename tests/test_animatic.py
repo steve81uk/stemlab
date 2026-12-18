@@ -12,3 +12,18 @@ class Tools(unittest.TestCase):
         for script in ('install', 'test'):
             subprocess.run(['sh', '-n', ROOT / f'scripts/{script}.sh'], check=True)
         self.assertIn('.venv-lyrics', (ROOT / 'scripts/install.sh').read_text())
+
+    @unittest.skipUnless(__import__('shutil').which('blender'), 'Blender unavailable')
+    def test_missing_audio(self):
+        import tempfile
+        job = json.loads((PACK / 'blender_job.json').read_text())
+        job.update(frames=2, audio_path='/missing/test.wav')
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'test.json'
+            p.write_text(json.dumps(job))
+            cmd = ['blender', '-b', '--python-exit-code', '1', '-P',
+                   str(ROOT / 'blender/stemlab_rig.py'), '--', str(p)]
+            fail = subprocess.run(cmd, capture_output=True)
+            self.assertNotEqual(fail.returncode, 0)
+            self.assertIn(b'Missing audio', fail.stderr)
+            subprocess.run(cmd + ['--allow-silent'], check=True, capture_output=True)

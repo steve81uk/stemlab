@@ -187,6 +187,12 @@ def configure_render(scene, job, output):
 def main():
     opts = parse_args()
     job = json.loads(Path(opts['job']).read_text(encoding='utf-8'))
+    if job.get('audio_path'):
+        audio = Path(job['audio_path']).resolve()
+        if not audio.is_file() and '--allow-silent' not in sys.argv[sys.argv.index('--') + 1:]:
+            print(f'Missing audio: {audio}', file=sys.stderr)
+            raise SystemExit(2)
+        job['audio_path'] = str(audio) if audio.is_file() else None
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     arm_obj = build_armature(scene)

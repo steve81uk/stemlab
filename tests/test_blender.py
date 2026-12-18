@@ -85,7 +85,7 @@ class BridgeTests(unittest.TestCase):
 
     def test_command_is_a_list_without_shell(self):
         cmd = blender_command('blender', Path('job.json'), save=Path('out.blend'))
-        self.assertEqual(cmd[:3], ['blender', '-b', '-P'])
+        self.assertEqual(cmd[:5], ['blender', '-b', '--python-exit-code', '1', '-P'])
         self.assertIn('--save', cmd)
 
 

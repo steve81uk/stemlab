@@ -64,7 +64,7 @@ def build_job(composition: dict[str, Any], lyrics: dict[str, Any], envelopes: di
 
 def blender_command(blender_bin: str, job_path: Path, save: Path | None = None, render: Path | None = None,
                     stride: int = 2) -> list[str]:
-    cmd = [blender_bin, '-b', '-P', str(SCRIPT), '--', str(job_path), '--stride', str(stride)]
+    cmd = [blender_bin, '-b', '--python-exit-code', '1', '-P', str(SCRIPT), '--', str(job_path), '--stride', str(stride)]
     if save:
         cmd += ['--save', str(save)]
     if render:
