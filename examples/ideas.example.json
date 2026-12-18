@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "project_id": "0123456789abcdef0123456789abcdef",
+  "theme": "A lone runner searches a collapsing city for a signal that feels like home.",
+  "emotional_arc": [
+    "restraint",
+    "curiosity",
+    "panic",
+    "release"
+  ],
+  "visual_motifs": [
+    "flickering signs",
+    "rain on glass",
+    "empty platforms",
+    "coiled cables"
+  ],
+  "palette": [
+    "sodium orange",
+    "cold cyan",
+    "deep black"
+  ],
+  "characters": [
+    {
+      "name": "The Runner",
+      "description": "Hooded, always moving, face never clearly seen."
+    }
+  ],
+  "locations": [
+    "neon underpass",
+    "rooftop",
+    "last train"
+  ],
+  "camera_language": "handheld close shots; slow push-ins on the chorus; wide silhouettes for scale",
+  "rules": [
+    "no lip-sync",
+    "no readable brand logos",
+    "cut on lyric starts",
+    "never show the same location twice in a row"
+  ]
+}

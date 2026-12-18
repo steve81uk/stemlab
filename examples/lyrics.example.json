@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "project_id": "0123456789abcdef0123456789abcdef",
+  "title": "Static Home",
+  "language": "en",
+  "duration": 42.8,
+  "bpm": 128,
+  "key": "F# minor",
+  "sections": [
+    {
+      "name": "intro",
+      "start": 0.0,
+      "end": 8.0
+    },
+    {
+      "name": "verse",
+      "start": 8.0,
+      "end": 24.0
+    },
+    {
+      "name": "chorus",
+      "start": 24.0,
+      "end": 42.8
+    }
+  ],
+  "lines": [
+    {
+      "id": "L001",
+      "start": 8.2,
+      "end": 12.1,
+      "text": "I followed the static home",
+      "words": [
+        {
+          "word": "I",
+          "start": 8.2,
+          "end": 8.34,
+          "score": 0.98
+        },
+        {
+          "word": "followed",
+          "start": 8.34,
+          "end": 8.9,
+          "score": 0.95
+        },
+        {
+          "word": "the",
+          "start": 8.9,
+          "end": 9.1,
+          "score": 0.99
+        },
+        {
+          "word": "static",
+          "start": 9.1,
+          "end": 9.7,
+          "score": 0.91
+        },
+        {
+          "word": "home",
+          "start": 9.7,
+          "end": 12.1,
+          "score": 0.88
+        }
+      ]
+    },
+    {
+      "id": "L002",
+      "start": 12.4,
+      "end": 16.8,
+      "text": "Every window burned alone",
+      "words": [
+        {
+          "word": "Every",
+          "start": 12.4,
+          "end": 12.9,
+          "score": 0.97
+        },
+        {
+          "word": "window",
+          "start": 12.9,
+          "end": 13.5,
+          "score": 0.93
+        },
+        {
+          "word": "burned",
+          "start": 13.5,
+          "end": 14.1,
+          "score": 0.9
+        },
+        {
+          "word": "alone",
+          "start": 14.1,
+          "end": 16.8,
+          "score": 0.89
+        }
+      ]
+    },
+    {
+      "id": "L003",
+      "start": 24.0,
+      "end": 29.5,
+      "text": "Run me through the wire",
+      "words": [
+        {
+          "word": "Run",
+          "start": 24.0,
+          "end": 24.5,
+          "score": 0.98
+        },
+        {
+          "word": "me",
+          "start": 24.5,
+          "end": 24.8,
+          "score": 0.99
+        },
+        {
+          "word": "through",
+          "start": 24.8,
+          "end": 25.4,
+          "score": 0.96
+        },
+        {
+          "word": "the",
+          "start": 25.4,
+          "end": 25.6,
+          "score": 0.99
+        },
+        {
+          "word": "wire",
+          "start": 25.6,
+          "end": 29.5,
+          "score": 0.92
+        }
+      ]
+    }
+  ]
+}

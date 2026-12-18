@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "project_id": "0123456789abcdef0123456789abcdef",
+  "title": "Static Home",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "scenes": [
+    {
+      "id": "S001",
+      "start": 0.0,
+      "end": 8.2,
+      "section": "intro",
+      "lyric_line_ids": [
+        "L001"
+      ],
+      "shot_type": "extreme wide",
+      "description": "Rain hangs above an empty city crossing. A distant hooded figure enters frame as the first line begins.",
+      "camera": "slow push-in",
+      "lighting": "sodium orange against cyan shadows",
+      "transition": "cut on vocal entry",
+      "image_prompt": "cinematic still, empty rain-soaked city crossing at night, sodium orange and cyan, distant hooded figure, 35mm, anamorphic flare, shallow depth of field",
+      "negative_prompt": "text, watermark, extra limbs, lip-sync, brand logos",
+      "audio_event": "synth pad and first vocal line"
+    },
+    {
+      "id": "S002",
+      "start": 8.2,
+      "end": 16.8,
+      "section": "verse",
+      "lyric_line_ids": [
+        "L001",
+        "L002"
+      ],
+      "shot_type": "medium close-up",
+      "description": "The Runner passes a wall of dead windows. Each window briefly reflects a different room.",
+      "camera": "lateral tracking shot",
+      "lighting": "hard side light, orange practicals",
+      "transition": "whip pan into next scene",
+      "image_prompt": "hooded runner walking past a wall of dark windows, each reflection showing a different empty room, cinematic night, orange and cyan",
+      "negative_prompt": "text, watermark, distorted face, brand logos",
+      "audio_event": "drum fill and second lyric line"
+    },
+    {
+      "id": "S003",
+      "start": 16.8,
+      "end": 42.8,
+      "section": "chorus",
+      "lyric_line_ids": [
+        "L003"
+      ],
+      "shot_type": "wide",
+      "description": "The Runner reaches the last train. Cables overhead pulse with light as the platform stretches into darkness.",
+      "camera": "orbit to frontal push-in",
+      "lighting": "cyan overhead tubes, orange spill from the train",
+      "transition": "fade to black on final vocal",
+      "image_prompt": "hooded figure on an empty last-train platform, pulsing cables overhead, cyan and sodium orange, cinematic wide shot, rain mist",
+      "negative_prompt": "text, watermark, extra limbs, brand logos",
+      "audio_event": "full chorus and final vocal"
+    }
+  ]
+}
