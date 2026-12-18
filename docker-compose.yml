@@ -1,0 +1,11 @@
+services:
+  stemlab:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      STEMLAB_DATA: /data
+      STEMLAB_MAX_UPLOAD_MB: 150
+    restart: unless-stopped

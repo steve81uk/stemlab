@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StemLab — visual stem studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> STEMLAB</div>
+    <a class="gh" href="https://github.com/steve81uk/stemlab" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LOCAL-FIRST AUDIO WORKBENCH</p>
+      <h1>Pull your track apart.<br><em>See what it is made of.</em></h1>
+      <p class="sub">Drop in a song. Demucs separates six stems, Librosa reads tempo and key, and the deck gives you mute, solo, level and loop controls.</p>
+    </section>
+
+    <section class="uploader" id="dropzone">
+      <form id="upload-form">
+        <input id="file" type="file" accept=".mp3,.wav,.flac,.ogg,.m4a,.aac" required>
+        <button type="submit" id="submit">Separate track</button>
+      </form>
+      <p class="hint" id="status">MP3, WAV, FLAC, OGG, M4A or AAC · up to 150 MB</p>
+    </section>
+
+    <section id="result" class="result hidden">
+      <div class="track-head">
+        <div>
+          <p class="eyebrow">NOW LOADED</p>
+          <h2 id="track-title"></h2>
+        </div>
+        <div class="stats">
+          <div><span id="bpm">—</span><small>BPM</small></div>
+          <div><span id="key">—</span><small>KEY</small></div>
+          <div><span id="duration">—</span><small>LENGTH</small></div>
+          <div><span id="stem-count">—</span><small>STEMS</small></div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button id="play" class="primary">▶ Play all</button>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+        <span id="clock">0:00</span>
+      </div>
+
+      <div class="loopbar">
+        <label><input type="checkbox" id="loop"> Loop</label>
+        <label>From <input id="loop-start" type="number" min="0" step="0.1" value="0"></label>
+        <label>To <input id="loop-end" type="number" min="0" step="0.1" value="0"></label>
+        <span class="hint">Seconds. Set “To” to 0 to use the whole track.</span>
+      </div>
+
+      <div id="stems" class="stems"></div>
+      <p class="hint">Tip: solo a stem to hear it alone, then lower its level and blend it back into the mix.</p>
+    </section>
+  </main>
+
+  <footer>StemLab · Demucs + Librosa + FFmpeg · MIT licensed</footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
