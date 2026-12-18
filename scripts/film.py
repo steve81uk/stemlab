@@ -88,6 +88,8 @@ def main():
     parser.add_argument('--audio',type=Path)
     parser.add_argument('--clips',action='store_true')
     parser.add_argument('--frames-only',action='store_true')
+    parser.add_argument('--check-cache',action='store_true',
+                        help='Validate every chunk without rendering or encoding. Exit 1 on a miss.')
     args = parser.parse_args()
     start = time.monotonic()
     job = json.loads(args.job.read_text())
@@ -95,7 +97,7 @@ def main():
     if out.is_relative_to(ROOT):
         parser.error('choose a directory outside the checkout')
     audio = args.audio or ROOT/job['audio_path']
-    if not audio.is_file():
+    if not args.check_cache and not audio.is_file():
         parser.error(f'missing audio: {audio}')
     w=args.width
     h=2*round(w*job['resolution'][1]/job['resolution'][0]/2)
@@ -106,7 +108,8 @@ def main():
         signal.signal(sig, lambda *_: stop.set())
     version=[subprocess.check_output(['blender','-v'],text=True).splitlines()[0],
              *[digest(p.read_bytes()) for p in SOURCES]]
-    out.mkdir(parents=True,exist_ok=True)
+    if not args.check_cache:
+        out.mkdir(parents=True,exist_ok=True)
     scenes=job['scenes']
     cursor=1
     for shot in scenes:
@@ -124,6 +127,9 @@ def main():
         if valid(directory,shot,w,h):
             print('skip',sid,flush=True)
             return directory
+        if args.check_cache:
+            print('miss',sid,flush=True)
+            return None
         directory.mkdir(parents=True,exist_ok=True)
         (directory/'done.json').unlink(missing_ok=True)
         begin=time.monotonic()
@@ -142,6 +148,11 @@ def main():
         except BaseException:
             stop.set()
             raise
+    if stop.is_set():
+        raise InterruptedError('cancelled')
+    if args.check_cache:
+        print(f'cache hits {sum(d is not None for d in dirs)}/{len(dirs)}')
+        raise SystemExit(int(None in dirs))
     (out/'chunks.json').write_text(json.dumps(dict(zip([s['id'] for s in scenes],map(str,dirs))),indent=2))
     print(f'render wall {time.monotonic()-start:.3f}s',flush=True)
     if args.frames_only:

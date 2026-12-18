@@ -137,3 +137,18 @@ for scene in job['scenes']:
 """
         subprocess.run(['blender','-b','--python-exit-code','1','--python-expr',script],
                        check=True,cwd=ROOT,capture_output=True)
+
+    def test_cache_probe_does_not_render(self):
+        import tempfile
+        from unittest.mock import patch
+        from scripts import film
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)/'unbuilt'
+            args = ['film',str(PACK/'blender_job.json'),str(out),'--check-cache']
+            with patch('sys.argv',args), patch.object(film,'run') as run, \
+                    patch('subprocess.check_output',return_value='Blender test'), \
+                    patch('builtins.print'), self.assertRaises(SystemExit) as result:
+                film.main()
+            self.assertEqual(result.exception.code,1)
+            run.assert_not_called()
+            self.assertFalse(out.exists())

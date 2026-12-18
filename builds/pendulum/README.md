@@ -35,10 +35,24 @@ The app preserves shot look, director, reference sheet and instrumental status t
 
 For unrelated transcription work, use a separate environment for requirements-lyrics.txt because WhisperX 3.7.0 requires NumPy 2. The CPU test with CTranslate2 4.6.0 and Torch 2.7.1 used synthetic silence only. Default Pyannote checkpoint loading failed under Torch’s weights-only policy. A local test with scoped, explicitly allowlisted classes loaded the bundled checkpoint. VAD detected no speech. A forced decode of the same silence hallucinated “you”. The pins alone do not resolve the default checkpoint loader. Never transcribe this master again.
 
-For a portable proxy build, place the original WAV in the ignored data/uploads directory under the filename in blender_job.json. From the repository root run
+## Rendering
+
+Use a Python environment with NumPy for verification, Blender 4.3.2 with the Python module cairo available inside Blender, and FFmpeg with libx264, AAC and ffprobe. Give the movie command an absolute path to your local master. No separation or alignment is required. Run from the checkout root.
 
 ```sh
-blender -b -P blender/stemlab_rig.py -- builds/pendulum/blender_job.json --stride 2 --save data/marionette.blend
+job=builds/pendulum/blender_job.json
+out=/tmp/pendulum-ink
+python -m scripts.film "$job" "$out" --workers 2 --clips --audio "$MASTER"
+python -m scripts.film "$job" "$out" --check-cache
+python -m scripts.review "$job" "$out" --clips --audio "$MASTER"
 ```
 
-The stored job uses the relative audio path above. Without the WAV Blender silently omits sound. The four motion channels are vocals, bass, drums and a maximum envelope over guitar, piano and other. The full master extends beyond the camera edit. Check the last frame and intended black cut during finishing. No WAV, stems, sprite images, credentials or Blender files are part of this change.
+The ink pass is specific to this storyboard. For portrait previews select portrait_job.json and --width 360 for 360×640. The job canvas itself is 1080×1920. The width option controls output and defaults to 640. Allow at least 1.5 GB per landscape draft. Stop with Ctrl-C and rerun the same command to resume. Cache inspection returns a nonzero exit on any incomplete shot. Use a separate output folder for concurrent runs.
+
+The independent Blender scene is for technical blocking. It has 3D camera moves, floor, backdrop, lighting and a box rig. The illustrated actor and props are drawn by the ink pass. To save the technical scene, make the master available at the audio_path in your **local copy** of the job, or explicitly request --allow-silent. Missing configured audio fails by default.
+
+```sh
+blender -b --python-exit-code 1 -P blender/stemlab_rig.py -- /tmp/local-job.json --stride 2 --save /tmp/marionette.blend
+```
+
+The four motion channels are vocals, bass, drums and a maximum envelope over guitar, piano and other. See WORKLOG.md for the production decisions and measurements.

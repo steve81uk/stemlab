@@ -68,3 +68,7 @@ Use python -m scripts.review builds/pendulum/blender_job.json /tmp/film --clips 
 First 6,780 PNG run across two workers took 307.263 s. S016 filled 43.5%, up from 19.4%. Reviewed contact frames at 5, 49 and 93% of each shot as they became available. Head bounding boxes cleared the edges but the stage was repetitive. Portrait midpoint tests put the ear at x=0 on S001, S007, S010 and S012. Rejected that crop. Reframed vertical actors independently. All 18 portrait midpoint heads then cleared the frame. This is not a full vertical render.
 
 Second pass adds an opening identity, reverse coverage on three shots, depth-dependent background scaling, a folding fan and a flight of paper birds. Moved the wastebasket up, put the ticket nearer the pocket, added a red inspection line and an eight-tick dial. The seated beat is a crouch. The shim and final crown are diagrammatic rather than simulated contacts. Animated a second full cut to check these changes in context.
+
+## Cache inspection
+
+The read-only --check-cache probe reported 4/18 hits mid-render, correctly identifying the only four finished scenes. It does not need the master or create output. Editing a shot or its active envelope samples changes its digest. Tested corruption handling and dependency isolation. Shared art and rig code changes conservatively invalidate the entire stage.
