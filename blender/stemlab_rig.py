@@ -83,6 +83,7 @@ def animate(arm_obj, job, stride):
     rate = env['rate']
     for pose_bone in arm_obj.pose.bones:
         pose_bone.rotation_mode = 'XYZ'
+    tracks = {}
     for frame in range(1, frames + 1, stride):
         index = int((frame - 1) / fps * rate)
         acc = {}
@@ -91,9 +92,16 @@ def animate(arm_obj, job, stride):
             value = series[min(index, len(series) - 1)] if series else 0.0
             acc.setdefault((bone, prop), [0.0, 0.0, 0.0])[axis] += value * gain
         for (bone, prop), vector in acc.items():
-            pose_bone = arm_obj.pose.bones[bone]
-            setattr(pose_bone, prop, vector)
-            pose_bone.keyframe_insert(data_path=prop, frame=frame)
+            for axis, value in enumerate(vector):
+                tracks.setdefault((bone, prop, axis), []).extend((frame, value))
+    action = bpy.data.actions.new('Stem performance')
+    arm_obj.animation_data_create().action = action
+    for (bone, prop, axis), coords in tracks.items():
+        path = arm_obj.pose.bones[bone].path_from_id(prop)
+        curve = action.fcurves.new(path, index=axis, action_group=bone)
+        curve.keyframe_points.add(len(coords) // 2)
+        curve.keyframe_points.foreach_set('co', coords)
+        curve.update()
 
 
 def build_cameras(scene, job):
