@@ -299,3 +299,78 @@ S018 85.9% 42px 0.99668 0.08906
 last frame max gray 0
 1920 3852 head/card checks, 0 intersections
 ```
+
+## V5 · the room learns to play
+
+Six review passes, including two complete film encodes. The 50-pass limit was a ceiling. Kept the 41-shot cut, the original audio and the read-only alignment.
+
+1. Scored the room from the existing bass, melodic and drum envelopes. Introduced sequencer windows, breathing wall panels and a perspective keyboard that starts in disagreement and resolves into reflected pairs. Checked twenty stage frames.
+2. Let the walls tilt on the slipping room, crooked floor and hiccups. Added knee movement, a delayed tail, a string to catch the paw and a one-beat reply to Wolfgang's bow. The staff vanished behind the head and the jury sat behind the legs in the first proof.
+3. Repositioned the staff and notes, moved the remaining jury to the window and cleared it before the catch. Reviewed the bow at 217.6 and the first tick of the finale. The musical cue is visual only.
+4. A proof at frame 6225 exposed an empty strip on the word entrance. Adjusted the unfolding to the available word span and gave it one frame of advance. Stopped an in-progress draft and restarted with the same code throughout. Both old and corrected upper-letter tests passed, so the visual check was important.
+5. Checked all proxy sheets and the master timing. The original draft workers kept taking queued scenes after interrupt. Added a per-render stop marker and a renderer fingerprint check. The separate 320px cancellation smoke test returned interrupted in 0.34 s. The resumed preview verified 315 timestamps and the next run skipped S001. This guard was added after starting the final encodes and changes no pixels.
+6. Inspected the HD contact sheets and checked both files for progressive playback, black frames, timestamps, audio lag, head margins and caption interference. Matching local and Drive MD5 for both files. No Drive player test. The upper lettering check uses a 320x180 alpha mask. The last head clearance is tighter during the bow. The soundtrack checks do not assess lip sync.
+
+Run python -m scripts.delivery_check OUT MASTER.wav on the landscape render directory. Wall times were 112.871 seconds for 360p and 621.298 for 1080p, excluding review and transfer. V4 was 129.097 and 531.738 respectively. Runs shared CPU with tests. No speedup inferred.
+
+```
+Ran 61 tests in 28.817s
+OK
+18 golden frames matched, changed pixels in crown area: 395
+330 dropout frames stationary outside crown corridor
+778 upper lettering frames, 0 head overlaps
+Pendulum.mp4 faststart H.264 yuv420p AAC
+6780 decoded frames, black only on frame 6780
+Pendulum.mp4 41 shot windows, min/max lag in samples 0 0
+640 3852 head/card checks, 0 intersections
+Pendulum.mp4 faststart H.264 yuv420p AAC
+6780 decoded frames, black only on frame 6780
+Pendulum.mp4 41 shot windows, min/max lag in samples 0 0
+1920 3852 head/card checks, 0 intersections
+Pendulum.mp4 35421730 bytes 640 360 6780 30/1 aac 226.000000
+shot | visible height | min head margin | audio r | process seconds/frame
+S001 88.8% 14px 0.99814 0.02766
+S002 45.1% 97px 0.99669 0.02343
+S003 71.1% 34px 0.99793 0.02464
+S004 84.7% 25px 0.99730 0.02846
+S005 74.7% 74px 0.99748 0.04466
+S006 43.9% 100px 0.99808 0.04012
+S007 84.8% 25px 0.99749 0.03899
+S008 76.2% 11px 0.99740 0.02838
+S009 43.8% 100px 0.99799 0.03010
+S010 86.6% 24px 0.99836 0.03413
+S011 86.0% 14px 0.99830 0.03553
+S012 83.6% 37px 0.99824 0.03079
+S013 47.7% 92px 0.99696 0.04327
+S014 73.0% 77px 0.99790 0.02976
+S015 42.9% 106px 0.99854 0.02216
+S016 43.0% 105px 0.99870 0.03613
+S017 81.8% 30px 0.99855 0.02796
+S018 85.9% 9px 0.99668 0.01778
+last frame max gray 0
+640 3852 head/card checks, 0 intersections
+Pendulum.mp4 41 shot windows, min/max lag in samples 0 0
+Pendulum.mp4 89315837 bytes 1920 1080 6780 30/1 aac 226.000000
+shot | visible height | min head margin | audio r | process seconds/frame
+S001 88.7% 44px 0.99814 0.13016
+S002 44.9% 292px 0.99669 0.17376
+S003 70.9% 104px 0.99793 0.18832
+S004 84.6% 77px 0.99730 0.16901
+S005 74.6% 224px 0.99748 0.17475
+S006 43.7% 300px 0.99808 0.21855
+S007 84.7% 76px 0.99749 0.16963
+S008 76.0% 34px 0.99740 0.20807
+S009 43.6% 300px 0.99799 0.20437
+S010 86.5% 73px 0.99836 0.25512
+S011 85.9% 44px 0.99830 0.15167
+S012 83.5% 113px 0.99824 0.20104
+S013 47.5% 278px 0.99696 0.19748
+S014 72.9% 231px 0.99790 0.16917
+S015 42.7% 319px 0.99854 0.15148
+S016 42.9% 317px 0.99870 0.18369
+S017 81.6% 90px 0.99855 0.20634
+S018 85.8% 28px 0.99668 0.10464
+last frame max gray 0
+1920 3852 head/card checks, 0 intersections
+Pendulum.mp4 41 shot windows, min/max lag in samples 0 0
+```
