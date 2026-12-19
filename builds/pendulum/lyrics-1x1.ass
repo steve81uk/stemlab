@@ -1,0 +1,828 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: ink,Special Elite,50,&H00FFFFFF,&H00CDF3FF,&H00221412,&H00221412,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:10.54,0:00:13.45,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H221412&}m 0 0 l 903 0 903 79 0 79
+Dialogue: 0,0:00:10.54,0:00:13.45,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 0,0:00:10.54,0:00:13.45,ink,,0,0,0,,{\an7\pos(985,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 2,0:00:10.54,0:00:13.45,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(177,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:00:10.54,0:00:10.94,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\1c&HBDBAB5&}tick
+Dialogue: 2,0:00:10.94,0:00:13.45,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf34}tick
+Dialogue: 1,0:00:10.54,0:00:11.42,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:00:11.42,0:00:13.45,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick,
+Dialogue: 1,0:00:10.54,0:00:12.47,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\1c&HBDBAB5&}it
+Dialogue: 2,0:00:12.47,0:00:13.45,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf14}it
+Dialogue: 1,0:00:10.54,0:00:12.61,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\1c&HBDBAB5&}moved
+Dialogue: 2,0:00:12.61,0:00:13.45,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}moved
+Dialogue: 1,0:00:10.54,0:00:13.05,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\1c&HBDBAB5&}again.
+Dialogue: 2,0:00:13.05,0:00:13.45,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}again.
+Dialogue: 0,0:00:13.72,0:00:17.70,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H221412&}m 0 0 l 903 0 903 79 0 79
+Dialogue: 0,0:00:13.72,0:00:17.70,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 0,0:00:13.72,0:00:17.70,ink,,0,0,0,,{\an7\pos(985,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 2,0:00:13.72,0:00:17.70,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(177,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf31}tick
+Dialogue: 1,0:00:13.72,0:00:14.03,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\1c&HBDBAB5&}tick
+Dialogue: 2,0:00:14.03,0:00:17.70,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:00:13.72,0:00:14.44,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:00:14.44,0:00:17.70,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick,
+Dialogue: 1,0:00:13.72,0:00:16.72,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\1c&HBDBAB5&}it
+Dialogue: 2,0:00:16.72,0:00:17.70,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}it
+Dialogue: 1,0:00:13.72,0:00:16.93,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\1c&HBDBAB5&}moved
+Dialogue: 2,0:00:16.93,0:00:17.70,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf37}moved
+Dialogue: 1,0:00:13.72,0:00:17.30,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\1c&HBDBAB5&}again.
+Dialogue: 2,0:00:17.30,0:00:17.70,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}again.
+Dialogue: 0,0:00:27.77,0:00:29.71,ink,,0,0,0,,{\an7\pos(204,736)\p1\1c&H221412&}m 0 0 l 672 0 672 182 0 182
+Dialogue: 0,0:00:27.77,0:00:29.71,ink,,0,0,0,,{\an7\pos(204,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:00:27.77,0:00:29.71,ink,,0,0,0,,{\an7\pos(870,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:00:27.77,0:00:29.71,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(367,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf51}wolfgang
+Dialogue: 1,0:00:27.77,0:00:28.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(608,784)\1c&HBDBAB5&}walks
+Dialogue: 2,0:00:28.28,0:00:29.71,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(608,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf38}walks
+Dialogue: 1,0:00:27.77,0:00:28.66,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(781,784)\1c&HBDBAB5&}into
+Dialogue: 2,0:00:28.66,0:00:29.71,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(781,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}into
+Dialogue: 1,0:00:27.77,0:00:28.82,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(309,875)\1c&HBDBAB5&}the
+Dialogue: 2,0:00:28.82,0:00:29.71,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(309,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf14}the
+Dialogue: 1,0:00:27.77,0:00:28.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(508,875)\1c&HBDBAB5&}practice
+Dialogue: 2,0:00:28.96,0:00:29.71,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(508,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf43}practice
+Dialogue: 1,0:00:27.77,0:00:29.39,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(739,875)\1c&HBDBAB5&}room.
+Dialogue: 2,0:00:29.39,0:00:29.71,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(739,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}room.
+Dialogue: 0,0:00:30.70,0:00:33.21,ink,,0,0,0,,{\an7\pos(178,736)\p1\1c&H221412&}m 0 0 l 724 0 724 182 0 182
+Dialogue: 0,0:00:30.70,0:00:33.21,ink,,0,0,0,,{\an7\pos(178,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:00:30.70,0:00:33.21,ink,,0,0,0,,{\an7\pos(896,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:00:30.70,0:00:33.21,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(333,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf14}the
+Dialogue: 1,0:00:30.70,0:00:30.84,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(557,784)\1c&HBDBAB5&}metronome
+Dialogue: 2,0:00:30.84,0:00:33.21,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(557,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf72}metronome
+Dialogue: 1,0:00:30.70,0:00:31.56,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(764,784)\1c&HBDBAB5&}is
+Dialogue: 2,0:00:31.56,0:00:33.21,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(764,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}is
+Dialogue: 1,0:00:30.70,0:00:31.76,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(327,875)\1c&HBDBAB5&}wearing
+Dialogue: 2,0:00:31.76,0:00:33.21,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(327,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf46}wearing
+Dialogue: 1,0:00:30.70,0:00:32.22,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(485,875)\1c&HBDBAB5&}a
+Dialogue: 2,0:00:32.22,0:00:33.21,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(485,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf13}a
+Dialogue: 1,0:00:30.70,0:00:32.35,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(589,875)\1c&HBDBAB5&}tiny
+Dialogue: 2,0:00:32.35,0:00:33.21,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(589,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf46}tiny
+Dialogue: 1,0:00:30.70,0:00:32.81,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(775,875)\1c&HBDBAB5&}crown.
+Dialogue: 2,0:00:32.81,0:00:33.21,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(775,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}crown.
+Dialogue: 0,0:00:33.70,0:00:35.85,ink,,0,0,0,,{\an7\pos(88,845)\p1\1c&H221412&}m 0 0 l 903 0 903 73 0 73
+Dialogue: 0,0:00:33.70,0:00:35.85,ink,,0,0,0,,{\an7\pos(88,845)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 73 0 73
+Dialogue: 0,0:00:33.70,0:00:35.85,ink,,0,0,0,,{\an7\pos(985,845)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 73 0 73
+Dialogue: 2,0:00:33.70,0:00:35.85,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(142,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}he
+Dialogue: 1,0:00:33.70,0:00:33.86,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(236,884)\1c&HBDBAB5&}says
+Dialogue: 2,0:00:33.86,0:00:35.85,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(236,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf33}says
+Dialogue: 1,0:00:33.70,0:00:34.36,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(357,884)\1c&HBDBAB5&}keep
+Dialogue: 2,0:00:34.36,0:00:35.85,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(357,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf25}keep
+Dialogue: 1,0:00:33.70,0:00:34.61,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(451,884)\1c&HBDBAB5&}it
+Dialogue: 2,0:00:34.61,0:00:35.85,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(451,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf7}it
+Dialogue: 1,0:00:33.70,0:00:34.68,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(576,884)\1c&HBDBAB5&}steady.
+Dialogue: 2,0:00:34.68,0:00:35.85,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(576,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf48}steady.
+Dialogue: 1,0:00:33.70,0:00:35.23,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(731,884)\1c&HBDBAB5&}keep
+Dialogue: 2,0:00:35.23,0:00:35.85,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(731,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}keep
+Dialogue: 1,0:00:33.70,0:00:35.43,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(825,884)\1c&HBDBAB5&}it
+Dialogue: 2,0:00:35.43,0:00:35.85,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(825,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf15}it
+Dialogue: 1,0:00:33.70,0:00:35.58,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(915,884)\1c&HBDBAB5&}low.
+Dialogue: 2,0:00:35.58,0:00:35.85,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(915,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf27}low.
+Dialogue: 0,0:00:36.09,0:00:38.57,ink,,0,0,0,,{\an7\pos(88,846)\p1\1c&H221412&}m 0 0 l 903 0 903 72 0 72
+Dialogue: 0,0:00:36.09,0:00:38.57,ink,,0,0,0,,{\an7\pos(88,846)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 72 0 72
+Dialogue: 0,0:00:36.09,0:00:38.57,ink,,0,0,0,,{\an7\pos(985,846)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 72 0 72
+Dialogue: 2,0:00:36.09,0:00:38.57,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(139,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf11}it
+Dialogue: 1,0:00:36.09,0:00:36.20,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(259,884)\1c&HBDBAB5&}smirks
+Dialogue: 2,0:00:36.20,0:00:38.57,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(259,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf59}smirks
+Dialogue: 1,0:00:36.09,0:00:36.79,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(397,884)\1c&HBDBAB5&}and
+Dialogue: 2,0:00:36.79,0:00:38.57,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(397,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf22}and
+Dialogue: 1,0:00:36.09,0:00:37.01,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(479,884)\1c&HBDBAB5&}it
+Dialogue: 2,0:00:37.01,0:00:38.57,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(479,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf15}it
+Dialogue: 1,0:00:36.09,0:00:37.16,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(588,884)\1c&HBDBAB5&}winds
+Dialogue: 2,0:00:37.16,0:00:38.57,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(588,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf62}winds
+Dialogue: 1,0:00:36.09,0:00:37.78,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(746,884)\1c&HBDBAB5&}itself
+Dialogue: 2,0:00:37.78,0:00:38.57,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(746,884)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf47}itself
+Dialogue: 1,0:00:36.09,0:00:38.25,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\pos(900,884)\1c&HBDBAB5&}down.
+Dialogue: 2,0:00:38.25,0:00:38.57,ink,,0,0,0,,{\fnSpecial Elite\fs47\an5\move(900,875,900,889,0,190)\1c&H53CAFF&\2c&HCDF3FF&\kf32}down.
+Dialogue: 0,0:00:40.64,0:00:42.28,ink,,0,0,0,,{\an7\pos(138,827)\p1\1c&H221412&}m 0 0 l 804 0 804 91 0 91
+Dialogue: 0,0:00:40.64,0:00:42.28,ink,,0,0,0,,{\an7\pos(138,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:00:40.64,0:00:42.28,ink,,0,0,0,,{\an7\pos(936,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:00:40.64,0:00:42.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(200,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}he
+Dialogue: 1,0:00:40.64,0:00:40.85,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(323,875)\1c&HBDBAB5&}nods
+Dialogue: 2,0:00:40.85,0:00:42.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(323,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}nods
+Dialogue: 1,0:00:40.64,0:00:41.17,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(447,875)\1c&HBDBAB5&}on
+Dialogue: 2,0:00:41.17,0:00:42.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(447,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}on
+Dialogue: 1,0:00:40.64,0:00:41.38,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(551,875)\1c&HBDBAB5&}the
+Dialogue: 2,0:00:41.38,0:00:42.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(551,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf18}the
+Dialogue: 1,0:00:40.64,0:00:41.56,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(767,875)\1c&HBDBAB5&}downbeat.
+Dialogue: 2,0:00:41.56,0:00:42.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(767,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf72}downbeat.
+Dialogue: 0,0:00:43.69,0:00:45.50,ink,,0,0,0,,{\an7\pos(112,827)\p1\1c&H221412&}m 0 0 l 855 0 855 91 0 91
+Dialogue: 0,0:00:43.69,0:00:45.50,ink,,0,0,0,,{\an7\pos(112,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:00:43.69,0:00:45.50,ink,,0,0,0,,{\an7\pos(961,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:00:43.69,0:00:45.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(171,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}it
+Dialogue: 1,0:00:43.69,0:00:43.90,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(290,875)\1c&HBDBAB5&}nods
+Dialogue: 2,0:00:43.90,0:00:45.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(290,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf37}nods
+Dialogue: 1,0:00:43.69,0:00:44.32,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(446,875)\1c&HBDBAB5&}back
+Dialogue: 2,0:00:44.32,0:00:45.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(446,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf28}back
+Dialogue: 1,0:00:43.69,0:00:44.60,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(550,875)\1c&HBDBAB5&}a
+Dialogue: 2,0:00:44.60,0:00:45.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(550,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf8}a
+Dialogue: 1,0:00:43.69,0:00:44.74,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(680,875)\1c&HBDBAB5&}little
+Dialogue: 2,0:00:44.74,0:00:45.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(680,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf39}little
+Dialogue: 1,0:00:43.69,0:00:45.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(866,875)\1c&HBDBAB5&}late.
+Dialogue: 2,0:00:45.13,0:00:45.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(866,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf37}late.
+Dialogue: 0,0:00:47.12,0:00:49.13,ink,,0,0,0,,{\an7\pos(152,736)\p1\1c&H221412&}m 0 0 l 776 0 776 182 0 182
+Dialogue: 0,0:00:47.12,0:00:49.13,ink,,0,0,0,,{\an7\pos(152,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:00:47.12,0:00:49.13,ink,,0,0,0,,{\an7\pos(922,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:00:47.12,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(283,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf10}he
+Dialogue: 1,0:00:47.12,0:00:47.22,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(402,784)\1c&HBDBAB5&}says
+Dialogue: 2,0:00:47.22,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(402,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}says
+Dialogue: 1,0:00:47.12,0:00:47.60,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(571,784)\1c&HBDBAB5&}that's
+Dialogue: 2,0:00:47.60,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(571,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf21}that's
+Dialogue: 1,0:00:47.12,0:00:47.81,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(727,784)\1c&HBDBAB5&}not
+Dialogue: 2,0:00:47.81,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(727,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf15}not
+Dialogue: 1,0:00:47.12,0:00:47.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(814,784)\1c&HBDBAB5&}a
+Dialogue: 2,0:00:47.96,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(814,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf8}a
+Dialogue: 1,0:00:47.12,0:00:48.04,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(291,875)\1c&HBDBAB5&}groove,
+Dialogue: 2,0:00:48.04,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(291,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf43}groove,
+Dialogue: 1,0:00:47.12,0:00:48.47,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(508,875)\1c&HBDBAB5&}that's
+Dialogue: 2,0:00:48.47,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(508,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf14}that's
+Dialogue: 1,0:00:47.12,0:00:48.61,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(630,875)\1c&HBDBAB5&}a
+Dialogue: 2,0:00:48.61,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(630,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf10}a
+Dialogue: 1,0:00:47.12,0:00:48.71,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(783,875)\1c&HBDBAB5&}rumour.
+Dialogue: 2,0:00:48.71,0:00:49.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(783,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf42}rumour.
+Dialogue: 0,0:00:49.28,0:00:52.51,ink,,0,0,0,,{\an7\pos(207,736)\p1\1c&H221412&}m 0 0 l 666 0 666 182 0 182
+Dialogue: 0,0:00:49.28,0:00:52.51,ink,,0,0,0,,{\an7\pos(207,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:00:49.28,0:00:52.51,ink,,0,0,0,,{\an7\pos(867,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:00:49.28,0:00:52.51,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(266,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}it
+Dialogue: 1,0:00:49.28,0:00:49.46,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(381,784)\1c&HBDBAB5&}says
+Dialogue: 2,0:00:49.46,0:00:52.51,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(381,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf34}says
+Dialogue: 1,0:00:49.28,0:00:49.84,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(557,784)\1c&HBDBAB5&}you're
+Dialogue: 2,0:00:49.84,0:00:52.51,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(557,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf34}you're
+Dialogue: 1,0:00:49.28,0:00:50.21,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(757,784)\1c&HBDBAB5&}early,
+Dialogue: 2,0:00:50.21,0:00:52.51,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(757,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf79}early,
+Dialogue: 1,0:00:49.28,0:00:51.00,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(387,875)\1c&HBDBAB5&}wolf.
+Dialogue: 2,0:00:51.00,0:00:52.51,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(387,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf43}wolf.
+Dialogue: 1,0:00:49.28,0:00:51.56,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(525,875)\1c&HBDBAB5&}i'm
+Dialogue: 2,0:00:51.56,0:00:52.51,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(525,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf43}i'm
+Dialogue: 1,0:00:49.28,0:00:52.11,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(678,875)\1c&HBDBAB5&}great.
+Dialogue: 2,0:00:52.11,0:00:52.51,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(678,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}great.
+Dialogue: 0,0:00:54.58,0:00:55.89,ink,,0,0,0,,{\an7\pos(208,827)\p1\1c&H221412&}m 0 0 l 664 0 664 91 0 91
+Dialogue: 0,0:00:54.58,0:00:55.89,ink,,0,0,0,,{\an7\pos(208,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:00:54.58,0:00:55.89,ink,,0,0,0,,{\an7\pos(866,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:00:54.58,0:00:55.89,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(285,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}the
+Dialogue: 1,0:00:54.58,0:00:54.78,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(494,875)\1c&HBDBAB5&}pendulum
+Dialogue: 2,0:00:54.78,0:00:55.89,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(494,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf65}pendulum
+Dialogue: 1,0:00:54.58,0:00:55.43,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(750,875)\1c&HBDBAB5&}grins.
+Dialogue: 2,0:00:55.43,0:00:55.89,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(750,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf46}grins.
+Dialogue: 0,0:00:58.08,0:01:01.50,ink,,0,0,0,,{\an7\pos(210,827)\p1\1c&H221412&}m 0 0 l 660 0 660 91 0 91
+Dialogue: 0,0:00:58.08,0:01:01.50,ink,,0,0,0,,{\an7\pos(210,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:00:58.08,0:01:01.50,ink,,0,0,0,,{\an7\pos(864,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:00:58.08,0:01:01.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(287,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf14}the
+Dialogue: 1,0:00:58.08,0:00:58.22,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(497,875)\1c&HBDBAB5&}pendulum
+Dialogue: 2,0:00:58.22,0:01:01.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(497,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf64}pendulum
+Dialogue: 1,0:00:58.08,0:00:58.86,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(750,875)\1c&HBDBAB5&}leans.
+Dialogue: 2,0:00:58.86,0:01:01.50,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(750,875)\t(0,230,\fax-0.28)\1c&H53CAFF&\2c&HCDF3FF&\kf264}leans.
+Dialogue: 0,0:01:01.50,0:01:06.53,ink,,0,0,0,,{\an7\pos(196,736)\p1\1c&H221412&}m 0 0 l 688 0 688 182 0 182
+Dialogue: 0,0:01:01.50,0:01:06.53,ink,,0,0,0,,{\an7\pos(196,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:01:01.50,0:01:06.53,ink,,0,0,0,,{\an7\pos(878,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:01:01.50,0:01:06.53,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(273,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf13}the
+Dialogue: 1,0:01:01.50,0:01:01.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(428,784)\1c&HBDBAB5&}whole
+Dialogue: 2,0:01:01.63,0:01:06.53,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(428,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf48}whole
+Dialogue: 1,0:01:01.50,0:01:02.14,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(606,784)\1c&HBDBAB5&}room
+Dialogue: 2,0:01:02.14,0:01:06.53,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(606,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf54}room
+Dialogue: 1,0:01:01.50,0:01:03.72,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(776,784)\1c&HBDBAB5&}slips
+Dialogue: 2,0:01:03.72,0:01:06.53,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(776,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf61}slips
+Dialogue: 1,0:01:01.50,0:01:04.34,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(341,875)\1c&HBDBAB5&}out
+Dialogue: 2,0:01:04.34,0:01:06.53,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(341,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf66}out
+Dialogue: 1,0:01:01.50,0:01:05.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(442,875)\1c&HBDBAB5&}of
+Dialogue: 2,0:01:05.06,0:01:06.53,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(442,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf23}of
+Dialogue: 1,0:01:01.50,0:01:05.38,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(539,875)\1c&HBDBAB5&}its
+Dialogue: 2,0:01:05.38,0:01:06.53,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(539,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf45}its
+Dialogue: 1,0:01:01.50,0:01:05.83,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(698,875)\1c&HBDBAB5&}seams.
+Dialogue: 2,0:01:05.83,0:01:06.53,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(698,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf70}seams.
+Dialogue: 0,0:01:09.57,0:01:12.40,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H221412&}m 0 0 l 903 0 903 79 0 79
+Dialogue: 0,0:01:09.57,0:01:12.40,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 0,0:01:09.57,0:01:12.40,ink,,0,0,0,,{\an7\pos(985,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 2,0:01:09.57,0:01:12.40,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(177,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:01:09.57,0:01:09.97,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\1c&HBDBAB5&}tick
+Dialogue: 2,0:01:09.97,0:01:12.40,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:01:09.57,0:01:10.44,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:01:10.44,0:01:12.40,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick,
+Dialogue: 1,0:01:09.57,0:01:10.89,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\1c&HBDBAB5&}it
+Dialogue: 2,0:01:10.89,0:01:12.40,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf10}it
+Dialogue: 1,0:01:09.57,0:01:10.99,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\1c&HBDBAB5&}moved
+Dialogue: 2,0:01:10.99,0:01:12.40,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf101}moved
+Dialogue: 1,0:01:09.57,0:01:12.00,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\1c&HBDBAB5&}again.
+Dialogue: 2,0:01:12.00,0:01:12.40,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}again.
+Dialogue: 0,0:01:12.76,0:01:15.96,ink,,0,0,0,,{\an7\pos(192,736)\p1\1c&H221412&}m 0 0 l 695 0 695 182 0 182
+Dialogue: 0,0:01:12.76,0:01:15.96,ink,,0,0,0,,{\an7\pos(192,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:01:12.76,0:01:15.96,ink,,0,0,0,,{\an7\pos(881,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:01:12.76,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(237,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf37}i
+Dialogue: 1,0:01:12.76,0:01:13.17,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(326,784)\1c&HBDBAB5&}was
+Dialogue: 2,0:01:13.17,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(326,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}was
+Dialogue: 1,0:01:12.76,0:01:13.46,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(433,784)\1c&HBDBAB5&}on
+Dialogue: 2,0:01:13.46,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(433,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}on
+Dialogue: 1,0:01:12.76,0:01:13.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(537,784)\1c&HBDBAB5&}the
+Dialogue: 2,0:01:13.65,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(537,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}the
+Dialogue: 1,0:01:12.76,0:01:13.85,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(670,784)\1c&HBDBAB5&}beat
+Dialogue: 2,0:01:13.85,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(670,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}beat
+Dialogue: 1,0:01:12.76,0:01:14.09,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(807,784)\1c&HBDBAB5&}and
+Dialogue: 2,0:01:14.09,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(807,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}and
+Dialogue: 1,0:01:12.76,0:01:14.33,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(251,875)\1c&HBDBAB5&}it
+Dialogue: 2,0:01:14.33,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(251,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}it
+Dialogue: 1,0:01:12.76,0:01:14.51,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(354,875)\1c&HBDBAB5&}was
+Dialogue: 2,0:01:14.51,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(354,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf27}was
+Dialogue: 1,0:01:12.76,0:01:14.78,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(476,875)\1c&HBDBAB5&}not
+Dialogue: 2,0:01:14.78,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(476,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf31}not
+Dialogue: 1,0:01:12.76,0:01:15.09,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(583,875)\1c&HBDBAB5&}my
+Dialogue: 2,0:01:15.09,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(583,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf29}my
+Dialogue: 1,0:01:12.76,0:01:15.48,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(750,875)\1c&HBDBAB5&}friend.
+Dialogue: 2,0:01:15.48,0:01:15.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(750,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf48}friend.
+Dialogue: 0,0:01:16.53,0:01:19.36,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H221412&}m 0 0 l 903 0 903 79 0 79
+Dialogue: 0,0:01:16.53,0:01:19.36,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 0,0:01:16.53,0:01:19.36,ink,,0,0,0,,{\an7\pos(985,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 2,0:01:16.53,0:01:19.36,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(177,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:01:16.53,0:01:16.94,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\1c&HBDBAB5&}tick
+Dialogue: 2,0:01:16.94,0:01:19.36,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:01:16.53,0:01:17.33,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:01:17.33,0:01:19.36,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf33}tick,
+Dialogue: 1,0:01:16.53,0:01:17.85,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\1c&HBDBAB5&}it
+Dialogue: 2,0:01:17.85,0:01:19.36,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf11}it
+Dialogue: 1,0:01:16.53,0:01:17.96,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\1c&HBDBAB5&}moved
+Dialogue: 2,0:01:17.96,0:01:19.36,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf87}moved
+Dialogue: 1,0:01:16.53,0:01:18.96,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\1c&HBDBAB5&}again.
+Dialogue: 2,0:01:18.96,0:01:19.36,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}again.
+Dialogue: 0,0:01:19.50,0:01:23.44,ink,,0,0,0,,{\an7\pos(165,736)\p1\1c&H221412&}m 0 0 l 750 0 750 182 0 182
+Dialogue: 0,0:01:19.50,0:01:23.44,ink,,0,0,0,,{\an7\pos(165,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:01:19.50,0:01:23.44,ink,,0,0,0,,{\an7\pos(909,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:01:19.50,0:01:23.44,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(357,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf83}wolfgang
+Dialogue: 1,0:01:19.50,0:01:20.34,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(623,784)\1c&HBDBAB5&}counts,
+Dialogue: 2,0:01:20.34,0:01:23.44,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(623,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf53}counts,
+Dialogue: 1,0:01:19.50,0:01:21.02,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(806,784)\1c&HBDBAB5&}and
+Dialogue: 2,0:01:21.02,0:01:23.44,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(806,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}and
+Dialogue: 1,0:01:19.50,0:01:21.18,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(328,875)\1c&HBDBAB5&}wolfgang
+Dialogue: 2,0:01:21.18,0:01:23.44,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(328,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf110}wolfgang
+Dialogue: 1,0:01:19.50,0:01:22.38,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(550,875)\1c&HBDBAB5&}does
+Dialogue: 2,0:01:22.38,0:01:23.44,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(550,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf35}does
+Dialogue: 1,0:01:19.50,0:01:22.73,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(686,875)\1c&HBDBAB5&}not
+Dialogue: 2,0:01:22.73,0:01:23.44,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(686,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf28}not
+Dialogue: 1,0:01:19.50,0:01:23.14,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(822,875)\1c&HBDBAB5&}win.
+Dialogue: 2,0:01:23.14,0:01:23.44,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(822,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf30}win.
+Dialogue: 0,0:01:37.15,0:01:38.09,ink,,0,0,0,,{\an7\pos(158,827)\p1\1c&H221412&}m 0 0 l 763 0 763 91 0 91
+Dialogue: 0,0:01:37.15,0:01:38.09,ink,,0,0,0,,{\an7\pos(158,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:01:37.15,0:01:38.09,ink,,0,0,0,,{\an7\pos(915,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:01:37.15,0:01:38.09,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(235,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf7}the
+Dialogue: 1,0:01:37.15,0:01:37.22,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(385,875)\1c&HBDBAB5&}floor
+Dialogue: 2,0:01:37.22,0:01:38.09,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(385,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf23}floor
+Dialogue: 1,0:01:37.15,0:01:37.45,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(551,875)\1c&HBDBAB5&}goes
+Dialogue: 2,0:01:37.45,0:01:38.09,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(551,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf19}goes
+Dialogue: 1,0:01:37.15,0:01:37.64,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(765,875)\1c&HBDBAB5&}crooked.
+Dialogue: 2,0:01:37.64,0:01:38.09,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(765,875)\frz5\t(0,160,\frz-5)\1c&H53CAFF&\2c&HCDF3FF&\kf45}crooked.
+Dialogue: 0,0:01:38.09,0:01:38.87,ink,,0,0,0,,{\an7\pos(237,827)\p1\1c&H221412&}m 0 0 l 605 0 605 91 0 91
+Dialogue: 0,0:01:38.09,0:01:38.87,ink,,0,0,0,,{\an7\pos(237,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:01:38.09,0:01:38.87,ink,,0,0,0,,{\an7\pos(836,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:01:38.09,0:01:38.87,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(314,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf3}the
+Dialogue: 1,0:01:38.09,0:01:38.12,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(466,875)\1c&HBDBAB5&}walls
+Dialogue: 2,0:01:38.12,0:01:38.87,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(466,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf25}walls
+Dialogue: 1,0:01:38.09,0:01:38.37,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(604,875)\1c&HBDBAB5&}go
+Dialogue: 2,0:01:38.37,0:01:38.87,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(604,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf18}go
+Dialogue: 1,0:01:38.09,0:01:38.55,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(736,875)\1c&HBDBAB5&}thin.
+Dialogue: 2,0:01:38.55,0:01:38.87,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(736,875)\t(0,220,\fscx55)\1c&H53CAFF&\2c&HCDF3FF&\kf32}thin.
+Dialogue: 0,0:01:38.92,0:01:40.63,ink,,0,0,0,,{\an7\pos(147,736)\p1\1c&H221412&}m 0 0 l 785 0 785 182 0 182
+Dialogue: 0,0:01:38.92,0:01:40.63,ink,,0,0,0,,{\an7\pos(147,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:01:38.92,0:01:40.63,ink,,0,0,0,,{\an7\pos(926,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:01:38.92,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(242,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf11}the
+Dialogue: 1,0:01:38.92,0:01:39.03,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(380,784)\1c&HBDBAB5&}kick
+Dialogue: 2,0:01:39.03,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(380,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf17}kick
+Dialogue: 1,0:01:38.92,0:01:39.20,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(541,784)\1c&HBDBAB5&}drum
+Dialogue: 2,0:01:39.20,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(541,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf21}drum
+Dialogue: 1,0:01:38.92,0:01:39.41,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(715,784)\1c&HBDBAB5&}trips
+Dialogue: 2,0:01:39.41,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(715,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf25}trips
+Dialogue: 1,0:01:38.92,0:01:39.66,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(851,784)\1c&HBDBAB5&}on
+Dialogue: 2,0:01:39.66,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(851,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf14}on
+Dialogue: 1,0:01:38.92,0:01:39.80,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(192,875)\1c&HBDBAB5&}a
+Dialogue: 2,0:01:39.80,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(192,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf5}a
+Dialogue: 1,0:01:38.92,0:01:39.85,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(309,875)\1c&HBDBAB5&}stair
+Dialogue: 2,0:01:39.85,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(309,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf26}stair
+Dialogue: 1,0:01:38.92,0:01:40.11,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(494,875)\1c&HBDBAB5&}that's
+Dialogue: 2,0:01:40.11,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(494,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf17}that's
+Dialogue: 1,0:01:38.92,0:01:40.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(650,875)\1c&HBDBAB5&}not
+Dialogue: 2,0:01:40.28,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(650,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf10}not
+Dialogue: 1,0:01:38.92,0:01:40.38,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(813,875)\1c&HBDBAB5&}there.
+Dialogue: 2,0:01:40.38,0:01:40.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(813,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf25}there.
+Dialogue: 0,0:01:40.63,0:01:42.30,ink,,0,0,0,,{\an7\pos(126,736)\p1\1c&H221412&}m 0 0 l 828 0 828 182 0 182
+Dialogue: 0,0:01:40.63,0:01:42.30,ink,,0,0,0,,{\an7\pos(126,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:01:40.63,0:01:42.30,ink,,0,0,0,,{\an7\pos(948,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:01:40.63,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(284,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf11}he
+Dialogue: 1,0:01:40.63,0:01:40.74,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(419,784)\1c&HBDBAB5&}claps
+Dialogue: 2,0:01:40.74,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(419,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf29}claps
+Dialogue: 1,0:01:40.63,0:01:41.03,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(555,784)\1c&HBDBAB5&}in
+Dialogue: 2,0:01:41.03,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(555,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf10}in
+Dialogue: 1,0:01:40.63,0:01:41.13,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(659,784)\1c&HBDBAB5&}the
+Dialogue: 2,0:01:41.13,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(659,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf10}the
+Dialogue: 1,0:01:40.63,0:01:41.23,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(779,784)\1c&HBDBAB5&}gap
+Dialogue: 2,0:01:41.23,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(779,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf22}gap
+Dialogue: 1,0:01:40.63,0:01:41.45,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(240,875)\1c&HBDBAB5&}where
+Dialogue: 2,0:01:41.45,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(240,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf1}where
+Dialogue: 1,0:01:40.63,0:01:41.45,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(396,875)\1c&HBDBAB5&}the
+Dialogue: 2,0:01:41.45,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(396,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}the
+Dialogue: 1,0:01:40.63,0:01:41.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(530,875)\1c&HBDBAB5&}clap
+Dialogue: 2,0:01:41.65,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(530,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf23}clap
+Dialogue: 1,0:01:40.63,0:01:41.88,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(718,875)\1c&HBDBAB5&}should
+Dialogue: 2,0:01:41.88,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(718,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf26}should
+Dialogue: 1,0:01:40.63,0:01:42.14,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(883,875)\1c&HBDBAB5&}be.
+Dialogue: 2,0:01:42.14,0:01:42.30,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(883,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}be.
+Dialogue: 0,0:01:42.32,0:01:43.97,ink,,0,0,0,,{\an7\pos(88,842)\p1\1c&H221412&}m 0 0 l 903 0 903 76 0 76
+Dialogue: 0,0:01:42.32,0:01:43.97,ink,,0,0,0,,{\an7\pos(88,842)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 76 0 76
+Dialogue: 0,0:01:42.32,0:01:43.97,ink,,0,0,0,,{\an7\pos(985,842)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 76 0 76
+Dialogue: 2,0:01:42.32,0:01:43.97,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(156,882)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf11}the
+Dialogue: 1,0:01:42.32,0:01:42.43,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(256,882)\1c&HBDBAB5&}gap
+Dialogue: 2,0:01:42.43,0:01:43.97,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(256,882)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}gap
+Dialogue: 1,0:01:42.32,0:01:42.63,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(369,882)\1c&HBDBAB5&}says
+Dialogue: 2,0:01:42.63,0:01:43.97,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(369,882)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf25}says
+Dialogue: 1,0:01:42.32,0:01:42.88,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(516,882)\1c&HBDBAB5&}sorry,
+Dialogue: 2,0:01:42.88,0:01:43.97,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(516,882)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf34}sorry,
+Dialogue: 1,0:01:42.32,0:01:43.22,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(645,882)\1c&HBDBAB5&}i'm
+Dialogue: 2,0:01:43.22,0:01:43.97,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(645,882)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf22}i'm
+Dialogue: 1,0:01:42.32,0:01:43.44,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(738,882)\1c&HBDBAB5&}out
+Dialogue: 2,0:01:43.44,0:01:43.97,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(738,882)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf19}out
+Dialogue: 1,0:01:42.32,0:01:43.63,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(823,882)\1c&HBDBAB5&}of
+Dialogue: 2,0:01:43.63,0:01:43.97,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(823,882)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf10}of
+Dialogue: 1,0:01:42.32,0:01:43.73,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(916,882)\1c&HBDBAB5&}air.
+Dialogue: 2,0:01:43.73,0:01:43.97,ink,,0,0,0,,{\fnSpecial Elite\fs49\an5\pos(916,882)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}air.
+Dialogue: 0,0:01:44.04,0:01:44.97,ink,,0,0,0,,{\an7\pos(172,827)\p1\1c&H221412&}m 0 0 l 735 0 735 91 0 91
+Dialogue: 0,0:01:44.04,0:01:44.97,ink,,0,0,0,,{\an7\pos(172,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:01:44.04,0:01:44.97,ink,,0,0,0,,{\an7\pos(901,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:01:44.04,0:01:44.97,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(217,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf8}i
+Dialogue: 1,0:01:44.04,0:01:44.19,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(319,875)\1c&HBDBAB5&}told
+Dialogue: 2,0:01:44.19,0:01:44.97,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(319,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf18}told
+Dialogue: 1,0:01:44.04,0:01:44.37,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(436,875)\1c&HBDBAB5&}it
+Dialogue: 2,0:01:44.37,0:01:44.97,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(436,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf7}it
+Dialogue: 1,0:01:44.04,0:01:44.44,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(552,875)\1c&HBDBAB5&}take
+Dialogue: 2,0:01:44.44,0:01:44.97,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(552,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}take
+Dialogue: 1,0:01:44.04,0:01:44.64,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(654,875)\1c&HBDBAB5&}a
+Dialogue: 2,0:01:44.64,0:01:44.97,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(654,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf8}a
+Dialogue: 1,0:01:44.04,0:01:44.72,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(785,875)\1c&HBDBAB5&}break.
+Dialogue: 2,0:01:44.72,0:01:44.97,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(785,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf25}break.
+Dialogue: 0,0:01:44.97,0:01:45.65,ink,,0,0,0,,{\an7\pos(294,827)\p1\1c&H221412&}m 0 0 l 492 0 492 91 0 91
+Dialogue: 0,0:01:44.97,0:01:45.65,ink,,0,0,0,,{\an7\pos(294,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:01:44.97,0:01:45.65,ink,,0,0,0,,{\an7\pos(780,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:01:44.97,0:01:45.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(353,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf9}it
+Dialogue: 1,0:01:44.97,0:01:45.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(471,875)\1c&HBDBAB5&}took
+Dialogue: 2,0:01:45.06,0:01:45.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(471,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf18}took
+Dialogue: 1,0:01:44.97,0:01:45.24,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(575,875)\1c&HBDBAB5&}a
+Dialogue: 2,0:01:45.24,0:01:45.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(575,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf10}a
+Dialogue: 1,0:01:44.97,0:01:45.34,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(685,875)\1c&HBDBAB5&}rest.
+Dialogue: 2,0:01:45.34,0:01:45.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(685,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf31}rest.
+Dialogue: 2,0:01:45.65,0:01:46.64,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(207,875)\alpha&HFF&\1c&H53CAFF&\2c&HCDF3FF&\kf2}a
+Dialogue: 2,0:01:45.67,0:01:46.64,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(331,875)\alpha&HFF&\1c&H53CAFF&\2c&HCDF3FF&\kf20}whole
+Dialogue: 2,0:01:45.87,0:01:46.64,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(510,875)\alpha&HFF&\1c&H53CAFF&\2c&HCDF3FF&\kf27}rest.
+Dialogue: 2,0:01:46.14,0:01:46.64,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(639,875)\alpha&HFF&\1c&H53CAFF&\2c&HCDF3FF&\kf21}no
+Dialogue: 2,0:01:46.35,0:01:46.64,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(792,875)\alpha&HFF&\1c&H53CAFF&\2c&HCDF3FF&\kf29}sound.
+Dialogue: 0,0:01:46.64,0:01:47.38,ink,,0,0,0,,{\an7\pos(219,827)\p1\1c&H221412&}m 0 0 l 643 0 643 91 0 91
+Dialogue: 0,0:01:46.64,0:01:47.38,ink,,0,0,0,,{\an7\pos(219,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:01:46.64,0:01:47.38,ink,,0,0,0,,{\an7\pos(856,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:01:46.64,0:01:47.38,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(263,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf8}i
+Dialogue: 1,0:01:46.64,0:01:46.72,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(336,875)\1c&HBDBAB5&}am
+Dialogue: 2,0:01:46.72,0:01:47.38,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(336,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}am
+Dialogue: 1,0:01:46.64,0:01:46.88,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(443,875)\1c&HBDBAB5&}not
+Dialogue: 2,0:01:46.88,0:01:47.38,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(443,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf13}not
+Dialogue: 1,0:01:46.64,0:01:47.01,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(673,875)\1c&HBDBAB5&}impressed.
+Dialogue: 2,0:01:47.01,0:01:47.38,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(673,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf37}impressed.
+Dialogue: 0,0:01:47.54,0:01:48.49,ink,,0,0,0,,{\an7\pos(191,827)\p1\1c&H221412&}m 0 0 l 697 0 697 91 0 91
+Dialogue: 0,0:01:47.54,0:01:48.49,ink,,0,0,0,,{\an7\pos(191,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:01:47.54,0:01:48.49,ink,,0,0,0,,{\an7\pos(882,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:01:47.54,0:01:48.49,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(253,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf9}he
+Dialogue: 1,0:01:47.54,0:01:47.63,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(406,875)\1c&HBDBAB5&}stomps
+Dialogue: 2,0:01:47.63,0:01:48.49,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(406,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf34}stomps
+Dialogue: 1,0:01:47.54,0:01:47.97,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(560,875)\1c&HBDBAB5&}in
+Dialogue: 2,0:01:47.97,0:01:48.49,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(560,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf7}in
+Dialogue: 1,0:01:47.54,0:01:48.04,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(738,875)\1c&HBDBAB5&}circles.
+Dialogue: 2,0:01:48.04,0:01:48.49,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(738,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf45}circles.
+Dialogue: 0,0:01:48.50,0:01:49.28,ink,,0,0,0,,{\an7\pos(237,827)\p1\1c&H221412&}m 0 0 l 606 0 606 91 0 91
+Dialogue: 0,0:01:48.50,0:01:49.28,ink,,0,0,0,,{\an7\pos(237,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:01:48.50,0:01:49.28,ink,,0,0,0,,{\an7\pos(837,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:01:48.50,0:01:49.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(296,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf4}it
+Dialogue: 1,0:01:48.50,0:01:48.54,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(447,875)\1c&HBDBAB5&}counts
+Dialogue: 2,0:01:48.54,0:01:49.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(447,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf30}counts
+Dialogue: 1,0:01:48.50,0:01:48.84,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(602,875)\1c&HBDBAB5&}in
+Dialogue: 2,0:01:48.84,0:01:49.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(602,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf12}in
+Dialogue: 1,0:01:48.50,0:01:48.96,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(736,875)\1c&HBDBAB5&}rain.
+Dialogue: 2,0:01:48.96,0:01:49.28,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(736,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}rain.
+Dialogue: 0,0:01:49.30,0:01:50.81,ink,,0,0,0,,{\an7\pos(88,828)\p1\1c&H221412&}m 0 0 l 903 0 903 90 0 90
+Dialogue: 0,0:01:49.30,0:01:50.81,ink,,0,0,0,,{\an7\pos(88,828)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 90 0 90
+Dialogue: 0,0:01:49.30,0:01:50.81,ink,,0,0,0,,{\an7\pos(985,828)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 90 0 90
+Dialogue: 2,0:01:49.30,0:01:50.81,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(147,876)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf14}it
+Dialogue: 1,0:01:49.30,0:01:49.44,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(268,876)\1c&HBDBAB5&}hums
+Dialogue: 2,0:01:49.44,0:01:50.81,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(268,876)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}hums
+Dialogue: 1,0:01:49.30,0:01:49.77,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(375,876)\1c&HBDBAB5&}a
+Dialogue: 2,0:01:49.77,0:01:50.81,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(375,876)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf7}a
+Dialogue: 1,0:01:49.30,0:01:49.84,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(553,876)\1c&HBDBAB5&}different
+Dialogue: 2,0:01:49.84,0:01:50.81,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(553,876)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf41}different
+Dialogue: 1,0:01:49.30,0:01:50.25,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(840,876)\1c&HBDBAB5&}refrain.
+Dialogue: 2,0:01:50.25,0:01:50.81,ink,,0,0,0,,{\fnSpecial Elite\fs58\an5\pos(840,876)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf56}refrain.
+Dialogue: 0,0:01:51.25,0:01:54.09,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H221412&}m 0 0 l 903 0 903 79 0 79
+Dialogue: 0,0:01:51.25,0:01:54.09,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 0,0:01:51.25,0:01:54.09,ink,,0,0,0,,{\an7\pos(985,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 2,0:01:51.25,0:01:54.09,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(177,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:01:51.25,0:01:51.64,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\1c&HBDBAB5&}tick
+Dialogue: 2,0:01:51.64,0:01:54.09,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf8}tick
+Dialogue: 1,0:01:51.25,0:01:51.72,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:01:51.72,0:01:54.09,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf62}tick,
+Dialogue: 1,0:01:51.25,0:01:52.56,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\1c&HBDBAB5&}it
+Dialogue: 2,0:01:52.56,0:01:54.09,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf12}it
+Dialogue: 1,0:01:51.25,0:01:52.68,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\1c&HBDBAB5&}moved
+Dialogue: 2,0:01:52.68,0:01:54.09,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf46}moved
+Dialogue: 1,0:01:51.25,0:01:53.69,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\1c&HBDBAB5&}again.
+Dialogue: 2,0:01:53.69,0:01:54.09,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}again.
+Dialogue: 0,0:01:54.45,0:01:57.65,ink,,0,0,0,,{\an7\pos(192,736)\p1\1c&H221412&}m 0 0 l 695 0 695 182 0 182
+Dialogue: 0,0:01:54.45,0:01:57.65,ink,,0,0,0,,{\an7\pos(192,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:01:54.45,0:01:57.65,ink,,0,0,0,,{\an7\pos(881,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:01:54.45,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(237,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf36}i
+Dialogue: 1,0:01:54.45,0:01:54.85,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(326,784)\1c&HBDBAB5&}was
+Dialogue: 2,0:01:54.85,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(326,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf28}was
+Dialogue: 1,0:01:54.45,0:01:55.14,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(433,784)\1c&HBDBAB5&}on
+Dialogue: 2,0:01:55.14,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(433,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}on
+Dialogue: 1,0:01:54.45,0:01:55.35,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(537,784)\1c&HBDBAB5&}the
+Dialogue: 2,0:01:55.35,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(537,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf23}the
+Dialogue: 1,0:01:54.45,0:01:55.58,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(670,784)\1c&HBDBAB5&}beat
+Dialogue: 2,0:01:55.58,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(670,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf23}beat
+Dialogue: 1,0:01:54.45,0:01:55.81,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(807,784)\1c&HBDBAB5&}and
+Dialogue: 2,0:01:55.81,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(807,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}and
+Dialogue: 1,0:01:54.45,0:01:56.07,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(251,875)\1c&HBDBAB5&}it
+Dialogue: 2,0:01:56.07,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(251,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf13}it
+Dialogue: 1,0:01:54.45,0:01:56.20,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(354,875)\1c&HBDBAB5&}was
+Dialogue: 2,0:01:56.20,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(354,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf21}was
+Dialogue: 1,0:01:54.45,0:01:56.41,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(476,875)\1c&HBDBAB5&}not
+Dialogue: 2,0:01:56.41,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(476,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf35}not
+Dialogue: 1,0:01:54.45,0:01:56.77,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(583,875)\1c&HBDBAB5&}my
+Dialogue: 2,0:01:56.77,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(583,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf28}my
+Dialogue: 1,0:01:54.45,0:01:57.17,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(750,875)\1c&HBDBAB5&}friend.
+Dialogue: 2,0:01:57.17,0:01:57.65,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(750,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf48}friend.
+Dialogue: 0,0:01:58.21,0:02:01.04,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H221412&}m 0 0 l 903 0 903 79 0 79
+Dialogue: 0,0:01:58.21,0:02:01.04,ink,,0,0,0,,{\an7\pos(88,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 0,0:01:58.21,0:02:01.04,ink,,0,0,0,,{\an7\pos(985,839)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 79 0 79
+Dialogue: 2,0:01:58.21,0:02:01.04,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(177,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:01:58.21,0:01:58.60,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\1c&HBDBAB5&}tick
+Dialogue: 2,0:01:58.60,0:02:01.04,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(318,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:01:58.21,0:01:59.00,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:01:59.00,0:02:01.04,ink,,0,0,0,,{\fnBowlby One\fs80\an5\pos(468,881)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick,
+Dialogue: 1,0:01:58.21,0:01:59.51,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\1c&HBDBAB5&}it
+Dialogue: 2,0:01:59.51,0:02:01.04,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(583,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf13}it
+Dialogue: 1,0:01:58.21,0:01:59.64,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\1c&HBDBAB5&}moved
+Dialogue: 2,0:01:59.64,0:02:01.04,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(704,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf100}moved
+Dialogue: 1,0:01:58.21,0:02:00.64,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\1c&HBDBAB5&}again.
+Dialogue: 2,0:02:00.64,0:02:01.04,ink,,0,0,0,,{\fnSpecial Elite\fs51\an5\pos(882,881)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}again.
+Dialogue: 0,0:02:01.19,0:02:05.06,ink,,0,0,0,,{\an7\pos(165,736)\p1\1c&H221412&}m 0 0 l 750 0 750 182 0 182
+Dialogue: 0,0:02:01.19,0:02:05.06,ink,,0,0,0,,{\an7\pos(165,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:02:01.19,0:02:05.06,ink,,0,0,0,,{\an7\pos(909,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:02:01.19,0:02:05.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(357,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf89}wolfgang
+Dialogue: 1,0:02:01.19,0:02:02.08,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(623,784)\1c&HBDBAB5&}counts,
+Dialogue: 2,0:02:02.08,0:02:05.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(623,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf57}counts,
+Dialogue: 1,0:02:01.19,0:02:02.68,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(806,784)\1c&HBDBAB5&}and
+Dialogue: 2,0:02:02.68,0:02:05.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(806,784)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}and
+Dialogue: 1,0:02:01.19,0:02:02.92,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(328,875)\1c&HBDBAB5&}wolfgang
+Dialogue: 2,0:02:02.92,0:02:05.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(328,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf109}wolfgang
+Dialogue: 1,0:02:01.19,0:02:04.05,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(550,875)\1c&HBDBAB5&}does
+Dialogue: 2,0:02:04.05,0:02:05.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(550,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf43}does
+Dialogue: 1,0:02:01.19,0:02:04.48,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(686,875)\1c&HBDBAB5&}not
+Dialogue: 2,0:02:04.48,0:02:05.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(686,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}not
+Dialogue: 1,0:02:01.19,0:02:04.82,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(822,875)\1c&HBDBAB5&}win.
+Dialogue: 2,0:02:04.82,0:02:05.06,ink,,0,0,0,,{\fnSpecial Elite\fs59\an5\pos(822,875)\fad(35,0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}win.
+Dialogue: 0,0:02:05.15,0:02:06.61,ink,,0,0,0,,{\an7\pos(88,843)\p1\1c&H221412&}m 0 0 l 903 0 903 75 0 75
+Dialogue: 0,0:02:05.15,0:02:06.61,ink,,0,0,0,,{\an7\pos(88,843)\p1\1c&HFFF969&}m 0 0 l 6 0 6 75 0 75
+Dialogue: 0,0:02:05.15,0:02:06.61,ink,,0,0,0,,{\an7\pos(985,843)\p1\1c&HFFF969&}m 0 0 l 6 0 6 75 0 75
+Dialogue: 2,0:02:05.15,0:02:06.61,ink,,0,0,0,,{\fnBowlby One\fs76\an5\pos(241,883)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf53}scratch,
+Dialogue: 1,0:02:05.15,0:02:05.68,ink,,0,0,0,,{\fnBowlby One\fs76\an5\pos(465,883)\1c&HBDBAB5&}snap,
+Dialogue: 2,0:02:05.68,0:02:06.61,ink,,0,0,0,,{\fnBowlby One\fs76\an5\pos(465,883)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf21}snap,
+Dialogue: 1,0:02:05.15,0:02:05.89,ink,,0,0,0,,{\fnBowlby One\fs76\an5\pos(679,883)\1c&HBDBAB5&}stutter,
+Dialogue: 2,0:02:05.89,0:02:06.61,ink,,0,0,0,,{\fnBowlby One\fs76\an5\pos(679,883)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf40}stutter,
+Dialogue: 1,0:02:05.15,0:02:06.29,ink,,0,0,0,,{\fnBowlby One\fs76\an5\pos(888,883)\1c&HBDBAB5&}stop.
+Dialogue: 2,0:02:06.29,0:02:06.61,ink,,0,0,0,,{\fnBowlby One\fs76\an5\pos(888,883)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}stop.
+Dialogue: 0,0:02:06.73,0:02:08.46,ink,,0,0,0,,{\an7\pos(88,756)\p1\1c&H221412&}m 0 0 l 903 0 903 162 0 162
+Dialogue: 0,0:02:06.73,0:02:08.46,ink,,0,0,0,,{\an7\pos(88,756)\p1\1c&HFFF969&}m 0 0 l 6 0 6 162 0 162
+Dialogue: 0,0:02:06.73,0:02:08.46,ink,,0,0,0,,{\an7\pos(985,756)\p1\1c&HFFF969&}m 0 0 l 6 0 6 162 0 162
+Dialogue: 2,0:02:06.73,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(165,799)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf7}the
+Dialogue: 1,0:02:06.73,0:02:06.80,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(417,799)\1c&HBDBAB5&}pendulum's
+Dialogue: 2,0:02:06.80,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(417,799)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf42}pendulum's
+Dialogue: 1,0:02:06.73,0:02:07.22,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(639,799)\1c&HBDBAB5&}a
+Dialogue: 2,0:02:07.22,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(639,799)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf6}a
+Dialogue: 1,0:02:06.73,0:02:07.28,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(821,799)\1c&HBDBAB5&}drummer
+Dialogue: 2,0:02:07.28,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(821,799)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf19}drummer
+Dialogue: 1,0:02:06.73,0:02:07.47,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(292,880)\1c&HBDBAB5&}and
+Dialogue: 2,0:02:07.47,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(292,880)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf16}and
+Dialogue: 1,0:02:06.73,0:02:07.63,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(390,880)\1c&HBDBAB5&}it
+Dialogue: 2,0:02:07.63,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(390,880)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf10}it
+Dialogue: 1,0:02:06.73,0:02:07.73,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(485,880)\1c&HBDBAB5&}will
+Dialogue: 2,0:02:07.73,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(485,880)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf21}will
+Dialogue: 1,0:02:06.73,0:02:07.94,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(609,880)\1c&HBDBAB5&}not
+Dialogue: 2,0:02:07.94,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(609,880)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf20}not
+Dialogue: 1,0:02:06.73,0:02:08.14,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(762,880)\1c&HBDBAB5&}drop.
+Dialogue: 2,0:02:08.14,0:02:08.46,ink,,0,0,0,,{\fnBowlby One\fs82\an5\pos(762,880)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}drop.
+Dialogue: 0,0:02:08.57,0:02:09.50,ink,,0,0,0,,{\an7\pos(88,835)\p1\1c&H221412&}m 0 0 l 903 0 903 83 0 83
+Dialogue: 0,0:02:08.57,0:02:09.50,ink,,0,0,0,,{\an7\pos(88,835)\p1\1c&HFFF969&}m 0 0 l 6 0 6 83 0 83
+Dialogue: 0,0:02:08.57,0:02:09.50,ink,,0,0,0,,{\an7\pos(985,835)\p1\1c&HFFF969&}m 0 0 l 6 0 6 83 0 83
+Dialogue: 2,0:02:08.57,0:02:09.50,ink,,0,0,0,,{\fnBowlby One\fs84\an5\pos(206,879)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf15}click,
+Dialogue: 1,0:02:08.57,0:02:08.72,ink,,0,0,0,,{\fnBowlby One\fs84\an5\pos(415,879)\1c&HBDBAB5&}clack,
+Dialogue: 2,0:02:08.72,0:02:09.50,ink,,0,0,0,,{\fnBowlby One\fs84\an5\pos(415,879)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf24}clack,
+Dialogue: 1,0:02:08.57,0:02:08.96,ink,,0,0,0,,{\fnBowlby One\fs84\an5\pos(677,879)\1c&HBDBAB5&}crumble,
+Dialogue: 2,0:02:08.96,0:02:09.50,ink,,0,0,0,,{\fnBowlby One\fs84\an5\pos(677,879)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf33}crumble,
+Dialogue: 1,0:02:08.57,0:02:09.30,ink,,0,0,0,,{\fnBowlby One\fs84\an5\pos(901,879)\1c&HBDBAB5&}cut.
+Dialogue: 2,0:02:09.30,0:02:09.50,ink,,0,0,0,,{\fnBowlby One\fs84\an5\pos(901,879)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf20}cut.
+Dialogue: 0,0:02:09.50,0:02:11.39,ink,,0,0,0,,{\an7\pos(99,736)\p1\1c&H221412&}m 0 0 l 882 0 882 182 0 182
+Dialogue: 0,0:02:09.50,0:02:11.39,ink,,0,0,0,,{\an7\pos(99,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:02:09.50,0:02:11.39,ink,,0,0,0,,{\an7\pos(975,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:02:09.50,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(325,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf54}wolfgang's
+Dialogue: 1,0:02:09.50,0:02:10.04,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(586,784)\1c&HBDBAB5&}on
+Dialogue: 2,0:02:10.04,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(586,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf13}on
+Dialogue: 1,0:02:09.50,0:02:10.17,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(706,784)\1c&HBDBAB5&}the
+Dialogue: 2,0:02:10.17,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(706,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf4}the
+Dialogue: 1,0:02:09.50,0:02:10.21,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(868,784)\1c&HBDBAB5&}floor
+Dialogue: 2,0:02:10.21,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(868,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf28}floor
+Dialogue: 1,0:02:09.50,0:02:10.55,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(232,875)\1c&HBDBAB5&}and
+Dialogue: 2,0:02:10.55,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(232,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf11}and
+Dialogue: 1,0:02:09.50,0:02:10.66,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(374,875)\1c&HBDBAB5&}the
+Dialogue: 2,0:02:10.66,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(374,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf5}the
+Dialogue: 1,0:02:09.50,0:02:10.71,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(536,875)\1c&HBDBAB5&}floor
+Dialogue: 2,0:02:10.71,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(536,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf27}floor
+Dialogue: 1,0:02:09.50,0:02:10.98,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(675,875)\1c&HBDBAB5&}is
+Dialogue: 2,0:02:10.98,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(675,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf12}is
+Dialogue: 1,0:02:09.50,0:02:11.10,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(822,875)\1c&HBDBAB5&}shut.
+Dialogue: 2,0:02:11.10,0:02:11.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(822,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf29}shut.
+Dialogue: 0,0:02:11.39,0:02:12.58,ink,,0,0,0,,{\an7\pos(140,827)\p1\1c&H221412&}m 0 0 l 800 0 800 91 0 91
+Dialogue: 0,0:02:11.39,0:02:12.58,ink,,0,0,0,,{\an7\pos(140,827)\p1\1c&HFFF969&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:02:11.39,0:02:12.58,ink,,0,0,0,,{\an7\pos(934,827)\p1\1c&HFFF969&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:02:11.39,0:02:12.58,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(252,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf40}tight
+Dialogue: 1,0:02:11.39,0:02:11.83,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(437,875)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:02:11.83,0:02:12.58,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(437,875)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&HFFF969&\2c&HCDF3FF&\kf22}tick,
+Dialogue: 1,0:02:11.39,0:02:12.05,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(623,875)\1c&HBDBAB5&}tight
+Dialogue: 2,0:02:12.05,0:02:12.58,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(623,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf21}tight
+Dialogue: 1,0:02:11.39,0:02:12.26,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(819,875)\1c&HBDBAB5&}tock,
+Dialogue: 2,0:02:12.26,0:02:12.58,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(819,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}tock,
+Dialogue: 0,0:02:12.64,0:02:14.57,ink,,0,0,0,,{\an7\pos(117,736)\p1\1c&H221412&}m 0 0 l 846 0 846 182 0 182
+Dialogue: 0,0:02:12.64,0:02:14.57,ink,,0,0,0,,{\an7\pos(117,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:02:12.64,0:02:14.57,ink,,0,0,0,,{\an7\pos(957,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:02:12.64,0:02:14.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(201,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf4}the
+Dialogue: 1,0:02:12.64,0:02:12.68,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(378,784)\1c&HBDBAB5&}clock
+Dialogue: 2,0:02:12.68,0:02:14.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(378,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf20}clock
+Dialogue: 1,0:02:12.64,0:02:12.88,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(564,784)\1c&HBDBAB5&}has
+Dialogue: 2,0:02:12.88,0:02:14.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(564,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf25}has
+Dialogue: 1,0:02:12.64,0:02:13.15,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(793,784)\1c&HBDBAB5&}hiccups
+Dialogue: 2,0:02:13.15,0:02:14.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(793,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf39}hiccups
+Dialogue: 1,0:02:12.64,0:02:13.54,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(229,875)\1c&HBDBAB5&}and
+Dialogue: 2,0:02:13.54,0:02:14.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(229,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf18}and
+Dialogue: 1,0:02:12.64,0:02:13.72,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(370,875)\1c&HBDBAB5&}the
+Dialogue: 2,0:02:13.72,0:02:14.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(370,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf8}the
+Dialogue: 1,0:02:12.64,0:02:13.80,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(589,875)\1c&HBDBAB5&}hiccups
+Dialogue: 2,0:02:13.80,0:02:14.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(589,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf45}hiccups
+Dialogue: 1,0:02:12.64,0:02:14.25,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(834,875)\1c&HBDBAB5&}talk.
+Dialogue: 2,0:02:14.25,0:02:14.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(834,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}talk.
+Dialogue: 0,0:02:14.85,0:02:17.61,ink,,0,0,0,,{\an7\pos(125,736)\p1\1c&H221412&}m 0 0 l 829 0 829 182 0 182
+Dialogue: 0,0:02:14.85,0:02:17.61,ink,,0,0,0,,{\an7\pos(125,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:02:14.85,0:02:17.61,ink,,0,0,0,,{\an7\pos(948,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:02:14.85,0:02:17.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(165,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf15}i
+Dialogue: 1,0:02:14.85,0:02:15.00,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(274,784)\1c&HBDBAB5&}said
+Dialogue: 2,0:02:15.00,0:02:17.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(274,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}said
+Dialogue: 1,0:02:14.85,0:02:15.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(467,784)\1c&HBDBAB5&}stop.
+Dialogue: 2,0:02:15.41,0:02:17.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(467,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}stop.
+Dialogue: 1,0:02:14.85,0:02:15.84,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(606,784)\1c&HBDBAB5&}it
+Dialogue: 2,0:02:15.84,0:02:17.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(606,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf16}it
+Dialogue: 1,0:02:14.85,0:02:16.30,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(789,784)\1c&HBDBAB5&}showed
+Dialogue: 2,0:02:16.30,0:02:17.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(789,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf30}showed
+Dialogue: 1,0:02:14.85,0:02:16.60,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(320,875)\1c&HBDBAB5&}me
+Dialogue: 2,0:02:16.60,0:02:17.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(320,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf21}me
+Dialogue: 1,0:02:14.85,0:02:16.82,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(473,875)\1c&HBDBAB5&}both
+Dialogue: 2,0:02:16.82,0:02:17.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(473,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}both
+Dialogue: 1,0:02:14.85,0:02:17.19,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(692,875)\1c&HBDBAB5&}hands.
+Dialogue: 2,0:02:17.19,0:02:17.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(692,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf42}hands.
+Dialogue: 0,0:02:18.13,0:02:20.94,ink,,0,0,0,,{\an7\pos(180,736)\p1\1c&H221412&}m 0 0 l 720 0 720 182 0 182
+Dialogue: 0,0:02:18.13,0:02:20.94,ink,,0,0,0,,{\an7\pos(180,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:02:18.13,0:02:20.94,ink,,0,0,0,,{\an7\pos(894,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:02:18.13,0:02:20.94,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(290,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}very
+Dialogue: 1,0:02:18.13,0:02:18.76,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(632,784)\1c&HBDBAB5&}professional.
+Dialogue: 2,0:02:18.76,0:02:20.94,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(632,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf85}professional.
+Dialogue: 1,0:02:18.13,0:02:19.83,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(278,875)\1c&HBDBAB5&}i've
+Dialogue: 2,0:02:19.83,0:02:20.94,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(278,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf23}i've
+Dialogue: 1,0:02:18.13,0:02:20.06,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(452,875)\1c&HBDBAB5&}seen
+Dialogue: 2,0:02:20.06,0:02:20.94,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(452,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf43}seen
+Dialogue: 1,0:02:18.13,0:02:20.49,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(614,875)\1c&HBDBAB5&}the
+Dialogue: 2,0:02:20.49,0:02:20.94,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(614,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf13}the
+Dialogue: 1,0:02:18.13,0:02:20.62,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(780,875)\1c&HBDBAB5&}face.
+Dialogue: 2,0:02:20.62,0:02:20.94,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(780,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf32}face.
+Dialogue: 0,0:02:21.37,0:02:24.56,ink,,0,0,0,,{\an7\pos(153,736)\p1\1c&H221412&}m 0 0 l 773 0 773 182 0 182
+Dialogue: 0,0:02:21.37,0:02:24.56,ink,,0,0,0,,{\an7\pos(153,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:02:21.37,0:02:24.56,ink,,0,0,0,,{\an7\pos(920,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:02:21.37,0:02:24.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(207,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf12}it
+Dialogue: 1,0:02:21.37,0:02:21.49,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(382,784)\1c&HBDBAB5&}swings
+Dialogue: 2,0:02:21.49,0:02:24.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(382,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf52}swings
+Dialogue: 1,0:02:21.37,0:02:22.04,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(611,784)\1c&HBDBAB5&}both
+Dialogue: 2,0:02:22.04,0:02:24.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(611,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf35}both
+Dialogue: 1,0:02:21.37,0:02:22.39,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(805,784)\1c&HBDBAB5&}ways
+Dialogue: 2,0:02:22.39,0:02:24.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(805,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf61}ways
+Dialogue: 1,0:02:21.37,0:02:23.11,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(339,875)\1c&HBDBAB5&}and
+Dialogue: 2,0:02:23.11,0:02:24.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(339,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf24}and
+Dialogue: 1,0:02:21.37,0:02:23.35,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(435,875)\1c&HBDBAB5&}i
+Dialogue: 2,0:02:23.35,0:02:24.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(435,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf8}i
+Dialogue: 1,0:02:21.37,0:02:23.62,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(537,875)\1c&HBDBAB5&}still
+Dialogue: 2,0:02:23.62,0:02:24.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(537,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf53}still
+Dialogue: 1,0:02:21.37,0:02:24.15,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(717,875)\1c&HBDBAB5&}lose.
+Dialogue: 2,0:02:24.15,0:02:24.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(717,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf41}lose.
+Dialogue: 0,0:02:24.87,0:02:29.77,ink,,0,0,0,,{\an7\pos(152,736)\p1\1c&H221412&}m 0 0 l 776 0 776 182 0 182
+Dialogue: 0,0:02:24.87,0:02:29.77,ink,,0,0,0,,{\an7\pos(152,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:02:24.87,0:02:29.77,ink,,0,0,0,,{\an7\pos(922,736)\p1\1c&HFFF969&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:02:24.87,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(191,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf18}i
+Dialogue: 1,0:02:24.87,0:02:25.05,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(334,784)\1c&HBDBAB5&}asked
+Dialogue: 2,0:02:25.05,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(334,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf44}asked
+Dialogue: 1,0:02:24.87,0:02:25.52,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(518,784)\1c&HBDBAB5&}for
+Dialogue: 2,0:02:25.52,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(518,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf25}for
+Dialogue: 1,0:02:24.87,0:02:25.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(613,784)\1c&HBDBAB5&}a
+Dialogue: 2,0:02:25.77,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(613,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf8}a
+Dialogue: 1,0:02:24.87,0:02:26.00,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(778,784)\1c&HBDBAB5&}pause.
+Dialogue: 2,0:02:26.00,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(778,784)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf40}pause.
+Dialogue: 1,0:02:24.87,0:02:27.53,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(207,875)\1c&HBDBAB5&}it
+Dialogue: 2,0:02:27.53,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(207,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf16}it
+Dialogue: 1,0:02:24.87,0:02:27.70,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(343,875)\1c&HBDBAB5&}gave
+Dialogue: 2,0:02:27.70,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(343,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf109}gave
+Dialogue: 1,0:02:24.87,0:02:28.79,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(506,875)\1c&HBDBAB5&}me
+Dialogue: 2,0:02:28.79,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(506,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf26}me
+Dialogue: 1,0:02:24.87,0:02:29.09,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(602,875)\1c&HBDBAB5&}a
+Dialogue: 2,0:02:29.09,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(602,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf8}a
+Dialogue: 1,0:02:24.87,0:02:29.29,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(772,875)\1c&HBDBAB5&}bruise.
+Dialogue: 2,0:02:29.29,0:02:29.77,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(772,875)\fscx75\t(0,40,\fscx110)\t(40,90,\fscx100)\1c&HFFF969&\2c&HCDF3FF&\kf48}bruise.
+Dialogue: 0,0:02:53.59,0:02:55.23,ink,,0,0,0,,{\an7\pos(225,802)\p1\1c&H221412&}m 0 0 l 631 0 631 116 0 116
+Dialogue: 0,0:02:53.59,0:02:55.23,ink,,0,0,0,,{\an7\pos(225,802)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 116 0 116
+Dialogue: 0,0:02:53.59,0:02:55.23,ink,,0,0,0,,{\an7\pos(850,802)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 116 0 116
+Dialogue: 2,0:02:53.59,0:02:55.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(285,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf34}no
+Dialogue: 1,0:02:53.59,0:02:54.02,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(423,864)\1c&HBDBAB5&}drums.
+Dialogue: 2,0:02:54.02,0:02:55.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(423,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf42}drums.
+Dialogue: 1,0:02:53.59,0:02:54.54,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(561,864)\1c&HBDBAB5&}no
+Dialogue: 2,0:02:54.54,0:02:55.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(561,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf29}no
+Dialogue: 1,0:02:53.59,0:02:54.91,ink,,0,0,0,,{\fnBowlby One\fs117\an5\pos(721,864)\1c&HBDBAB5&}tick.
+Dialogue: 2,0:02:54.91,0:02:55.23,ink,,0,0,0,,{\fnBowlby One\fs117\an5\pos(721,864)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick.
+Dialogue: 0,0:02:55.37,0:02:57.46,ink,,0,0,0,,{\an7\pos(143,802)\p1\1c&H221412&}m 0 0 l 794 0 794 116 0 116
+Dialogue: 0,0:02:55.37,0:02:57.46,ink,,0,0,0,,{\an7\pos(143,802)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 116 0 116
+Dialogue: 0,0:02:55.37,0:02:57.46,ink,,0,0,0,,{\an7\pos(931,802)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 116 0 116
+Dialogue: 2,0:02:55.37,0:02:57.46,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(220,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf29}just
+Dialogue: 1,0:02:55.37,0:02:55.66,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(308,864)\1c&HBDBAB5&}a
+Dialogue: 2,0:02:55.66,0:02:57.46,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(308,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf11}a
+Dialogue: 1,0:02:55.37,0:02:55.84,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(456,864)\1c&HBDBAB5&}baritone
+Dialogue: 2,0:02:55.84,0:02:57.46,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(456,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf89}baritone
+Dialogue: 1,0:02:55.37,0:02:56.74,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(635,864)\1c&HBDBAB5&}and
+Dialogue: 2,0:02:56.74,0:02:57.46,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(635,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}and
+Dialogue: 1,0:02:55.37,0:02:56.98,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(725,864)\1c&HBDBAB5&}a
+Dialogue: 2,0:02:56.98,0:02:57.46,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(725,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf15}a
+Dialogue: 1,0:02:55.37,0:02:57.13,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(837,864)\1c&HBDBAB5&}room.
+Dialogue: 2,0:02:57.13,0:02:57.46,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(837,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf33}room.
+Dialogue: 0,0:02:58.31,0:03:01.23,ink,,0,0,0,,{\an7\pos(212,687)\p1\1c&H221412&}m 0 0 l 657 0 657 231 0 231
+Dialogue: 0,0:02:58.31,0:03:01.23,ink,,0,0,0,,{\an7\pos(212,687)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 231 0 231
+Dialogue: 0,0:02:58.31,0:03:01.23,ink,,0,0,0,,{\an7\pos(863,687)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 231 0 231
+Dialogue: 2,0:02:58.31,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(284,748)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf18}the
+Dialogue: 1,0:02:58.31,0:02:58.49,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(473,748)\1c&HBDBAB5&}woodblock
+Dialogue: 2,0:02:58.49,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(473,748)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf79}woodblock
+Dialogue: 1,0:02:58.31,0:02:59.28,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(687,748)\1c&HBDBAB5&}waits
+Dialogue: 2,0:02:59.28,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(687,748)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf53}waits
+Dialogue: 1,0:02:58.31,0:02:59.89,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(809,748)\1c&HBDBAB5&}at
+Dialogue: 2,0:02:59.89,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(809,748)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf15}at
+Dialogue: 1,0:02:58.31,0:03:00.04,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(309,864)\1c&HBDBAB5&}the
+Dialogue: 2,0:03:00.04,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(309,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf20}the
+Dialogue: 1,0:02:58.31,0:03:00.24,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(428,864)\1c&HBDBAB5&}edge
+Dialogue: 2,0:03:00.24,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(428,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf27}edge
+Dialogue: 1,0:02:58.31,0:03:00.51,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(530,864)\1c&HBDBAB5&}of
+Dialogue: 2,0:03:00.51,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(530,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}of
+Dialogue: 1,0:02:58.31,0:03:00.68,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(621,864)\1c&HBDBAB5&}the
+Dialogue: 2,0:03:00.68,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(621,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf23}the
+Dialogue: 1,0:02:58.31,0:03:00.91,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(750,864)\1c&HBDBAB5&}tune.
+Dialogue: 2,0:03:00.91,0:03:01.23,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(750,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tune.
+Dialogue: 0,0:03:01.59,0:03:04.90,ink,,0,0,0,,{\an7\pos(88,827)\p1\1c&H221412&}m 0 0 l 903 0 903 91 0 91
+Dialogue: 0,0:03:01.59,0:03:04.90,ink,,0,0,0,,{\an7\pos(88,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 0,0:03:01.59,0:03:04.90,ink,,0,0,0,,{\an7\pos(985,827)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 91 0 91
+Dialogue: 2,0:03:01.59,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(140,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf11}he
+Dialogue: 1,0:03:01.59,0:03:01.70,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(232,875)\1c&HBDBAB5&}sings
+Dialogue: 2,0:03:01.70,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(232,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf95}sings
+Dialogue: 1,0:03:01.59,0:03:02.71,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(333,875)\1c&HBDBAB5&}the
+Dialogue: 2,0:03:02.71,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(333,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf22}the
+Dialogue: 1,0:03:01.59,0:03:02.93,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(432,875)\1c&HBDBAB5&}pulse
+Dialogue: 2,0:03:02.93,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(432,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}pulse
+Dialogue: 1,0:03:01.59,0:03:03.36,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(543,875)\1c&HBDBAB5&}that
+Dialogue: 2,0:03:03.36,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(543,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf27}that
+Dialogue: 1,0:03:01.59,0:03:03.63,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(632,875)\1c&HBDBAB5&}he
+Dialogue: 2,0:03:03.63,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(632,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf14}he
+Dialogue: 1,0:03:01.59,0:03:03.77,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(737,875)\1c&HBDBAB5&}thinks
+Dialogue: 2,0:03:03.77,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(737,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}thinks
+Dialogue: 1,0:03:01.59,0:03:04.24,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(835,875)\1c&HBDBAB5&}is
+Dialogue: 2,0:03:04.24,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(835,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf28}is
+Dialogue: 1,0:03:01.59,0:03:04.52,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(917,875)\1c&HBDBAB5&}true.
+Dialogue: 2,0:03:04.52,0:03:04.90,ink,,0,0,0,,{\fnCaveat\fs73\an5\pos(917,875)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf38}true.
+Dialogue: 0,0:03:07.10,0:03:12.02,ink,,0,0,0,,{\an7\pos(88,804)\p1\1c&H221412&}m 0 0 l 903 0 903 114 0 114
+Dialogue: 0,0:03:07.10,0:03:12.02,ink,,0,0,0,,{\an7\pos(88,804)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 114 0 114
+Dialogue: 0,0:03:07.10,0:03:12.02,ink,,0,0,0,,{\an7\pos(985,804)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 114 0 114
+Dialogue: 2,0:03:07.10,0:03:12.02,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(138,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf12}it
+Dialogue: 1,0:03:07.10,0:03:07.22,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(244,864)\1c&HBDBAB5&}sings
+Dialogue: 2,0:03:07.22,0:03:12.02,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(244,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf55}sings
+Dialogue: 1,0:03:07.10,0:03:07.84,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(350,864)\1c&HBDBAB5&}it
+Dialogue: 2,0:03:07.84,0:03:12.02,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(350,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}it
+Dialogue: 1,0:03:07.10,0:03:08.18,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(452,864)\1c&HBDBAB5&}back
+Dialogue: 2,0:03:08.18,0:03:12.02,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(452,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}back
+Dialogue: 1,0:03:07.10,0:03:10.38,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(582,864)\1c&HBDBAB5&}and
+Dialogue: 2,0:03:10.38,0:03:12.02,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(582,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}and
+Dialogue: 1,0:03:07.10,0:03:10.65,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(673,864)\1c&HBDBAB5&}it
+Dialogue: 2,0:03:10.65,0:03:12.02,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(673,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf16}it
+Dialogue: 1,0:03:07.10,0:03:11.12,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(800,864)\1c&HBDBAB5&}almost
+Dialogue: 2,0:03:11.12,0:03:12.02,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(800,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf57}almost
+Dialogue: 1,0:03:07.10,0:03:11.74,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(934,864)\1c&HBDBAB5&}is.
+Dialogue: 2,0:03:11.74,0:03:12.02,ink,,0,0,0,,{\fnCaveat\fs92\an5\pos(934,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf28}is.
+Dialogue: 0,0:03:13.90,0:03:15.50,ink,,0,0,0,,{\an7\pos(206,802)\p1\1c&H221412&}m 0 0 l 667 0 667 116 0 116
+Dialogue: 0,0:03:13.90,0:03:15.50,ink,,0,0,0,,{\an7\pos(206,802)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 116 0 116
+Dialogue: 0,0:03:13.90,0:03:15.50,ink,,0,0,0,,{\an7\pos(867,802)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 116 0 116
+Dialogue: 2,0:03:13.90,0:03:15.50,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(295,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf23}then
+Dialogue: 1,0:03:13.90,0:03:14.13,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(420,864)\1c&HBDBAB5&}the
+Dialogue: 2,0:03:14.13,0:03:15.50,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(420,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf19}the
+Dialogue: 1,0:03:13.90,0:03:14.32,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(546,864)\1c&HBDBAB5&}quiet
+Dialogue: 2,0:03:14.32,0:03:15.50,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(546,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf40}quiet
+Dialogue: 1,0:03:13.90,0:03:14.72,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(692,864)\1c&HBDBAB5&}leans
+Dialogue: 2,0:03:14.72,0:03:15.50,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(692,864)\t(0,230,\fax-0.28)\1c&H53CAFF&\2c&HCDF3FF&\kf49}leans
+Dialogue: 1,0:03:13.90,0:03:15.26,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(812,864)\1c&HBDBAB5&}in.
+Dialogue: 2,0:03:15.26,0:03:15.50,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(812,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf24}in.
+Dialogue: 0,0:03:17.73,0:03:19.11,ink,,0,0,0,,{\an7\pos(228,802)\p1\1c&H221412&}m 0 0 l 624 0 624 116 0 116
+Dialogue: 0,0:03:17.73,0:03:19.11,ink,,0,0,0,,{\an7\pos(228,802)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 116 0 116
+Dialogue: 0,0:03:17.73,0:03:19.11,ink,,0,0,0,,{\an7\pos(846,802)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 116 0 116
+Dialogue: 2,0:03:17.73,0:03:19.11,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(300,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf18}the
+Dialogue: 1,0:03:17.73,0:03:17.91,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(422,864)\1c&HBDBAB5&}beat
+Dialogue: 2,0:03:17.91,0:03:19.11,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(422,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}beat
+Dialogue: 1,0:03:17.73,0:03:18.31,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(577,864)\1c&HBDBAB5&}comes
+Dialogue: 2,0:03:18.31,0:03:19.11,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(577,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf44}comes
+Dialogue: 1,0:03:17.73,0:03:18.79,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(749,864)\1c&HBDBAB5&}home.
+Dialogue: 2,0:03:18.79,0:03:19.11,ink,,0,0,0,,{\fnCaveat\fs93\an5\pos(749,864)\frz2\t(0,110,\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}home.
+Dialogue: 0,0:03:22.36,0:03:25.20,ink,,0,0,0,,{\an7\pos(212,736)\p1\1c&H221412&}m 0 0 l 657 0 657 182 0 182
+Dialogue: 0,0:03:22.36,0:03:25.20,ink,,0,0,0,,{\an7\pos(212,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:03:22.36,0:03:25.20,ink,,0,0,0,,{\an7\pos(863,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:03:22.36,0:03:25.20,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(368,784)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:03:22.36,0:03:22.76,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(530,784)\1c&HBDBAB5&}tick
+Dialogue: 2,0:03:22.76,0:03:25.20,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(530,784)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:03:22.36,0:03:23.16,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(702,784)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:03:23.16,0:03:25.20,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(702,784)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick,
+Dialogue: 1,0:03:22.36,0:03:23.57,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(289,875)\1c&HBDBAB5&}we
+Dialogue: 2,0:03:23.57,0:03:25.20,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(289,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf23}we
+Dialogue: 1,0:03:22.36,0:03:23.80,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(479,875)\1c&HBDBAB5&}moved
+Dialogue: 2,0:03:23.80,0:03:25.20,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(479,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf88}moved
+Dialogue: 1,0:03:22.36,0:03:24.80,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(730,875)\1c&HBDBAB5&}again.
+Dialogue: 2,0:03:24.80,0:03:25.20,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(730,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf40}again.
+Dialogue: 0,0:03:25.57,0:03:28.41,ink,,0,0,0,,{\an7\pos(145,736)\p1\1c&H221412&}m 0 0 l 790 0 790 182 0 182
+Dialogue: 0,0:03:25.57,0:03:28.41,ink,,0,0,0,,{\an7\pos(145,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:03:25.57,0:03:28.41,ink,,0,0,0,,{\an7\pos(929,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:03:25.57,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(184,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf8}i
+Dialogue: 1,0:03:25.57,0:03:25.92,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(271,784)\1c&HBDBAB5&}fell
+Dialogue: 2,0:03:25.92,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(271,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf28}fell
+Dialogue: 1,0:03:25.57,0:03:26.20,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(395,784)\1c&HBDBAB5&}off
+Dialogue: 2,0:03:26.20,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(395,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf24}off
+Dialogue: 1,0:03:25.57,0:03:26.44,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(520,784)\1c&HBDBAB5&}the
+Dialogue: 2,0:03:26.44,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(520,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf17}the
+Dialogue: 1,0:03:25.57,0:03:26.61,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(676,784)\1c&HBDBAB5&}beat
+Dialogue: 2,0:03:26.61,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(676,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf32}beat
+Dialogue: 1,0:03:25.57,0:03:27.09,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(842,784)\1c&HBDBAB5&}and
+Dialogue: 2,0:03:27.09,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(842,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf24}and
+Dialogue: 1,0:03:25.57,0:03:27.34,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(245,875)\1c&HBDBAB5&}it
+Dialogue: 2,0:03:27.34,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(245,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf8}it
+Dialogue: 1,0:03:25.57,0:03:27.42,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(415,875)\1c&HBDBAB5&}caught
+Dialogue: 2,0:03:27.42,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(415,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf43}caught
+Dialogue: 1,0:03:25.57,0:03:27.85,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(612,875)\1c&HBDBAB5&}me
+Dialogue: 2,0:03:27.85,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(612,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf24}me
+Dialogue: 1,0:03:25.57,0:03:28.09,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(773,875)\1c&HBDBAB5&}then.
+Dialogue: 2,0:03:28.09,0:03:28.41,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(773,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf32}then.
+Dialogue: 0,0:03:29.25,0:03:32.18,ink,,0,0,0,,{\an7\pos(212,736)\p1\1c&H221412&}m 0 0 l 657 0 657 182 0 182
+Dialogue: 0,0:03:29.25,0:03:32.18,ink,,0,0,0,,{\an7\pos(212,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:03:29.25,0:03:32.18,ink,,0,0,0,,{\an7\pos(863,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:03:29.25,0:03:32.18,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(368,784)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:03:29.25,0:03:29.65,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(530,784)\1c&HBDBAB5&}tick
+Dialogue: 2,0:03:29.65,0:03:32.18,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(530,784)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick
+Dialogue: 1,0:03:29.25,0:03:30.12,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(702,784)\1c&HBDBAB5&}tick,
+Dialogue: 2,0:03:30.12,0:03:32.18,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(702,784)\fscx120\fscy128\frz-8\t(0,90,\fscx100\fscy100\frz0)\1c&H53CAFF&\2c&HCDF3FF&\kf32}tick,
+Dialogue: 1,0:03:29.25,0:03:30.51,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(289,875)\1c&HBDBAB5&}we
+Dialogue: 2,0:03:30.51,0:03:32.18,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(289,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf18}we
+Dialogue: 1,0:03:29.25,0:03:30.69,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(479,875)\1c&HBDBAB5&}moved
+Dialogue: 2,0:03:30.69,0:03:32.18,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(479,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf109}moved
+Dialogue: 1,0:03:29.25,0:03:31.78,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(730,875)\1c&HBDBAB5&}again.
+Dialogue: 2,0:03:31.78,0:03:32.18,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(730,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf40}again.
+Dialogue: 0,0:03:32.25,0:03:36.27,ink,,0,0,0,,{\an7\pos(203,736)\p1\1c&H221412&}m 0 0 l 673 0 673 182 0 182
+Dialogue: 0,0:03:32.25,0:03:36.27,ink,,0,0,0,,{\an7\pos(203,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:03:32.25,0:03:36.27,ink,,0,0,0,,{\an7\pos(870,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:03:32.25,0:03:36.27,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(395,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf85}wolfgang
+Dialogue: 1,0:03:32.25,0:03:33.10,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(713,784)\1c&HBDBAB5&}counts,
+Dialogue: 2,0:03:33.10,0:03:36.27,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(713,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf71}counts,
+Dialogue: 1,0:03:32.25,0:03:34.79,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(297,875)\1c&HBDBAB5&}and
+Dialogue: 2,0:03:34.79,0:03:36.27,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(297,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf24}and
+Dialogue: 1,0:03:32.25,0:03:35.04,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(511,875)\1c&HBDBAB5&}nobody
+Dialogue: 2,0:03:35.04,0:03:36.27,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(511,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf88}nobody
+Dialogue: 1,0:03:32.25,0:03:35.92,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(754,875)\1c&HBDBAB5&}wins.
+Dialogue: 2,0:03:35.92,0:03:36.27,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(754,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf35}wins.
+Dialogue: 0,0:03:39.62,0:03:43.25,ink,,0,0,0,,{\an7\pos(203,736)\p1\1c&H221412&}m 0 0 l 673 0 673 182 0 182
+Dialogue: 0,0:03:39.62,0:03:43.25,ink,,0,0,0,,{\an7\pos(203,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 0,0:03:39.62,0:03:43.25,ink,,0,0,0,,{\an7\pos(870,736)\p1\1c&H53CAFF&}m 0 0 l 6 0 6 182 0 182
+Dialogue: 2,0:03:39.62,0:03:43.25,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(395,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf84}wolfgang
+Dialogue: 1,0:03:39.62,0:03:40.46,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(713,784)\1c&HBDBAB5&}counts,
+Dialogue: 2,0:03:40.46,0:03:43.25,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(713,784)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf70}counts,
+Dialogue: 1,0:03:39.62,0:03:41.56,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(297,875)\1c&HBDBAB5&}and
+Dialogue: 2,0:03:41.56,0:03:43.25,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(297,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf25}and
+Dialogue: 1,0:03:39.62,0:03:41.81,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(511,875)\1c&HBDBAB5&}nobody
+Dialogue: 2,0:03:41.81,0:03:43.25,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(511,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf107}nobody
+Dialogue: 1,0:03:39.62,0:03:42.88,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(754,875)\1c&HBDBAB5&}wins.
+Dialogue: 2,0:03:42.88,0:03:43.25,ink,,0,0,0,,{\fnBowlby One\fs92\an5\pos(754,875)\fscy18\t(0,120,\fscy100)\1c&H53CAFF&\2c&HCDF3FF&\kf37}wins.

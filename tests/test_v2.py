@@ -1,0 +1,58 @@
+import json
+from pathlib import Path
+import unittest
+import yaml
+
+from app.performance import performance, POSES
+from scripts.typeplan import PACK
+
+
+def contrast(a,b):
+    def lum(c):
+        linear = [v/3294.6 if v<=10 else ((v/255+.055)/1.055)**2.4 for v in bytes.fromhex(c)]
+        return sum(x*y for x,y in zip(linear,(.2126,.7152,.0722)))+.05
+    return lum(a)/lum(b)
+
+
+class TypeTests(unittest.TestCase):
+    def setUp(self):
+        self.lines=json.loads((PACK/'typography.json').read_text())['lines']
+
+    def test_suno_words(self):
+        src=json.loads((PACK/'lyrics.json').read_text())['lines']
+        for line,orig in zip(self.lines,src,strict=True):
+            for w,inword in zip(line['words'],orig['words'],strict=True):
+                for k in ('start','end','word'):
+                    self.assertEqual(w[k],inword[k])
+                self.assertTrue(w['mouth'])
+                self.assertLessEqual(len(w['effects']),2)
+                self.assertGreater(contrast(w['colour'],'121422'),4.5)
+                self.assertEqual(w['word'],w['word'].lower())
+        for c in ('b5babd','fff3cd'):
+            self.assertGreater(contrast(c,'121422'),4.5)
+
+    def test_cooldown(self):
+        played={}
+        for line in self.lines:
+            key=line['gesture']
+            self.assertIn(key,POSES)
+            self.assertGreaterEqual(line['start']-played.get(key,-100),8)
+            played[key]=line['start']
+            self.assertEqual(performance(self.lines,line['start'])[0],key)
+        self.assertGreaterEqual(len(played),15)
+
+    def test_safe_zones(self):
+        profiles=yaml.safe_load((PACK/'delivery/profiles.yaml').read_text())['profiles']
+        for name,p in profiles.items():
+            ass=(PACK/f"lyrics-{name.replace(':','x')}.ass").read_text()
+            self.assertEqual(ass.count(r'\kf'),356)
+            m=p['safe_zone_percent']
+            for line in self.lines:
+                x,y,w,h=line['position'][name]
+                self.assertGreaterEqual(x,p['width']*m['left']/100)
+                self.assertLessEqual(x+w,p['width']*(100-m['right'])/100)
+                self.assertGreaterEqual(y,p['height']*m['top']/100)
+                self.assertLessEqual(y+h,p['height']*(100-m['bottom'])/100)
+                for word in line['words']:
+                    a,b,size=word['position'][name]
+                    self.assertTrue(x<a<x+w and y<b<y+h and size>0)
