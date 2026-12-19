@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 from app import projects, registry
 from app.composition import storyboard_to_composition, validate_composition
 from app.exports import to_srt, to_vtt
+from app.forced_align import align_lyric_text
 from app.lyrics import align_with_whisperx, build_lyrics
 from app.presets import load_directors, load_styles
 from app.storyboard import validate_lyrics, validate_storyboard
@@ -29,6 +30,13 @@ class AlignIn(BaseModel):
     language: str = 'en'
     model: str = 'small'
     title: str = 'Untitled'
+    overwrite: bool = False
+
+
+class AlignTextIn(BaseModel):
+    text: str = Field(min_length=1)
+    title: str = 'Untitled'
+    language: str = 'en'
     overwrite: bool = False
 
 
@@ -92,6 +100,23 @@ def align_lyrics(pid: str, body: AlignIn) -> dict:
             raise FileNotFoundError('No vocals stem found; separate the track first')
         words = align_with_whisperx(projects.DATA_DIR / vocals, body.language, body.model)
         lyrics = build_lyrics(pid, body.title, words, body.language)
+        projects.save(pid, 'lyrics', lyrics, overwrite=body.overwrite)
+        return lyrics
+    return _guard(run)
+
+
+@router.post('/projects/{pid}/lyrics/align-text')
+def align_text(pid: str, body: AlignTextIn) -> dict:
+    """Stamp a known lyric sheet onto the vocals stem (no whisper needed)."""
+    def run():
+        vocals = projects.find_stems(pid).get('vocals')
+        if not vocals:
+            raise FileNotFoundError('No vocals stem found; separate the track first')
+        words = align_lyric_text(projects.DATA_DIR / vocals, body.text)
+        lyrics = build_lyrics(pid, body.title, words, body.language)
+        errors = validate_lyrics(lyrics)
+        if errors:
+            raise HTTPException(422, {'errors': errors})
         projects.save(pid, 'lyrics', lyrics, overwrite=body.overwrite)
         return lyrics
     return _guard(run)
