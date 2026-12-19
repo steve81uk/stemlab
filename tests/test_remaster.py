@@ -61,7 +61,7 @@ class ShotPlanTests(unittest.TestCase):
         self.assertEqual(sum(s.out_frames for s in shots), 180)
         self.assertEqual(shots[0].out_end % 15, 0)  # 36 -> 30
         self.assertEqual(shots[2].out_frames, 1)  # flash moved with its neighbour cut
-        self.assertEqual(shots[2].source_span(), (shots[2].start, shots[2].end))
+        self.assertEqual(shots[2].source_span()[:2], (shots[2].start, shots[2].end))
         for a, b in pairwise(shots):
             self.assertEqual(a.out_end, b.out_start)
 
@@ -71,6 +71,29 @@ class ShotPlanTests(unittest.TestCase):
         vf = shot_filter(s, 1920, 1080, 1920, 1080, upscale=False)
         self.assertIn("gblur", vf)
         self.assertIn("crop=1440:1080:240:0", vf)
+
+
+class SourceSpanTests(unittest.TestCase):
+    def test_moved_cut_holds_edge_frame_and_keeps_sync(self):
+        s = Shot(0, 100, 200)
+        s.out_start, s.out_end = 94, 200  # cut moved 6 frames earlier
+        self.assertEqual(s.source_span(), (100, 200, 6, 0))
+        s.out_start, s.out_end = 100, 207  # next cut moved later
+        self.assertEqual(s.source_span(), (100, 200, 0, 7))
+        s.out_start, s.out_end = 104, 196  # both ends trimmed: frames 104-195 play at their own time
+        self.assertEqual(s.source_span(), (104, 196, 0, 0))
+
+    def test_flash_moves_whole(self):
+        s = Shot(0, 100, 103)
+        s.out_start, s.out_end = 96, 99
+        self.assertEqual(s.source_span(), (100, 103, 0, 0))
+
+    def test_spans_fill_output_exactly(self):
+        for oa, ob in [(90, 120), (110, 130), (100, 101), (140, 150)]:
+            s = Shot(0, 100, 130)
+            s.out_start, s.out_end = oa, ob
+            a, b, ha, hb = s.source_span()
+            self.assertEqual(b - a + ha + hb, ob - oa)
 
 
 class ShortShotTests(unittest.TestCase):

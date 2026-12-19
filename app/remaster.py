@@ -58,14 +58,24 @@ class Shot:
         return (self.out_end if self.out_end is not None else self.end) - (
             self.out_start if self.out_start is not None else self.start)
 
-    def source_span(self) -> tuple[int, int]:
-        """Source frames that fill the output range: the same frames for a pure shift, else the overlap."""
+    def source_span(self) -> tuple[int, int, int, int]:
+        """(first, end, hold_before, hold_after): which source frames fill the output range.
+
+        Frames inside both ranges play at their own time, so burned-in lyrics stay on the
+        sung word. Where a cut moved earlier or later onto the beat, the first or last
+        frame is held for the gap instead of retiming the shot. A short flash or
+        transition moves whole, so it is never cut down to a held frame.
+        """
         oa = self.start if self.out_start is None else self.out_start
         ob = self.end if self.out_end is None else self.out_end
-        if ob - oa == self.frames:
-            return self.start, self.end
+        if ob - oa == self.frames and self.frames <= FLASH_MAX_FRAMES:
+            return self.start, self.end, 0, 0
         a, b = max(self.start, oa), min(self.end, ob)
-        return (a, b) if b > a else (self.start, self.end)
+        if b <= a:  # no overlap left: hold the nearest source frame
+            a = b = self.start if ob <= self.start else self.end - 1
+            b = a + 1
+            return a, b, 0, ob - oa - 1
+        return a, b, a - oa, ob - b
 
 
 def shots_from_cuts(cuts_s: list[float], fps: float, total_frames: int) -> list[Shot]:
@@ -296,10 +306,10 @@ def render(src: Path, diag: dict, out: Path, *, out_size: tuple[int, int], fps_o
         if seg.exists():
             continue
         vf = shot_filter(s, info["w"], info["h"], ow, oh, upscale=upscale)
-        sa, sb = s.source_span()
+        sa, sb, hold_a, hold_b = s.source_span()
         n_out = s.out_frames
-        if n_out > sb - sa:  # held longer to land the cut on the beat: stretch evenly
-            vf = f"setpts=PTS*{n_out / (sb - sa):.6f},fps={fps}," + vf
+        if hold_a or hold_b:  # cut moved onto the beat: hold the edge frame, keep the rest in sync
+            vf = f"trim=end_frame={sb - sa},tpad=start={hold_a}:stop={hold_b}:start_mode=clone:stop_mode=clone," + vf
         if fps_out:
             vf += f",framerate=fps={fps_out}"
         tmp = seg.with_suffix(".tmp.mkv")
