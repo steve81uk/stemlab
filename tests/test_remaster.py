@@ -102,9 +102,12 @@ class ShortShotTests(unittest.TestCase):
                  Shot(2, 333, 700, y_low=18, y_high=90)]
         for s in shots:
             s.tone = tone_for(s)
-        inherit_short_tone(shots)
+        shots.insert(2, Shot(9, 333, 344, y_low=40, y_high=150))  # 11-frame fast cut
+        shots[2].tone = tone_for(shots[2])
+        inherit_short_tone(shots, 30.0)
         self.assertEqual(shots[1].tone, shots[0].tone)
-        self.assertNotEqual(shots[2].tone, shots[0].tone)
+        self.assertEqual(shots[2].tone, shots[0].tone)
+        self.assertNotEqual(shots[3].tone, shots[0].tone)
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
     def test_frame_luma_reads_only_the_shot(self):

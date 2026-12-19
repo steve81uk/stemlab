@@ -132,15 +132,15 @@ def tone_for(s: Shot, mono: bool = False) -> dict:
     return {"black": round(black, 2), "gain": round(gain, 3), "sat": round(sat, 3)}
 
 
-def inherit_short_tone(shots: list[Shot]) -> None:
-    """Short transition shots keep the previous shot's grade.
+def inherit_short_tone(shots: list[Shot], fps: float) -> None:
+    """Shots shorter than STROBE_SHOT_S keep the previous shot's grade.
 
-    Grading a 2-4 frame transition on its own stats can brighten a soft flash while the
-    shots around it are darkened, which makes the jump bigger than in the source. Using the
-    previous shot's grade keeps the source's relative brightness.
+    Grading a transition or a fast-cut run shot by shot can brighten a bright frame while
+    its neighbours are darkened, so the jumps get bigger than in the source. Carrying the
+    previous grade through keeps the source's relative brightness.
     """
     for i, s in enumerate(shots):
-        if i and s.kind == "normal" and s.frames <= FLASH_MAX_FRAMES:
+        if i and s.kind == "normal" and s.frames / fps < STROBE_SHOT_S:
             s.tone = dict(shots[i - 1].tone)
 
 
@@ -288,7 +288,7 @@ def render(src: Path, diag: dict, out: Path, *, out_size: tuple[int, int], fps_o
     classify(shots, fps)
     for s in shots:
         s.tone = tone_for(s, mono)
-    inherit_short_tone(shots)
+    inherit_short_tone(shots, fps)
     shots = merge_runs(shots)
     snapped = snap_to_beats(shots, beats, fps) if beats else 0
     if pillar_fill:
