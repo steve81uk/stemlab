@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import runpy
+import signal
 import subprocess as sp
 import tempfile
 import time
@@ -20,7 +21,13 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_cancel(fonts):
+    if (Path(fonts)/'cancel').exists():
+        raise InterruptedError('Render cancelled')
+
+
 def render(job, s, out, w, h, ass, fonts, version):
+    check_cancel(fonts)
     sid = s['id']
     path = out/f'{sid}.mp4'
     meta = out/f'{sid}.json'
@@ -50,6 +57,7 @@ def render(job, s, out, w, h, ass, fonts, version):
     bounds = []
     with sp.Popen(cmd,stdin=sp.PIPE) as enc:
         for n in range(s['frame'],s['end_frame']):
+            check_cancel(fonts)
             pic = frame(job,s,n,w,h)
             pic.surface.flush()
             enc.stdin.write(pic.surface.get_data())
@@ -95,7 +103,9 @@ def main():
         parser.error('Unknown or duplicate scene')
     inputs = [Path(__file__),ass,PACK/'typography.json',*Path('blender').glob('*.py'),
               *Path('app').glob('*.py'),*Path('assets/fonts').glob('*/*.ttf')]
-    version = hashlib.sha256((f'{w}x{h}'+''.join(map(digest,sorted(inputs)))).encode()).hexdigest()
+    def fingerprint():
+        return hashlib.sha256((f'{w}x{h}'+''.join(map(digest,sorted(inputs)))).encode()).hexdigest()
+    version = fingerprint()
     progress = dict(status='rendering',total=len(scenes),completed=[])
     def save(status):
         progress.update(status=status,seconds=round(time.monotonic()-start,3))
@@ -108,9 +118,18 @@ def main():
             for font in Path('assets/fonts').glob('*/*.ttf'):
                 (Path(fonts)/font.name).symlink_to(font.resolve())
             pending = [pool.submit(render,job,s,out,w,h,ass,fonts,version) for s in scenes]
-            for future in as_completed(pending):
-                progress['completed'].append(future.result())
-                save('rendering')
+            try:
+                for future in as_completed(pending):
+                    progress['completed'].append(future.result())
+                    save('rendering')
+                    if fingerprint()!=version:
+                        raise InterruptedError('Renderer changed during production. Restart to avoid mixed frames.')
+            except BaseException:
+                # Signal active workers before the executor waits for them on exit.
+                (Path(fonts)/'cancel').touch()
+                for future in pending:
+                    future.cancel()
+                raise
         if len(scenes)==1 or not args.scene:
             mux(scenes,out,args.audio,preview=bool(args.scene))
         save('complete')
@@ -121,4 +140,10 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    def interrupt(signum, frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, interrupt)
+    try:
+        main()
+    except KeyboardInterrupt:
+        raise SystemExit('Render cancelled')
