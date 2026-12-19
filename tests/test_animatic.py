@@ -106,7 +106,7 @@ class RenderTests(unittest.TestCase):
         from app.storyboard import lint_storyboard
         from scripts.rebuild import read
         warnings=lint_storyboard(read('storyboard'),read('lyrics'))
-        self.assertEqual(len(warnings),10)
+        self.assertEqual(len(warnings),2)
         self.assertEqual([w[:4] for w in warnings if 'acknowledged' in w],['S015','S016'])
 
 

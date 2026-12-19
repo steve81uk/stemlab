@@ -34,6 +34,18 @@
       "end_frame": 316,
       "shot_type": "extreme close",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 0.0,
+          "end": 5.6,
+          "focus": "title"
+        },
+        {
+          "start": 5.6,
+          "end": 10.5,
+          "focus": "challenger"
+        }
+      ],
       "instrumental": true,
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
       "director_id": "symmetrist",
@@ -399,6 +411,18 @@
       "end_frame": 3913,
       "shot_type": "extreme close",
       "camera_note": "snap zoom and hold",
+      "shots": [
+        {
+          "start": 125.2,
+          "end": 127.8,
+          "focus": "scratch"
+        },
+        {
+          "start": 127.8,
+          "end": 130.4,
+          "focus": "crumble"
+        }
+      ],
       "instrumental": false,
       "look": "anime-cel",
       "director_id": "kinetic-maximalist",
@@ -425,6 +449,18 @@
       "end_frame": 4069,
       "shot_type": "medium",
       "camera_note": "snap zoom and hold",
+      "shots": [
+        {
+          "start": 130.4,
+          "end": 132.6,
+          "focus": "floor"
+        },
+        {
+          "start": 132.6,
+          "end": 135.6,
+          "focus": "hiccups"
+        }
+      ],
       "instrumental": false,
       "look": "anime-cel",
       "director_id": "kinetic-maximalist",
@@ -451,6 +487,18 @@
       "end_frame": 4225,
       "shot_type": "close",
       "camera_note": "snap zoom and hold",
+      "shots": [
+        {
+          "start": 135.6,
+          "end": 138.1,
+          "focus": "hands"
+        },
+        {
+          "start": 138.1,
+          "end": 140.8,
+          "focus": "face"
+        }
+      ],
       "instrumental": false,
       "look": "anime-cel",
       "director_id": "kinetic-maximalist",
@@ -477,6 +525,18 @@
       "end_frame": 4366,
       "shot_type": "wide",
       "camera_note": "snap zoom and hold",
+      "shots": [
+        {
+          "start": 140.8,
+          "end": 143,
+          "focus": "swing"
+        },
+        {
+          "start": 143,
+          "end": 145.5,
+          "focus": "lose"
+        }
+      ],
       "instrumental": false,
       "look": "anime-cel",
       "director_id": "kinetic-maximalist",
@@ -503,6 +563,18 @@
       "end_frame": 4471,
       "shot_type": "medium close",
       "camera_note": "snap zoom and hold",
+      "shots": [
+        {
+          "start": 145.5,
+          "end": 147,
+          "focus": "notice"
+        },
+        {
+          "start": 147,
+          "end": 149.0,
+          "focus": "crush"
+        }
+      ],
       "instrumental": false,
       "look": "anime-cel",
       "director_id": "kinetic-maximalist",
@@ -581,6 +653,18 @@
       "end_frame": 6481,
       "shot_type": "medium",
       "camera_note": "gentle lateral sway",
+      "shots": [
+        {
+          "start": 202.4,
+          "end": 209.2,
+          "focus": "vote"
+        },
+        {
+          "start": 209.2,
+          "end": 216.0,
+          "focus": "flight"
+        }
+      ],
       "instrumental": false,
       "look": "warm hyperreal-film",
       "director_id": "symmetrist",
@@ -607,6 +691,18 @@
       "end_frame": 6781,
       "shot_type": "close",
       "camera_note": "gentle lateral sway",
+      "shots": [
+        {
+          "start": 216.0,
+          "end": 221,
+          "focus": "verdict"
+        },
+        {
+          "start": 221,
+          "end": 226,
+          "focus": "appeal"
+        }
+      ],
       "instrumental": false,
       "look": "warm hyperreal-film",
       "director_id": "symmetrist",
