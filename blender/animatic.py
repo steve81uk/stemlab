@@ -7,14 +7,15 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here), str(here.parent)]
 from app.performance import performance
-from verdict import appeal, penalty, ballot, bird, ease
+from app.reactions import reaction
+from verdict import appeal, penalty, origami, ease
 from lettering import cut_letters, closing
 LINES=json.loads((here.parent/'builds/pendulum/typography.json').read_text())['lines']
 from app.art import palette
 from app.camera import camera_at
 from ink import Ink, INK, BONE
 from wolf import wolf
-from room import GOLD, king, room, chair, streaks, crown
+from room import GOLD, king, room, chair, streaks, crown, wings
 
 
 def frame(job, shot, number, width, height):
@@ -38,6 +39,7 @@ def frame(job, shot, number, width, height):
     d.c.translate(sin(int(t*12)*9.1)*.68,cos(int(t*12)*5.1)*.55)
     beat=pi*t*138/60
     act,weight,d.mouth=performance(LINES,149 if t==149 else actual)
+    d.take=reaction(149 if t==149 else actual)
     d.pose=act,weight
     # A small counter-move precedes each accent. Keep the rest locked.
     d.prep = max((1-abs(t-line['accent']+.11)/.14 for line in LINES
@@ -93,6 +95,7 @@ def frame(job, shot, number, width, height):
     reverse=s in (5,8,12)
     if cut==1 and s not in (1,14,18):
         reverse=not reverse
+    d.reverse=reverse
     if reverse:
         d.c.translate(1280,0)
         d.c.scale(-1,1)
@@ -195,13 +198,12 @@ def frame(job, shot, number, width, height):
         for j in range(7):
             v=(u*1.5-j*.09)
             if 0<v<1:
-                bx=596+366*v
-                by=216+116*v-96*sin(pi*v)+j*12
-                fold=ease(v*6)
-                if fold<1:
-                    ballot(d,bx,by,-.1,.48*(1-fold),'penalty')
-                if fold>.01:
-                    bird(d,bx,by,t+j,(.54+v*.46)*fold,fold)
+                drift=sin(j*2.4)
+                bx=570+480*v+52*drift
+                by=242+66*v-69*sin(pi*v)+53*drift+21*sin(9*v+j)
+                size=(.76+.24*drift)*(1-ease((v-.85)/.15))
+                if size>.001:
+                    origami(d,bx,by,actual*.44+j,min(1,v*5),size)
     if s==3:
         mx-=150*min(1,3*u)
     if s==16:
@@ -291,6 +293,8 @@ def frame(job, shot, number, width, height):
     if reverse:
         d.c.scale(-1,1)
         d.c.translate(-1280,0)
+    if wide and not portrait and not paper:
+        wings(d,pan,t,lamp)
     if s==14:
         penalty(d,t,d.c.device_to_user(*issuer),d.c.device_to_user(*d.paw))
     if s==18:
@@ -301,7 +305,7 @@ def frame(job, shot, number, width, height):
                 for w in line['words']:
                     if w['start']<=actual<w['end']:
                         # Keep the paper strip on the opposite side of the face.
-                        shift=0 if portrait or s==16 else (-179 if reverse else 179)
+                        shift=0 if portrait or s==16 else (-179 if reverse else 229 if s==18 else 179)
                         with d.at(shift,0):
                             cut_letters(d,w['word'],actual-w['start'],rim,s>=17)
     # Darken the frame corners without closing down the actors.

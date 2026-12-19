@@ -13,6 +13,7 @@ def crown(d):
 
 
 def king(d,s,t,u,beat,lamp):
+    hands(d,t)
     swing=cos(beat) if s!=16 else .08*cos(beat)
     d.poly('502632',-88,0,-28,-212,33,-212,91,0,edge=5)
     d.poly('ac5031',-88,0,-28,-212,7,-212,60,0,edge=4)
@@ -28,7 +29,11 @@ def king(d,s,t,u,beat,lamp):
         d.oval(INK,x-6,-88,5,9)
         sign=1 if x<0 else -1
         d.line(INK,7,x-21,-105-sign*6,x+17,-105+sign*6)
-    d.line(INK,4,-28,-21,-12,-29,6,-25)
+    from app.reactions import hold
+    grin=hold(t,55.32,60,.35)+hold(t,138.16,140.6,.3)+hold(t,202.5,223.3,.45)
+    d.line(INK,5,-35,-21-grin*15,-12,-29+grin*12,12,-25-grin*17)
+    if grin>.6:
+        d.line(BONE,2,-30,-32,-12,-21,9,-36)
     with d.at(-11,-54,.44*swing):
         d.line(INK,12,0,0,0,-214)
         d.line('ffe7ae',6,0,0,0,-214)
@@ -140,3 +145,46 @@ def streaks(d,t,palette):
         r=180+140*(1+sin(k*121+t*15))
         with d.at(480,315,a):
             d.poly(palette[k%4],r,0,1100,-3-k%13,1100,12,a=.7)
+
+
+def wings(d,pan,t,lamp):
+    """Near music stands pass faster than the window mullions."""
+    for side in (1,-1):
+        shift=side*(pan*370+12*sin(t*.48))
+        with d.at(0 if side==1 else 1280,0,0,side,1):
+            with d.at(-27+shift,594,.17):
+                d.line(INK,21,27,12,27,197)
+                d.oval(INK,27,81,29,14)
+                d.box('080d19',-148,-88,287,147,edge=4)
+                d.line(lamp,3,-110,-85,136,-85,a=.36)
+                d.box('202436',-82,-75,193,111)
+                for row in range(3):
+                    for k in range(5):
+                        y=-61+row*31+k*3
+                        d.line(BONE,1,0,y,101,y,a=.28)
+                    for j in range(6):
+                        x=j*17+5
+                        y=-54+row*31+6*sin(j*3+row)
+                        d.oval(BONE,x,y,4,2,.4)
+                        d.line(BONE,1,x+3,y,x+3,y-10,a=.42)
+                d.box('090b14',-156,28,301,24)
+                d.line(lamp,3,-103,29,145,29,a=.21)
+
+
+def hands(d,t):
+    from app.reactions import hold
+    reveal=hold(t,136.33,138.06,.24)
+    if not reveal:
+        return
+    for side in (-1,1):
+        with d.at(side*48,-65,0,side,1):
+            x=16+86*reveal
+            y=-55*reveal+sin(19*t)*6
+            d.line(INK,17,0,0,x*.64,12,x,y)
+            d.line(GOLD,9,0,0,x*.64,12,x,y)
+            with d.at(x,y,.2*sin(t*16),reveal):
+                for k in range(4):
+                    d.line(INK,15,-12+8*k,-3,-18+13*k,-28+abs(1.5-k)*6)
+                    d.line(BONE,9,-12+8*k,-3,-18+13*k,-28+abs(1.5-k)*6)
+                d.oval(BONE,0,1,19,18,edge=3)
+                d.line(INK,4,-8,4,0,-5,9,1)

@@ -57,10 +57,35 @@ def appeal(d,t):
     if 220.5<=t<224.55:
         take=ease((t-220.5)/1.45)
         fly=ease((t-221.95)/2.6)
-        x=900-260*take+213*fly+340*sin(pi*fly)
-        y=204-65*take+336*fly-90*sin(pi*fly)
+        x=900-260*take+468*ease(fly/.49)-255*ease((fly-.81)/.19)
+        y=204-65*take+336*ease((fly-.38)/.43)
         if take<1:
             ballot(d,640,142,.08,.72,'last vote')
         bird(d,x,y,t,1.1+.48*fly)
         if take>=1:
             ballot(d,x+53*(1-fly),y+4,-.15,.38+.57*fly,'last vote')
+
+
+def origami(d,x,y,t,phase,scale):
+    """Fold corners around a spine before releasing the wings."""
+    crease=ease(phase*2)
+    lift=ease((phase-.42)/.58)
+    if lift>=1:
+        bird(d,x,y,t,scale)
+        return
+    with d.at(x,y,.14*sin(t*6)*lift,scale):
+        tip=19*(1-crease)
+        d.poly(INK,-54,21,0,29,54,21,0,-6,a=.5)
+        d.poly(BONE,-58,-tip,0,-21,56,-tip,56,tip,1,22,-58,tip,edge=2)
+        d.line(RED,3,-49,0,48,0)
+        for side in (-1,1):
+            with d.at(0,0,0,side,1):
+                d.poly('e7b878',0,-20,55,-tip,9,18*crease,edge=1)
+                d.line(BONE,2,0,-19,8,18*crease)
+        if lift:
+            wing=(35+25*sin(t*6))*lift
+            d.poly('d5a569',-44,1,-23,-wing,13,19,edge=2)
+            d.poly(BONE,-12,17,14,-wing,23,4,edge=2)
+            d.line(RED,4,-7,8,13,-wing*.65)
+            d.poly(BONE,12,8,34,-20*lift,52,-12*lift,33,-10*lift,edge=1)
+            d.oval(INK,34,-15*lift,2,2)

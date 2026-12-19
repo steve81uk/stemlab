@@ -1,6 +1,7 @@
 """Wolfgang. Head and hand coordinates are local to individual articulated pivots."""
 from math import sin, cos, pi, atan2
 from app.performance import POSES
+from app.reactions import clap, hold, reaction
 from ink import INK, BONE
 
 FUR = '65748a'
@@ -10,9 +11,11 @@ SUIT = '202737'
 
 
 def face(d, t, s, vocal, beat, gaze, rim, paper):
+    eye,brow,turn,ears=d.take
+    gaze=gaze*(1-eye)-5*eye
     # asymmetric ears, swept locks, pale ruff
     for sign in (-1,1):
-        with d.at(43*sign,-39,sign*(.06+.18*max(0,cos(t*6+sign))**15),sign,1):
+        with d.at(43*sign,-39,sign*(.06+.11*max(0,cos(t*4+sign))**15+.42*ears[int(sign>0)]+.12*turn),sign,1):
             d.poly(FUR,-27,15,13,-63,23,-38,26,3,edge=4)
             d.poly('38293b',-13,3,12,-47,18,-5)
             d.poly('be8778',-6,-6,11,-31,8,-13,16,-17,15,-1)
@@ -27,12 +30,13 @@ def face(d, t, s, vocal, beat, gaze, rim, paper):
            17,62,-35,42,-29,32,-65,32,-51,22)
     d.poly('969caa',-65,24,-33,22,-11,33,10,56,-32,39,-26,30,-56,31)
     blink = max(.04, min(1, abs((t+.31)%3.13-1.565)*14))
+    blink=max(blink,eye*.96)
     if s==10 and t<125.4:
         blink = .07
     for i,x in enumerate((-16,43)):
-        if s in (5,8,12):
+        if d.reverse:
             i=1-i
-        with d.at(x,-10):
+        with d.at(x-10*turn,-10+2*turn,0,1+.09*turn,1+.23*brow):
             if i:
                 d.poly(INK,-18,-8,2,-21,20,-12,17,8,0,16,-17,7)
                 d.oval(CYAN,0,0,15,15,.32)
@@ -45,7 +49,14 @@ def face(d, t, s, vocal, beat, gaze, rim, paper):
                 d.oval(INK,5+gaze,0,3,5)
                 d.oval('ffffff',7+gaze,-2,2,2)
             lift = -10 if not i and s in (7,14,15,18) else 0
+            lift+=(-11 if not i else 4)*brow+1.7*sin(t*3+i)
             d.poly(INK,-23,-17+lift,-10,-20+lift,18,-12,21,-6,-18,-12+lift)
+    # Foreshorten the snout and bring the nose under the eyes for a camera take.
+    with d.at(-19*turn,1*turn,0,1-.27*turn,1):
+        muzzle(d,paper,vocal)
+
+
+def muzzle(d,paper,vocal):
     # elongated muzzle with independently opening lower jaw
     mouth=getattr(d,'mouth','seal')
     gap={'open':15+7*vocal,'round':14,'smile':6,'seal':0,'bite':3,'teeth':5}[mouth]
@@ -118,9 +129,14 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
         d.poly(WHITE,-90,10,-122,-1,-112,19,-142,13,-126,35,-87,49,-101,35,-77,34)
     for side in (-1,1):
         x=side*30
-        d.poly(SUIT,x-23,-166,x+19,-161,x+17,-17,x-16,-15,edge=5)
-        d.line('424d62',3,x,-124,x-2,-23)
-        d.poly('151825',x-18,-27,x+11,-27,x+37,-15,x+40,-2,x-21,-2,edge=4)
+        lift=0
+        if side==1:
+            lift=39*hold(t,107.36,107.631,.125)
+        d.oval(INK,x+6,1,36,6,.72-lift*.013)
+        d.poly(SUIT,x-23,-166,x+19,-161,x+17,-17-lift,x-16,-15-lift,edge=5)
+        d.line('424d62',3,x,-124,x-2,-23-lift)
+        with d.at(x,-lift,-lift*.006):
+            d.poly('151825',-18,-27,11,-27,37,-15,40,-2,-21,-2,edge=4)
     with d.at(0,-160+crouch,lean):
         d.poly(SUIT,-64,-144,0,-170,65,-145,50,-42,72,54,10,37,0,20,-12,41,-76,53,-49,-38,edge=5)
         d.poly(WHITE,-29,-155,0,-92,32,-157)
@@ -175,6 +191,14 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
         if s==14:
             catch=min(1,max(0,(t-145.6)*1.12))
             right=(right[0]*(1-catch)+121*catch,right[1]*(1-catch)-98*catch)
+        contact=clap(t)
+        if contact:
+            left=tuple(a+(b-a)*contact for a,b in zip(left,(-12,-88)))
+            right=tuple(a+(b-a)*contact for a,b in zip(right,(13,-88)))
+            if contact>.94:
+                for ray in (-.58,0,.58):
+                    with d.at(0,-88,ray):
+                        d.line(BONE,4,0,-23,0,-40)
         d.paw=d.c.user_to_device(*right)
         arm(d,(-54,-124),(-81,-66),left,rim,False)
         arm(d,(55,-122),(87+32*reach,-65-23*reach),right,rim,name in ('point','count','conduct','cut') or s in (5,16))
@@ -183,6 +207,6 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
             d.box(BONE,right[0]-12,right[1]-26,25,23,edge=2)
             d.line('c04732',3,right[0],right[1]-24,right[0],right[1]-8)
         with d.at(0,-215+voice*6,shared+.055*sin(beat)+.09*voice-lean*.5):
-            d.c.rotate(tilt*strength)
+            d.c.rotate(tilt*strength-.065*d.take[2])
             with d.measure('head'):
                 face(d,t,s,voice,beat,5*sin(beat) if s==4 else 2*sin(t*2),rim,paper)
