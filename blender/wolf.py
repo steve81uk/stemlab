@@ -1,5 +1,6 @@
 """Wolfgang. Head and hand coordinates are local to individual articulated pivots."""
 from math import sin, cos, pi
+from app.performance import POSES
 from ink import INK, BONE
 
 FUR = '65748a'
@@ -46,7 +47,8 @@ def face(d, t, s, vocal, beat, gaze, rim, paper):
             lift = -10 if not i and s in (7,14,15,18) else 0
             d.poly(INK,-23,-17+lift,-10,-20+lift,18,-12,21,-6,-18,-12+lift)
     # elongated muzzle with independently opening lower jaw
-    gap=2+18*vocal
+    mouth=getattr(d,'mouth','seal')
+    gap={'open':15+7*vocal,'round':14,'smile':6,'seal':0,'bite':3,'teeth':5}[mouth]
     d.poly(WHITE,-9,30,64,30,57,42+gap,23,46+gap,1,39+gap,edge=3)
     d.poly(INK,-8,30,63,28,54,37+gap,24,39+gap,0,35)
     if gap>6:
@@ -55,6 +57,14 @@ def face(d, t, s, vocal, beat, gaze, rim, paper):
     d.poly('faf0d6',-12,22,9,10,19,-4,34,0,51,10,78,13,72,28,57,35,17,34,-10,30,-19,22)
     d.line(INK,2.7,-15,27,13,33,42,35,65,32,73,26)
     d.poly(INK,51,11,72,7,83,11,77,22,65,26,54,21)
+    if mouth=='seal':
+        d.poly(WHITE,-8,32,61,34,53,41,19,42,edge=1)
+    elif mouth=='round':
+        d.oval(WHITE,31,40,32,10)
+        d.oval(INK,39,40,11,10)
+        d.oval('b35857',40,46,6,2)
+    elif mouth in ('teeth','bite','smile'):
+        d.line('fffbec',4 if mouth!='bite' else 2,14,35,43,38,53,36)
     d.line('768599',2,59,13,72,11,77,13)
     for x,y in [(27,21),(40,23),(33,27)]:
         d.oval(FUR,x,y,1.3,1.3)
@@ -69,6 +79,7 @@ def arm(d, shoulder, elbow, hand, rim, point):
     d.line(INK,34,*elbow,*hand)
     d.line('303b51',28,*elbow,*hand)
     d.line(rim,2,elbow[0]+10,elbow[1],hand[0]+10,hand[1],a=.8)
+    d.oval(INK,hand[0]+3,hand[1]+7,17,11,.48)
     with d.at(*hand):
         d.oval(WHITE,0,0,15,13,edge=3)
         if point:
@@ -81,9 +92,17 @@ def arm(d, shoulder, elbow, hand, rim, point):
 def wolf(d,s,t,u,beat,env,rim,paper=False):
     voice,drums,bass,melody=env
     rap=10<=s<=14
+    name,strength=getattr(d,'pose',('wait',0))
+    lx,ly,rx,ry,tilt=POSES[name]
     shared=sin(beat)*.13 if s>=17 else 0
     lean=.08*sin(t*2)+.08*bass+shared
     crouch=28*max(0,sin(beat)) if rap else 6*drums
+    if paper:
+        lean=.015*sin(beat)
+        crouch*=.15
+        strength*=.35
+    if name=='stomp':
+        crouch+=10*strength
     if s==3:
         crouch+=28*min(1,u*5)
     # Tail, pressed trousers and shoes remain rooted to the floor.
@@ -133,11 +152,22 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
         if s>=17:
             right=(122,-105+42*sin(beat))
             left=(-85,-88-44*sin(beat))
+        if paper:
+            right=(118,-83)
+            left=(-67,-5)
+        left=(left[0]+(lx-left[0])*strength,left[1]+(ly-left[1])*strength)
+        right=(right[0]+(rx-right[0])*strength,right[1]+(ry-right[1])*strength)
+        if s==2 and u<.55:
+            right=(134,-38)
+        if s==8 and .25<u<.6:
+            right=(134,-67)
         arm(d,(-54,-124),(-81,-66),left,rim,False)
-        arm(d,(55,-122),(87+32*reach,-65-23*reach),right,rim,rap or s in (5,16))
+        arm(d,(55,-122),(87+32*reach,-65-23*reach),right,rim,name in ('point','count','conduct','cut') or s in (5,16))
         if s==7 and u<.63:
+            d.oval(INK,right[0]+3,right[1]-8,17,15,.6)
             d.box(BONE,right[0]-12,right[1]-26,25,23,edge=2)
             d.line('c04732',3,right[0],right[1]-24,right[0],right[1]-8)
         with d.at(0,-215+voice*6,shared+.055*sin(beat)+.09*voice-lean*.5):
+            d.c.rotate(tilt*strength)
             with d.measure('head'):
                 face(d,t,s,voice,beat,5*sin(beat) if s==4 else 2*sin(t*2),rim,paper)

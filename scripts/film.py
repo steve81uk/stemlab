@@ -13,8 +13,9 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 RIG = ROOT/'blender'
-SOURCES = [RIG/f'{name}.py' for name in ('animatic','wolf','room','ink','stemlab_rig')]
-SOURCES += [ROOT/'app'/f'{name}.py' for name in ('art','camera','rigspec')]
+SOURCES = [RIG/f'{name}.py' for name in ('animatic','wolf','room','ink','lettering','stemlab_rig')]
+SOURCES += [ROOT/'app'/f'{name}.py' for name in ('art','camera','rigspec','performance')]
+SOURCES.append(ROOT/'builds/pendulum/typography.json')
 CLIPS = {'S001':0, 'S010':125.2, 'S016':173.6}
 
 

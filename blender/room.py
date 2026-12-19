@@ -13,7 +13,7 @@ def crown(d):
 
 
 def king(d,s,t,u,beat,lamp):
-    swing=sin(beat)
+    swing=cos(beat) if s!=16 else .08*cos(beat)
     d.poly('502632',-88,0,-28,-212,33,-212,91,0,edge=5)
     d.poly('ac5031',-88,0,-28,-212,7,-212,60,0,edge=4)
     for j in range(7):
@@ -36,11 +36,15 @@ def king(d,s,t,u,beat,lamp):
         d.line('fff0c4',3,-16,-178,10,-178)
         d.oval(GOLD,0,0,12,12,edge=3)
         if s<14:
+            d.oval(INK,0,-190,30,7,.55)
             with d.at(0,-204,.14*sin(3*t)+(.32*u if s==9 else 0)):
                 crown(d)
 
 
 def chair(d,fold=1):
+    for x in (50,-61*fold):
+        d.oval(INK,x,2,23,6,.6)
+    d.oval(INK,0,-95,58,8,.36)
     d.line('100f19',14,-60,-206,-24,-90,50,0)
     d.line('a96842',8,-60,-206,-24,-90,50,0)
     d.line(INK,14,55*fold,-100,-61*fold,0)

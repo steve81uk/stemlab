@@ -6,6 +6,9 @@ from pathlib import Path
 
 here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here), str(here.parent)]
+from app.performance import performance
+from lettering import cut_letters, closing
+LINES=json.loads((here.parent/'builds/pendulum/typography.json').read_text())['lines']
 from app.art import palette
 from app.camera import camera_at
 from ink import Ink, INK, BONE
@@ -21,15 +24,29 @@ def frame(job, shot, number, width, height):
     s=int(shot['id'][1:])
     t=(number-1)/job['fps']
     u=(number-shot['frame'])/max(1,shot['end_frame']-1-shot['frame'])
+    actual=t
+    if actual>=223.3 and width>=height:
+        closing(d,actual)
+        return d
+    if 149<=t<160:
+        t=149
+    if s==16:
+        # Miniature theatre: the bridge's pulse only moves the folds.
+        t=173.6+(actual-173.6)*.09
+    d.c.translate(sin(int(t*12)*9.1)*.68,cos(int(t*12)*5.1)*.55)
     beat=pi*t*138/60
+    act,weight,d.mouth=performance(LINES,149 if t==149 else actual)
+    d.pose=act,weight
     env=job['envelopes']
     k=int(t*env['rate'])
+    if s==16:
+        k=int(actual*env['rate'])
     values=[env['stems'][key][k] for key in ('vocals','drums','bass','melodic')]
     rap=shot['director_id']=='kinetic-maximalist'
     paper='papercraft' in shot['look']
     colors=palette(shot)
     dark,wall,rim,lamp=colors
-    cam=camera_at(shot,u)
+    cam=camera_at(shot,0 if s==15 else .3*u if s==16 else u)
     pan=cam['x']/cam['frame_height']
     scale=720/(250*cam['frame_height'])
     x=436-pan*720
@@ -45,13 +62,28 @@ def frame(job, shot, number, width, height):
         y=349+(375+(cam['aim_z']-1.64)*250)*scale
     elif shot['shot_type']=='medium':
         y-=35
+    # Reframe on cut boundaries without retiming the parent or changing the actor's line.
+    children=shot.get('shots',[])
+    cut=next((n for n,child in enumerate(children) if child['start']<=actual<child['end']),0)
+    if children and width>=height:
+        if shot['shot_type']=='wide':
+            scale*=[1,1.12,1.03][cut]
+            y=360+250*scale
+        elif shot['shot_type']=='medium':
+            scale*=[1,1.14,.88][cut]
+            y=590+50*cut if cut else y
+        elif cut:
+            scale*=.83 if cut==1 else .96
+            y=350+375*scale
     # Background parallax and a reverse axis during the cross-examination.
     reverse=s in (5,8,12)
+    if cut==1:
+        reverse=not reverse
     if reverse:
         d.c.translate(1280,0)
         d.c.scale(-1,1)
     depth=1 if shot['shot_type']=='wide' else 1.23 if shot['shot_type']=='medium' else 1.56
-    with d.at(640,360,0,depth):
+    with d.at(640,360,0,depth*(1+.16*cut)):
         with d.at(-640,-360):
             room(d,s,t,u,beat,colors,pan)
     if s==1 and u<.8 and width>=height:
@@ -59,8 +91,8 @@ def frame(job, shot, number, width, height):
             d.c.push_group()
             d.box(INK,-12,-30,464,113,.86)
             d.box(lamp,-12,-30,4,113)
-            d.text('THE ABSURDITY BUREAU',rim,8,0,18)
-            d.text('The Pendulum Leans',BONE,6,52,36)
+            d.text('the absurdity bureau',rim,8,0,18)
+            d.text('the pendulum leans',BONE,6,52,36)
             d.c.pop_group_to_source()
             d.c.paint_with_alpha(min(1,10*u,10*(.8-u)))
     if s in (6,9):
@@ -86,7 +118,7 @@ def frame(job, shot, number, width, height):
         if s==13:
             x+=100*sin(beat/2)
         if s==2:
-            with d.at(x+125,y,0,scale):
+            with d.at(x+135*scale,y,0,scale):
                 chair(d,min(1,2*u))
     if s==2:
         d.line('ff4339',4,938,y-82,938-418*min(1,u*3),y-86+3*sin(beat))
@@ -116,10 +148,10 @@ def frame(job, shot, number, width, height):
             d.color(INK,.6)
             d.c.mask(pattern)
     with d.measure("wolf"), d.at(x,y,0,scale):
-        wolf(d,s,t,u,beat,values,rim,paper)
-    mx=925-230*pan
+        wolf(d,s,t,max(0,(t-160)/13.6) if s==15 else u,beat,values,rim,paper)
+    mx=925-230*pan+(-75 if cut==1 else 48 if cut==2 else 0)
     if s in (4,7,12,18):
-        mx=990-220*pan
+        mx=990-220*pan-65*cut
     if s in (1,10):
         mx=1000-220*pan
     if s==5:
@@ -156,14 +188,14 @@ def frame(job, shot, number, width, height):
     if s==3:
         mx-=150*min(1,3*u)
     if s==16:
-        mx-=180*max(0,(u-.42)/.58)
+        mx-=36*max(0,(u-.42)/.58)
     my=y if wide else 564
     ms=1.03*scale if wide else min(1.27,scale*.88)
     if portrait:
         mx=753
         ms=min(.49,ms)
     if wide:
-        with d.at((925-180*min(1,u*2.3) if paper and not portrait else mx),my,0,scale):
+        with d.at((925-36*min(1,u*2.3) if paper and not portrait else mx),my,0,scale):
             chair(d)
             if paper:
                 d.poly(BONE,45,-90,80,-90,350,0,270,0,edge=2)
@@ -172,13 +204,14 @@ def frame(job, shot, number, width, height):
         d.box(INK,mx-168,my+9,338,270)
         d.box('77402f',mx-178,my+6,355,22,edge=4)
         d.line(lamp,3,mx-173,my+11,mx+170,my+11)
+    d.oval(INK,mx,my+8,99*ms,10*ms,.72)
     with d.at(mx,my,.13*sin(beat) if s>=17 else 0,ms):
         king(d,s,t,u,beat,lamp)
-    if s==7:
+    if s==7 and cut==0:
         with d.at(760-116*u,439+260*u, .22-.51*u, .85):
             d.box(BONE,-67,-40,137,82,edge=4)
             d.line('a12e34',3,-59,-28,61,-28)
-            d.text('FINE', 'a12e34',-43,12,33)
+            d.text('fine', 'a12e34',-43,12,33)
             d.line('a12e34',3,-59,26,61,26)
     if s==4:
         with d.at(mx-33-120*u,215+440*u,5*u):
@@ -188,7 +221,7 @@ def frame(job, shot, number, width, height):
         # A paper lasso follows the sliding weight and catches its crown.
         target=mx-11*ms+204*ms*sin(.44*sin(beat))
         d.line(BONE,9,675,145,818,175+40*sin(t*4),target,my-250*ms)
-    if s==15 and u>.44:
+    if s==15 and actual>=160:
         # The unpaid tallies fall as drums return. No cut in the wide.
         for i in range(28):
             phase=(u-.44)*2.2-i*.021
@@ -210,7 +243,7 @@ def frame(job, shot, number, width, height):
         if s==14:
             cx,cy,angle=mx+100*u,239-430*u,8*u
         elif s==15:
-            v=min(1,u*2.35)
+            v=min(1,(actual-149)/11)
             cx,cy,angle=1040-270*v+45*sin(9*v),y-12-abs(cos(14*v))*270*(1-v)**3,18*v
         elif s==16:
             cx,cy,angle=803,y-9,0
@@ -225,6 +258,7 @@ def frame(job, shot, number, width, height):
         if s>=17:
             cx,cy=mx+109,my+70
             d.box('4e2634',cx-11,my+27,22,26,edge=3)
+        d.oval(INK,cx,y if wide else cy+18,40,7,.55)
         with d.at(cx,cy,angle,.75 if wide else 1):
             crown(d)
     if s>=17:
@@ -232,6 +266,15 @@ def frame(job, shot, number, width, height):
         d.box('ffad4d',0,0,1280,720,.055)
     if rap and number-shot['frame']<2 and s in (10,14):
         d.box(BONE,0,0,1280,720,.42)
+    if reverse:
+        d.c.scale(-1,1)
+        d.c.translate(-1280,0)
+    if s>=16:
+        for line in LINES:
+            if line['start']<=actual<line['end']:
+                for w in line['words']:
+                    if w['start']<=actual<w['end']:
+                        cut_letters(d,w['word'],actual-w['start'],rim,s>=17)
     # Darken the frame corners without closing down the actors.
     import cairo
     g=cairo.RadialGradient(640,345,265,640,345,752)
