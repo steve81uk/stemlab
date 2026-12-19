@@ -82,6 +82,13 @@ def frame(job, shot, number, width, height):
         elif cut:
             scale*=.83 if cut==1 else .96
             y=350+375*scale
+    # Preserve room under the muzzle for the ticket even on the deepest bow.
+    if width>=height:
+        factor={10:.85,12:.85,18:.96}.get(s,1)
+        scale*=factor
+        y=60+(y-60)*factor
+        if cut and s in (11,17):
+            y+=48
     # Background parallax and a reverse axis during the cross-examination.
     reverse=s in (5,8,12)
     if cut==1 and s not in (1,14,18):

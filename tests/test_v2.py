@@ -101,3 +101,10 @@ class TypeTests(unittest.TestCase):
                 self.assertEqual(a['end'],b['start'])
                 self.assertAlmostEqual(round(30*b['start']),30*b['start'])
         self.assertEqual([s['id'] for s in scenes if not s.get('shots')],['S015','S016'])
+
+    def test_caption_occlusion(self):
+        from scripts.sightlines import crosses
+        card=[300,900,1320,90]
+        self.assertTrue(crosses([99,40,101,300],card,1/3))
+        self.assertFalse(crosses([99,40,101,299],card,1/3))
+        self.assertFalse(crosses([10,40,99,340],card,1/3))
