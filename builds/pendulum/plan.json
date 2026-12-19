@@ -1,0 +1,29 @@
+[
+  {
+    "id": "demucs",
+    "manager": "pip",
+    "package": "demucs",
+    "repo": "facebookresearch/demucs",
+    "flag": null,
+    "consent": null,
+    "requires_approval": true
+  },
+  {
+    "id": "whisperx",
+    "manager": "pip",
+    "package": "whisperx",
+    "repo": "m-bain/whisperX",
+    "flag": null,
+    "consent": null,
+    "requires_approval": true
+  },
+  {
+    "id": "librosa",
+    "manager": "pip",
+    "package": "librosa",
+    "repo": "librosa/librosa",
+    "flag": null,
+    "consent": null,
+    "requires_approval": true
+  }
+]

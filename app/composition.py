@@ -27,11 +27,18 @@ def storyboard_to_composition(storyboard: dict[str, Any], lyrics: dict[str, Any]
     layers['background']['clips'].append(_clip('bg_001', 'color', 0.0, duration, color='#08090c'))
     for scene in storyboard.get('scenes', []):
         meta = {k: scene.get(k) for k in ('section', 'shot_type', 'camera', 'lighting', 'transition', 'audio_event')}
-        meta.update(scene_id=scene['id'], lyric_line_ids=scene['lyric_line_ids'])
+        if scene.get('shots'):
+            meta['shots'] = scene['shots']
+        meta.update(look=scene.get('look'), director_id=scene.get('director_id'),
+                    reference_sheet=scene.get('reference_sheet'), instrumental=scene.get('instrumental') is True)
+        meta.update(scene_id=scene['id'], lyric_line_ids=scene.get('lyric_line_ids', []))
         layers['scenes']['clips'].append(_clip(
             f"clip_{scene['id']}", 'scene', scene['start'], scene['end'], asset_id=scene['id'],
             prompt=scene.get('image_prompt', ''), negative_prompt=scene.get('negative_prompt', ''),
             description=scene.get('description', ''), metadata=meta))
+    if storyboard['scenes'] and storyboard['scenes'][-1].get('transition') == 'hard black':
+        layers['effects']['clips'].append(_clip('end_black', 'color', max(0, duration - 1 / fps),
+                                               duration, color='#000000', audio_fade_seconds=0.2))
     for line in lyrics.get('lines', []):
         layers['lyrics']['clips'].append(_clip(f"clip_{line['id']}", 'text', line['start'], line['end'],
                                                text=line['text'], metadata={'line_id': line['id']}))

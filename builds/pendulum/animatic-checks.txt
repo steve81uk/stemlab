@@ -1,0 +1,119 @@
+S001 315 frames 61.703s 0.19588s/frame
+S002 519 frames 77.155s 0.14866s/frame
+S003 414 frames 46.463s 0.11223s/frame
+S004 390 frames 34.975s 0.08968s/frame
+S005 450 frames 34.097s 0.07577s/frame
+S006 414 frames 32.940s 0.07956s/frame
+S007 414 frames 34.184s 0.08257s/frame
+S008 423 frames 34.550s 0.08168s/frame
+S010 156 frames 10.555s 0.06766s/frame
+S011 156 frames 11.465s 0.07349s/frame
+S009 417 frames 25.815s 0.06191s/frame
+S012 156 frames 9.751s 0.06251s/frame
+S013 141 frames 11.683s 0.08286s/frame
+S014 105 frames 9.545s 0.09091s/frame
+S015 738 frames 50.992s 0.06910s/frame
+S017 408 frames 31.906s 0.07820s/frame
+S016 864 frames 78.202s 0.09051s/frame
+S018 300 frames 19.510s 0.06503s/frame
+render wall 318.530s
+including encode 381.458s
+Pendulum.mp4 39421590 bytes 640 360 6780 30/1 aac 226.000000
+shot | visible height | min head margin | audio r | process seconds/frame
+S001 92.4% 10px 0.99814 0.19588
+S002 42.4% 106px 0.99669 0.14866
+S003 69.3% 55px 0.99793 0.11223
+S004 87.4% 21px 0.99730 0.08968
+S005 77.7% 75px 0.99748 0.07577
+S006 41.2% 106px 0.99808 0.07956
+S007 87.0% 9px 0.99749 0.08257
+S008 74.8% 52px 0.99740 0.08168
+S009 41.1% 107px 0.99799 0.06191
+S010 88.8% 8px 0.99836 0.06766
+S011 78.3% 48px 0.99830 0.07349
+S012 84.9% 12px 0.99824 0.06251
+S013 44.0% 104px 0.99696 0.08286
+S014 76.6% 75px 0.99790 0.09091
+S015 42.4% 106px 0.99854 0.06910
+S016 43.5% 104px 0.99870 0.09051
+S017 75.4% 48px 0.99855 0.07820
+S018 87.9% 7px 0.99668 0.06503
+last frame max gray 0
+S001.mp4 1125790 bytes 640 360 240 30/1 aac 8.000000
+S001 audio r 0.99818
+S010.mp4 2242394 bytes 640 360 240 30/1 aac 8.000000
+S010 audio r 0.99784
+S016.mp4 1088663 bytes 640 360 240 30/1 aac 8.000000
+S016 audio r 0.99766
+skip S001
+skip S002
+skip S003
+skip S004
+skip S005
+skip S006
+skip S007
+skip S009
+skip S008
+skip S010
+skip S012
+skip S013
+skip S011
+skip S014
+skip S015
+skip S016
+skip S017
+skip S018
+render wall 7.430s
+/tmp/orig.py 24.459194449002098
+/workspace/stemlab/blender/stemlab_rig.py 0.0795563139981823
+34884 identical samples
+Blender 4.3.2
+
+Blender quit
+warning: `--no-sync` has no effect when used alongside `--no-project`
+test_cancel (test_animatic.RenderTests.test_cancel) ... ok
+test_intentional_holds_stay_visible (test_animatic.RenderTests.test_intentional_holds_stay_visible) ... ok
+test_invalid_png (test_animatic.RenderTests.test_invalid_png) ... ok
+test_scene_cache (test_animatic.RenderTests.test_scene_cache) ... ok
+test_audio_offset (test_animatic.ReviewTests.test_audio_offset) ... ok
+test_cache_probe_does_not_render (test_animatic.ReviewTests.test_cache_probe_does_not_render) ... ok
+test_portrait_midpoints (test_animatic.ReviewTests.test_portrait_midpoints) ... ok
+test_visible_bounds (test_animatic.ReviewTests.test_visible_bounds) ... ok
+test_environments (test_animatic.Tools.test_environments) ... ok
+test_ink (test_animatic.Tools.test_ink) ... ok
+test_looks (test_animatic.Tools.test_looks) ... ok
+test_missing_audio (test_animatic.Tools.test_missing_audio) ... ok
+test_moves_and_wides (test_animatic.Tools.test_moves_and_wides) ... ok
+test_portrait_job (test_animatic.Tools.test_portrait_job) ... ok
+test_command_is_a_list_without_shell (test_blender.BridgeTests.test_command_is_a_list_without_shell) ... ok
+test_job_has_frames_scenes_and_markers (test_blender.BridgeTests.test_job_has_frames_scenes_and_markers) ... ok
+test_shot_mapping_prefers_specific_phrases (test_blender.BridgeTests.test_shot_mapping_prefers_specific_phrases) ... ok
+test_loud_second_half_gives_higher_envelope (test_blender.EnvelopeTests.test_loud_second_half_gives_higher_envelope) ... ok
+test_blender_script_compiles (test_blender.RigSpecTests.test_blender_script_compiles) ... ok
+test_bones_are_a_valid_tree (test_blender.RigSpecTests.test_bones_are_a_valid_tree) ... ok
+test_reactive_map_is_valid (test_blender.RigSpecTests.test_reactive_map_is_valid) ... ok
+test_sides_are_symmetric (test_blender.RigSpecTests.test_sides_are_symmetric) ... ok
+test_alignment_versions (test_pendulum.BuildRulesTests.test_alignment_versions) ... ok
+test_empty_upload_cleaned (test_pendulum.BuildRulesTests.test_empty_upload_cleaned) ... ok
+test_repository_guardrails (test_pendulum.BuildRulesTests.test_repository_guardrails) ... ok
+test_close_shot_windows (test_pendulum.PackTests.test_close_shot_windows) ... ok
+test_suno_job (test_pendulum.PackTests.test_suno_job) ... ok
+test_instrumental (test_pendulum.StoryTests.test_instrumental) ... ok
+test_lint_is_advisory (test_pendulum.StoryTests.test_lint_is_advisory) ... ok
+test_missing_reference (test_pendulum.StoryTests.test_missing_reference) ... ok
+test_adapter_output_is_valid (test_pipeline.CompositionTests.test_adapter_output_is_valid) ... ok
+test_overlap_in_sequential_layer_is_caught (test_pipeline.CompositionTests.test_overlap_in_sequential_layer_is_caught) ... ok
+test_srt_and_vtt (test_pipeline.ExportTests.test_srt_and_vtt) ... ok
+test_built_lyrics_pass_validation (test_pipeline.LyricsTests.test_built_lyrics_pass_validation) ... ok
+test_grouping_splits_on_sentence_and_gap (test_pipeline.LyricsTests.test_grouping_splits_on_sentence_and_gap) ... ok
+test_missing_timestamps_are_filled_not_dropped (test_pipeline.LyricsTests.test_missing_timestamps_are_filled_not_dropped) ... ok
+test_ids_unique_and_fields_present (test_pipeline.RegistryTests.test_ids_unique_and_fields_present) ... ok
+test_install_is_dry_run_without_approval (test_pipeline.RegistryTests.test_install_is_dry_run_without_approval) ... ok
+test_plan_rejects_unknown_and_flags_consent (test_pipeline.RegistryTests.test_plan_rejects_unknown_and_flags_consent) ... ok
+test_style_tools_exist_in_registry (test_pipeline.RegistryTests.test_style_tools_exist_in_registry) ... ok
+test_unsafe_package_name_blocked (test_pipeline.RegistryTests.test_unsafe_package_name_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 17.216s
+
+OK
