@@ -122,6 +122,18 @@ def tone_for(s: Shot, mono: bool = False) -> dict:
     return {"black": round(black, 2), "gain": round(gain, 3), "sat": round(sat, 3)}
 
 
+def inherit_short_tone(shots: list[Shot]) -> None:
+    """Short transition shots keep the previous shot's grade.
+
+    Grading a 2-4 frame transition on its own stats can brighten a soft flash while the
+    shots around it are darkened, which makes the jump bigger than in the source. Using the
+    previous shot's grade keeps the source's relative brightness.
+    """
+    for i, s in enumerate(shots):
+        if i and s.kind == "normal" and s.frames <= FLASH_MAX_FRAMES:
+            s.tone = dict(shots[i - 1].tone)
+
+
 def snap_to_beats(shots: list[Shot], beats_s: list[float], fps: float, *, max_frac: float = 0.45,
                   min_frames: int = 6, pair_gap: int = 5) -> int:
     """Move cuts onto the nearest beat. Total length is unchanged: one side of each moved cut is
@@ -228,10 +240,13 @@ def probe(path: Path) -> dict:
 def frame_luma(path: Path, s: Shot, fps: float) -> float:
     """Mean luma over the frames of a short shot (sampling misses single flash frames)."""
     log = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-ss", f"{max(0.0, (s.start - 0.3) / fps):.6f}",
-                          "-i", str(path), "-frames:v", str(s.frames), "-vf",
-                          "signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-"],
+                          "-i", str(path), "-an", "-frames:v", str(s.frames), "-vf",
+                          f"trim=end_frame={s.frames},signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+                          "-f", "null", "-"],
                          capture_output=True, text=True, check=False).stderr
-    vals = [float(v) for v in re.findall(r"YAVG=([\d.]+)", log)]
+    # -frames:v alone lets the filter graph run ahead and print stats for later frames;
+    # trim alone makes ffmpeg decode (and queue) the rest of the file. Use both.
+    vals = [float(v) for v in re.findall(r"YAVG=([\d.]+)", log)][:s.frames]
     return sum(vals) / len(vals) if vals else s.y_avg
 
 
@@ -263,6 +278,7 @@ def render(src: Path, diag: dict, out: Path, *, out_size: tuple[int, int], fps_o
     classify(shots, fps)
     for s in shots:
         s.tone = tone_for(s, mono)
+    inherit_short_tone(shots)
     shots = merge_runs(shots)
     snapped = snap_to_beats(shots, beats, fps) if beats else 0
     if pillar_fill:

@@ -1,12 +1,18 @@
 from __future__ import annotations
 
+import shutil
+import subprocess
+import tempfile
 import unittest
 from itertools import pairwise
+from pathlib import Path
 
 from app.remaster import (
     GAIN_MAX,
     Shot,
     classify,
+    frame_luma,
+    inherit_short_tone,
     merge_runs,
     shot_filter,
     shots_from_cuts,
@@ -65,6 +71,28 @@ class ShotPlanTests(unittest.TestCase):
         vf = shot_filter(s, 1920, 1080, 1920, 1080, upscale=False)
         self.assertIn("gblur", vf)
         self.assertIn("crop=1440:1080:240:0", vf)
+
+
+class ShortShotTests(unittest.TestCase):
+    def test_short_transition_keeps_previous_grade(self):
+        shots = [Shot(0, 0, 330, y_low=20, y_high=110), Shot(1, 330, 333, y_low=60, y_high=140),
+                 Shot(2, 333, 700, y_low=18, y_high=90)]
+        for s in shots:
+            s.tone = tone_for(s)
+        inherit_short_tone(shots)
+        self.assertEqual(shots[1].tone, shots[0].tone)
+        self.assertNotEqual(shots[2].tone, shots[0].tone)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
+    def test_frame_luma_reads_only_the_shot(self):
+        with tempfile.TemporaryDirectory() as d:
+            clip = Path(d) / "flash.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=0x303030:s=64x64:r=30:d=1",
+                            "-f", "lavfi", "-i", "color=c=0xC0C0C0:s=64x64:r=30:d=0.1",
+                            "-f", "lavfi", "-i", "color=c=0x303030:s=64x64:r=30:d=1",
+                            "-filter_complex", "[0][1][2]concat=n=3", "-pix_fmt", "yuv420p", str(clip)], check=True)
+            bright = frame_luma(clip, Shot(1, 30, 33), 30.0)
+            self.assertGreater(bright, 150)
 
 
 if __name__ == "__main__":
