@@ -199,7 +199,9 @@ def tone_expr(t: dict) -> str:
     b, g = t["black"], t["gain"]
     o = f"(16+(val-{b})*{g})"
     knee = f"if(lt({o},205),{o},205+({o}-205)/(1+({o}-205)/30))"
-    return f"clip({knee},16,235)"
+    # Above the knee a pixel never ends up brighter than in the source, so a white-out or
+    # flash inside a lifted shot is not made harsher than the original edit.
+    return f"clip(if(lt({o},205),{o},min({knee},max(val,205))),16,235)"
 
 
 def chroma_expr(t: dict) -> str:

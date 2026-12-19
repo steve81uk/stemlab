@@ -17,6 +17,7 @@ from app.remaster import (
     shot_filter,
     shots_from_cuts,
     snap_to_beats,
+    tone_expr,
     tone_for,
 )
 
@@ -119,6 +120,30 @@ class ShortShotTests(unittest.TestCase):
                             "-filter_complex", "[0][1][2]concat=n=3", "-pix_fmt", "yuv420p", str(clip)], check=True)
             bright = frame_luma(clip, Shot(1, 30, 33), 30.0)
             self.assertGreater(bright, 150)
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
+class ToneCurveTests(unittest.TestCase):
+    """The grade lifts mid-tones but never makes a highlight brighter than the source."""
+
+    def lut(self, value: int, tone: dict) -> int:
+        cmd = ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color=c=black:s=16x16:d=0.04,format=gray,lutyuv=y={value}",
+               "-vf", f"lutyuv=y='{tone_expr(tone)}'", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"]
+        out = subprocess.run(cmd, capture_output=True, check=True).stdout
+        return out[0]
+
+    def test_mid_tones_are_lifted(self):
+        self.assertGreater(self.lut(100, {"black": 22.4, "gain": 1.288}), 110)
+
+    def test_flash_inside_lifted_shot_is_not_brighter(self):
+        tone = {"black": 22.4, "gain": 1.288}  # Shadow Step shot 2, whose tail is a white-out at 24.5 s
+        for v in (206, 210, 220, 235):
+            self.assertLessEqual(self.lut(v, tone), max(v, 205), v)
+
+    def test_curve_is_monotonic(self):
+        tone = {"black": 19.2, "gain": GAIN_MAX}
+        ys = [self.lut(v, tone) for v in range(16, 236, 12)]
+        self.assertEqual(ys, sorted(ys))
 
 
 if __name__ == "__main__":
