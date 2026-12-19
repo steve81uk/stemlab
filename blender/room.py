@@ -1,5 +1,6 @@
 from math import sin,cos,pi
 from ink import INK,BONE
+from instrument import keyboard, window, resonators
 
 GOLD='f8b34a'
 
@@ -14,7 +15,7 @@ def crown(d):
 
 def king(d,s,t,u,beat,lamp):
     hands(d,t)
-    swing=cos(beat) if s!=16 else .08*cos(beat)
+    swing=cos(beat)*(1-.78*d.calm) if s!=16 else .08*cos(beat)
     d.poly('502632',-88,0,-28,-212,33,-212,91,0,edge=5)
     d.poly('ac5031',-88,0,-28,-212,7,-212,60,0,edge=4)
     for j in range(7):
@@ -25,12 +26,15 @@ def king(d,s,t,u,beat,lamp):
     for j in range(9):
         d.line(GOLD,2,-16-j*2,-184+j*14,-9-j*2,-184+j*14)
     for x in (-39,15):
-        d.oval(BONE,x,-89,18,13,edge=3)
-        d.oval(INK,x-6,-88,5,9)
+        if d.calm>.7:
+            d.line(BONE,4,x-12,-89,x,-84,x+12,-89)
+        else:
+            d.oval(BONE,x,-89,18,13,edge=3)
+            d.oval(INK,x-6,-88,5,9)
         sign=1 if x<0 else -1
         d.line(INK,7,x-21,-105-sign*6,x+17,-105+sign*6)
     from app.reactions import hold
-    grin=hold(t,55.32,60,.35)+hold(t,138.16,140.6,.3)+hold(t,202.5,223.3,.45)
+    grin=hold(t,55.32,60,.35)+hold(t,138.16,140.6,.3)+hold(t,202.35,223.45,.25)
     d.line(INK,5,-35,-21-grin*15,-12,-29+grin*12,12,-25-grin*17)
     if grin>.6:
         d.line(BONE,2,-30,-32,-12,-21,9,-36)
@@ -65,9 +69,11 @@ def room(d,s,t,u,beat,palette,pan):
     with d.at(-pan*100,0):
         # Acoustic panelling, arched practice room window and amber light shafts
         for x in range(-200,1550,90):
+            x+=6*d.music.instrument*d.music.bass*sin(x*.03)
             d.box(INK,x,0,8,500,.26)
             d.box(rim,x+9,0,2,500,.18)
             d.box(dark,x+17,295,65,178,.37)
+        resonators(d,d.music,rim,lamp)
         d.box(INK,-160,474,1650,25)
         d.box(lamp,-160,476,1650,3,.55)
         for x in (109,1050):
@@ -75,6 +81,7 @@ def room(d,s,t,u,beat,palette,pan):
             d.box(d.grad([wall,rim],244,46),x,46,150,244)
             for j in range(8):
                 d.box(dark,x+j*18,290,16,-23-61*abs(sin(x+j)),.6)
+            window(d,x,d.music,rim,lamp)
             d.box(INK,x+68,40,9,252)
             for y in (91,175,228):
                 d.box(dark,x,y,153,7)
@@ -97,6 +104,7 @@ def room(d,s,t,u,beat,palette,pan):
     for y in (505,520,547,595,675):
         d.line(INK,3,0,y,1280,y,a=.5)
         d.line(lamp,1,0,y+3,1280,y+3,a=.17)
+    keyboard(d,d.music,rim,lamp)
     for x in (430,850):
         d.poly(lamp,x-52,70,x+52,70,x+341,596,x-341,596,a=.075)
         d.oval(lamp,x,561,289,56,.082)
@@ -109,12 +117,16 @@ def room(d,s,t,u,beat,palette,pan):
         if s in (6,9):
             count=8+int(u*40)
         if s>=17:
-            count=int(48*(1-u)) if s==17 else 0
+            count=int(24*max(0,1-u*2.45)) if s==17 else 0
         if s==16:
             count=max(0,48-int(u*76))
         for k in range(count):
             x=517+(k%8)*34+(7 if k%8>=3 else 0)+(7 if k%8>=6 else 0)
-            with d.at(x,100+(k//8)*49,(.24 if k%8==7 else -.06)+.05*sin(beat+k)):
+            y=100+(k//8)*49
+            if s==17:
+                x=167+(k%6)*29
+                y=103+(k//6)*41
+            with d.at(x,y,(.24 if k%8==7 else -.06)+.05*sin(beat+k),.8 if s==17 else 1):
                 d.box(INK,4,6,25,37,.68)
                 d.box(BONE,0,0,24,36)
                 if s in (6,9,17):

@@ -30,7 +30,7 @@ def face(d, t, s, vocal, beat, gaze, rim, paper):
            17,62,-35,42,-29,32,-65,32,-51,22)
     d.poly('969caa',-65,24,-33,22,-11,33,10,56,-32,39,-26,30,-56,31)
     blink = max(.04, min(1, abs((t+.31)%3.13-1.565)*14))
-    blink=max(blink,eye*.96)
+    blink=max(blink,eye*.96)*(1-.94*d.bow)
     if s==10 and t<125.4:
         blink = .07
     for i,x in enumerate((-16,43)):
@@ -115,6 +115,7 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
     shared=sin(beat)*.13 if s>=17 else 0
     lean=.08*sin(t*2)+.08*bass+shared
     crouch=28*max(0,sin(beat)) if rap else 6*drums
+    lean+=.16*d.catch+.12*d.bow
     if paper:
         lean=.015*sin(beat)
         crouch*=.15
@@ -123,8 +124,12 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
         crouch+=10*strength
     if s==3:
         crouch+=28*min(1,u*5)
+    # Transfer the weight through the knees before the shoulder follows the beat.
+    shift=(6*sin(beat-.32)*drums+9*d.catch) if not paper else 0
+    if s==15:
+        shift=0
     # Tail, pressed trousers and shoes remain rooted to the floor.
-    with d.at(-28,-166,.25*sin(t*3)):
+    with d.at(-28+shift,-166,.2*sin(t*3-.31)-.4*lean):
         d.poly(FUR,0,-7,-61,11,-99,6,-130,-8,-121,13,-151,9,-134,36,-91,56,-44,52,0,21,edge=4)
         d.poly(WHITE,-90,10,-122,-1,-112,19,-142,13,-126,35,-87,49,-101,35,-77,34)
     for side in (-1,1):
@@ -133,11 +138,13 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
         if side==1:
             lift=39*hold(t,107.36,107.631,.125)
         d.oval(INK,x+6,1,36,6,.72-lift*.013)
-        d.poly(SUIT,x-23,-166,x+19,-161,x+17,-17-lift,x-16,-15-lift,edge=5)
-        d.line('424d62',3,x,-124,x-2,-23-lift)
+        knee=x+.6*shift+side*(crouch*.27+lift*.31)
+        d.poly(SUIT,x-23+shift,-166,x+19+shift,-161,knee+17,-86,x+17,-17-lift,
+               x-16,-15-lift,knee-17,-86,edge=5)
+        d.line('424d62',3,x+shift,-124,knee,-86,x-2,-23-lift)
         with d.at(x,-lift,-lift*.006):
             d.poly('151825',-18,-27,11,-27,37,-15,40,-2,-21,-2,edge=4)
-    with d.at(0,-160+crouch,lean):
+    with d.at(shift,-160+crouch,lean):
         d.poly(SUIT,-64,-144,0,-170,65,-145,50,-42,72,54,10,37,0,20,-12,41,-76,53,-49,-38,edge=5)
         d.poly(WHITE,-29,-155,0,-92,32,-157)
         d.poly('0a121e',-9,-146,9,-146,4,-137,12,-85,0,-63,-11,-86,-4,-137)
@@ -199,6 +206,10 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
                 for ray in (-.58,0,.58):
                     with d.at(0,-88,ray):
                         d.line(BONE,4,0,-23,0,-40)
+        if d.catch:
+            right=(right[0]+(146-right[0])*d.catch,right[1]+(-95-right[1])*d.catch)
+        if d.bow:
+            right=(right[0]+(18-right[0])*d.bow,right[1]+(-112-right[1])*d.bow)
         d.paw=d.c.user_to_device(*right)
         arm(d,(-54,-124),(-81,-66),left,rim,False)
         arm(d,(55,-122),(87+32*reach,-65-23*reach),right,rim,name in ('point','count','conduct','cut') or s in (5,16))
@@ -207,6 +218,6 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
             d.box(BONE,right[0]-12,right[1]-26,25,23,edge=2)
             d.line('c04732',3,right[0],right[1]-24,right[0],right[1]-8)
         with d.at(0,-215+voice*6,shared+.055*sin(beat)+.09*voice-lean*.5):
-            d.c.rotate(tilt*strength-.065*d.take[2])
+            d.c.rotate(tilt*strength-.065*d.take[2]+.14*d.bow)
             with d.measure('head'):
                 face(d,t,s,voice,beat,5*sin(beat) if s==4 else 2*sin(t*2),rim,paper)

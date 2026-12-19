@@ -15,7 +15,14 @@ GLYPHS = dict(zip('abcdefghijklmnopqrstuvwxyz',[
 ],strict=True))
 
 
-def cut_letters(d,word,elapsed,rim,fan=False):
+def reveal(elapsed,duration,index,count):
+    # One frame of advance guarantees visible ink on entry and a settled short word.
+    travel=min(.17,.48*duration)
+    progress=(elapsed+1/30)/travel
+    return min(1,max(0,(progress-.38*index/max(1,count-1))/.62))
+
+
+def cut_letters(d,word,elapsed,duration,rim,fan=False):
     letters=[c for c in word if c in GLYPHS]
     size=min(8,425/(6*max(1,len(letters))))
     span=size*(len(letters)*6+4)
@@ -23,7 +30,7 @@ def cut_letters(d,word,elapsed,rim,fan=False):
     d.box('ffcc72',640-span/2,49,4,90)
     with d.at(640,63,0,size):
         for i,ch in enumerate(letters):
-            rise=min(1,max(0,elapsed*10-i*.10))
+            rise=reveal(elapsed,duration,i,len(letters))
             if not rise:
                 continue
             x=(i-len(letters)/2)*6

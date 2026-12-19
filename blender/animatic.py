@@ -7,7 +7,9 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here), str(here.parent)]
 from app.performance import performance
-from app.reactions import reaction
+from app.reactions import reaction, hold
+from app.score import score, courtesy
+from instrument import cadence, slip, tether
 from verdict import appeal, penalty, origami, ease
 from lettering import cut_letters, closing
 LINES=json.loads((here.parent/'builds/pendulum/typography.json').read_text())['lines']
@@ -47,6 +49,10 @@ def frame(job, shot, number, width, height):
     d.tick = sum(w['start']<=t for line in LINES for w in line['words']
                  if w['word'].strip('.,!?')=='tick')
     env=job['envelopes']
+    d.music=score(env,actual)
+    d.bow,reply=courtesy(actual)
+    d.catch=hold(actual,205.64,208.98,.57)
+    d.calm=hold(actual,216.37,219.51,.56)
     k=int(t*env['rate'])
     if s==16:
         k=int(actual*env['rate'])
@@ -100,7 +106,9 @@ def frame(job, shot, number, width, height):
         d.c.translate(1280,0)
         d.c.scale(-1,1)
     depth=1 if shot['shot_type']=='wide' else 1.23 if shot['shot_type']=='medium' else 1.56
-    with d.at(640,360,0,depth*(1+.16*cut)):
+    roll=slip(t)
+    # The walls lose their plumb line. Overscan prevents unpainted corners.
+    with d.at(640,360,roll,depth*(1+.16*cut)*(1+1.83*abs(roll))):
         with d.at(-640,-360):
             room(d,s,t,u,beat,colors,pan)
     if s==1 and u<.53 and width>=height:
@@ -125,6 +133,8 @@ def frame(job, shot, number, width, height):
             with d.at(804,652,(j-11)*.095*(.2+min(1,u*4) if s==17 else 1.2)):
                 d.poly(lamp if j%2 else wall,0,0,-28,-416,28,-416,a=.49)
                 d.line(BONE,1,0,0,-28,-416,a=.4)
+    with d.at(189,-85,0,.87):
+        cadence(d,actual,lamp)
     if rap:
         d.box(wall,0,0,1280,720,.68)
         streaks(d,t,colors)
@@ -226,8 +236,11 @@ def frame(job, shot, number, width, height):
         d.box('77402f',mx-178,my+6,355,22,edge=4)
         d.line(lamp,3,mx-173,my+11,mx+170,my+11)
     d.oval(INK,mx,my+8,99*ms,10*ms,.72)
-    with d.at(mx,my,.13*sin(beat) if s>=17 else 0,ms):
+    sway=.13*sin(beat) if s>=17 else 0
+    with d.at(mx,my,sway-.27*reply,ms):
+        pivot=d.c.user_to_device(-11,-54)
         king(d,s,t,u,beat,lamp)
+    tether(d,d.c.device_to_user(*d.paw),d.c.device_to_user(*pivot),actual,d.catch)
     if s==14:
         issuer=d.c.user_to_device(mx,my-98*ms)
     if s==7 and cut==0:
@@ -307,7 +320,7 @@ def frame(job, shot, number, width, height):
                         # Keep the paper strip on the opposite side of the face.
                         shift=0 if portrait or s==16 else (-179 if reverse else 229 if s==18 else 179)
                         with d.at(shift,0):
-                            cut_letters(d,w['word'],actual-w['start'],rim,s>=17)
+                            cut_letters(d,w['word'],actual-w['start'],w['end']-w['start'],rim,s>=17)
     # Darken the frame corners without closing down the actors.
     import cairo
     g=cairo.RadialGradient(640,345,265,640,345,752)
