@@ -67,3 +67,19 @@ class TypeTests(unittest.TestCase):
         self.assertFalse(any(s.get('shots') for s in b['scenes'][14:16]))
         b['scenes'][1]['shots'][0]['end']+=.1
         self.assertTrue(validate_storyboard(b,l))
+
+    def test_cairo_golden_frames(self):
+        import subprocess
+        import sys
+        exe=Path('/usr/bin/python3')
+        if not exe.exists() or subprocess.call([str(exe),'-c','import cairo,numpy']):
+            self.skipTest('requires system Pycairo and numpy')
+        subprocess.run([str(exe),'-m','scripts.golden'],check=True)
+
+    def test_exact_durations(self):
+        from scripts.mux import playlist
+        from scripts.rebuild import read
+        scenes=read('blender_job')['scenes']
+        entries=playlist(scenes).splitlines()
+        self.assertEqual(entries[1],'duration 10.500000')
+        self.assertAlmostEqual(sum(float(row.split()[1]) for row in entries[1::2]),226)

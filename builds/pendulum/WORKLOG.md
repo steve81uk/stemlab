@@ -132,3 +132,30 @@ S016: 28.8s outside symmetrist 3–8s (acknowledged: One continuous paper-room d
 S017: 13.6s outside symmetrist 3–8s
 S018: 10s outside symmetrist 3–8s
 ```
+
+## V2 · typography and acting
+
+Kept the 55 Suno lines read-only. Each of 356 timed words has a dictionary mouth sequence split evenly across its span. The five hand additions are in the pronunciation subset. These are approximate visemes, not measured phoneme boundaries. Each line has a verb or fallback cue, with 28 gesture choices and an eight-second start-to-start cooldown. Contact shadows are drawn in stage coordinates. They are not a physics simulation.
+
+Special Elite sets the notices, Bowlby One stamps ticks and the rap, Caveat carries the bridge. Rejected Bangers for the final edit because the lowercase reads like capitals. See FONTS.md. Original cut letters use hand-coded grids with skewed cell edges. L025 hides its karaoke tags for the rest. The drum dropout takes visual priority over the trailing rap syllable. From 149 to 160 seconds the cards clear, the room freezes and only the crown and its shadow travel. The audio is continuous. The paper theatre keeps slow movement with a live mouth. The final card arrives at 223.3 and the closing stamp at 224.55.
+
+S002–S009 now have 23 shots. The 18 scene boundaries, including the two uncut holds, stay fixed. 33 shots overall. Ten duration warnings remain, listed above. The 12 Hz wobble moves the whole ink layer. Grain stays fixed, so it does not shimmer during the dropout.
+
+## V2 · reproducing the edit
+
+Run from the checkout root with Pillow and PyYAML for planning, numpy for review, system Python with Pycairo for drawing, FFmpeg with libass, AAC and libx264. Keep a separate output directory for each profile and width.
+
+```sh
+python -m scripts.typeplan
+python -m scripts.check_cards
+/usr/bin/python3 -m scripts.golden
+/usr/bin/python3 -m scripts.v2 /tmp/preview --scene S010 --audio /tmp/pendulum.wav
+/usr/bin/python3 -m scripts.v2 /tmp/low --audio /tmp/pendulum.wav
+/usr/bin/python3 -m scripts.v2 /tmp/hd --audio /tmp/pendulum.wav --width 1920 --scene S001 S010 S016
+/usr/bin/python3 -m scripts.v2 /tmp/hd --audio /tmp/pendulum.wav --width 1920
+python -m scripts.review builds/pendulum/blender_job.json /tmp/hd --audio /tmp/pendulum.wav
+```
+
+One scene gives preview.mp4 with the corresponding audio. Multiple named scenes give silent benchmark chunks. Omit --scene for a complete master. Choose --profile 9x16 --width 1080 for a vertical preview. Each scene writes four decoded frames into a JPEG sheet. progress.json tracks finished scenes. Repeating the command checks cached MP4 digests. The v2 stream cache isolates shot and envelope changes. Renderer or subtitle edits invalidate the batch. Keep scripts.film for individual PNG sequences.
+
+I chose raw Cairo frames streamed straight into FFmpeg to avoid storing 6,780 HD PNGs. Inspected midpoints of all shots and contact sheets from the encoded proxy. Tightened the dropout to avoid early falling tallies and stopped arm movement. The first preview mux rejected d=.2, corrected to 0.2. The first full join reported 6,780 frames but lasted only 225.433333 seconds because FFmpeg inferred short durations at scene joins. Specifying each scene duration and checking every presentation timestamp fixed the drift without encoding new frames.

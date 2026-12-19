@@ -50,7 +50,8 @@ def main():
     parser.add_argument('--clips',action='store_true')
     args = parser.parse_args()
     job = json.loads(args.job.read_text())
-    chunks = json.loads((args.out/'chunks.json').read_text())
+    index = args.out/'chunks.json'
+    chunks = json.loads(index.read_text()) if index.exists() else {}
     video = args.out/'Pendulum.mp4'
     w,h = probe(video,job['frames'],job['fps'])
     audio = decode(video)
@@ -59,17 +60,17 @@ def main():
     print('shot | visible height | min head margin | audio r | process seconds/frame')
     for s in job['scenes']:
         name = s['id']
-        folder = Path(chunks[name])
-        bounds = json.loads((folder/'bounds.json').read_text())
+        folder = Path(chunks[name]) if chunks else args.out
+        bounds = json.loads((folder/('bounds.json' if chunks else name+'.bounds')).read_text())
         frames = s['end_frame'] - s['frame']
         if len(bounds) != frames:
             raise ValueError(name)
         if job['black_frame'] == s['end_frame']-1:
             bounds.pop()
-        height,margin = margins(bounds,w,h)
+        height,margin = margins([b for b in bounds if 'head' in b],w,h)
         start,end = [round((n-1)*48000/job['fps']) for n in (s['frame'],s['end_frame'])]
         correlation = sync(master[start:end],audio[start:end])
-        spf = json.loads((folder/'done.json').read_text())['seconds']/frames
+        spf = json.loads((folder/('done.json' if chunks else name+'.json')).read_text())['seconds']/frames
         print(f'{name} {height:.1%} {margin}px {correlation:.5f} {spf:.5f}')
         if margin <= 0 or not correlation > .98:
             failed.append(name)
