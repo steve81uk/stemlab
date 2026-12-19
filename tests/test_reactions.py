@@ -20,3 +20,12 @@ class TimingTests(unittest.TestCase):
         for t in claps:
             self.assertEqual(clap(t),1)
         self.assertEqual(clap(sum(claps)/2),0)
+
+    def test_audio_lag_sign_and_silence(self):
+        import numpy as np
+        from scripts.cut_sync import lag_samples
+        original=np.random.default_rng(13).normal(size=48000)
+        for shift in (-1600,0,1600):
+            self.assertEqual(lag_samples(original,np.roll(original,shift),4800),shift)
+        with self.assertRaises(ValueError):
+            lag_samples(original,np.zeros_like(original),4800)

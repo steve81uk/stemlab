@@ -235,3 +235,67 @@ S017 80.6% 90px 0.99855 0.13069
 S018 86.0% 42px 0.99668 0.09168
 last frame max gray 0
 ```
+
+## V4 · audience takes and the clock's reply
+
+Eleven deliberate looks toward the audience. The eyes lead the brow and muzzle. Each ear settles independently. The blue eye stays on the same screen side across reverses. Added contacts on the two claps and a lifted shoe ahead of the stomp. The clock grins, then grows hands on “both hands”. The final grin comes back in the warmer room. Near music stands separate the camera from the wide stage.
+
+The first proof had a row of nearly identical birds and the last ballot crossed the title. I staggered the folds, gave each bird its own height, and rerouted the last vote around the title to land at the stamp. A new pixel test found a single upper-letter overlap at frame 6613. Moved the S018 strip 50 stage units farther right. Checked the encoded word at 220 s. The first dropout test accidentally masked too little of the crown at frame 4472. Its top was at y=51 on the 320x180 stage. Adjusted the exclusion to y=48 and retested every held frame outside that corridor.
+
+Use /usr/bin/python3 -m scripts.stage_check for the upper lettering and frozen stage. At delivery resolution use python -m scripts.sightlines OUT WIDTH for lower cards and python -m scripts.cut_sync VIDEO MASTER for one-second waveform checks at each cut. The timing check searches ±100 ms. It measures soundtrack alignment, not phoneme accuracy. Mouth timing is still estimated within each word.
+
+Inspected contact sheets for all 18 scenes in both sizes. Proxy production took 129.097 s, HD 531.738 s, with some tests sharing CPU. Drive MD5 matched local files. App playback unverified.
+
+```
+Ran 53 tests in 21.266s
+OK
+13 golden frames matched, changed pixels in crown area: 395
+330 dropout frames stationary outside crown corridor
+778 upper lettering frames, 0 head overlaps
+Pendulum-v4-360p.mp4 41 shot windows, min/max lag in samples 0 0
+Pendulum-v4-1080p.mp4 41 shot windows, min/max lag in samples 0 0
+Pendulum.mp4 33574648 bytes 640 360 6780 30/1 aac 226.000000
+shot | visible height | min head margin | audio r | process seconds/frame
+S001 88.8% 14px 0.99814 0.02110
+S002 45.1% 97px 0.99669 0.02903
+S003 71.1% 34px 0.99793 0.02499
+S004 84.7% 24px 0.99730 0.02629
+S005 74.7% 74px 0.99748 0.02749
+S006 43.9% 100px 0.99808 0.03373
+S007 84.8% 24px 0.99749 0.02612
+S008 76.2% 11px 0.99740 0.03775
+S009 43.8% 100px 0.99799 0.02578
+S010 86.6% 24px 0.99836 0.05724
+S011 86.0% 14px 0.99830 0.03452
+S012 83.6% 37px 0.99824 0.05679
+S013 47.7% 92px 0.99696 0.09518
+S014 73.0% 77px 0.99790 0.06952
+S015 42.9% 106px 0.99854 0.04106
+S016 43.0% 105px 0.99870 0.02595
+S017 81.9% 30px 0.99855 0.04759
+S018 86.0% 14px 0.99668 0.03417
+last frame max gray 0
+640 3852 head/card checks, 0 intersections
+Pendulum.mp4 88341576 bytes 1920 1080 6780 30/1 aac 226.000000
+shot | visible height | min head margin | audio r | process seconds/frame
+S001 88.7% 42px 0.99814 0.12548
+S002 44.9% 292px 0.99669 0.18636
+S003 70.9% 104px 0.99793 0.13426
+S004 84.6% 73px 0.99730 0.17178
+S005 74.6% 224px 0.99748 0.13788
+S006 43.7% 300px 0.99808 0.16074
+S007 84.7% 74px 0.99749 0.11711
+S008 76.0% 34px 0.99740 0.12650
+S009 43.6% 300px 0.99799 0.19271
+S010 86.5% 73px 0.99836 0.12480
+S011 85.9% 44px 0.99830 0.18721
+S012 83.5% 113px 0.99824 0.16192
+S013 47.5% 278px 0.99696 0.21138
+S014 72.9% 231px 0.99790 0.18686
+S015 42.7% 319px 0.99854 0.14141
+S016 42.9% 317px 0.99870 0.18401
+S017 81.7% 90px 0.99855 0.12027
+S018 85.9% 42px 0.99668 0.08906
+last frame max gray 0
+1920 3852 head/card checks, 0 intersections
+```
