@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/stemlab/app/registry.py", line 131, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/workspace/stemlab/app/registry.py", line 117, in main
+    print(json.dumps(plan_install(reg, argv[1:]), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/stemlab/app/registry.py", line 60, in plan_install
+    raise KeyError(f'Unknown tool id: {tool_id}')
+KeyError: 'Unknown tool id: missing-tool'
+[
+  {
+    "id": "index-tts",
+    "manager": "manual",
+    "package": "",
+    "repo": "index-tts/index-tts",
+    "flag": null,
+    "consent": "required",
+    "requires_approval": true
+  }
+]
+Rejected: Unsafe package name for bad: 'x; rm -rf /'
+[
+  {
+    "id": "demucs",
+    "manager": "pip",
+    "package": "demucs",
+    "repo": "facebookresearch/demucs",
+    "flag": null,
+    "consent": null,
+    "requires_approval": true
+  },
+  {
+    "id": "whisperx",
+    "manager": "pip",
+    "package": "whisperx",
+    "repo": "m-bain/whisperX",
+    "flag": null,
+    "consent": null,
+    "requires_approval": true
+  }
+]

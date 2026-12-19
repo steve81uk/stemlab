@@ -1,0 +1,10 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender/4.3/extensions').
+Info: Saved "marionette.blend"
+Blender 4.3.2
+
+Blender quit
+frames 1 6780 fps 30 cameras 18 markers 68 sound strips 1 actions 1
+Blender 4.3.2
+Read blend: "/tmp/pendulum-run/projects/dda8ccb6e39945398b39aeb3ba4b076b/marionette.blend"
+
+Blender quit

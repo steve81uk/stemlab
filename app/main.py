@@ -76,6 +76,8 @@ async def separate(file: UploadFile = File(...)) -> dict:
                 if total > MAX_UPLOAD_MB * 1024 * 1024:
                     raise HTTPException(413, f"File exceeds {MAX_UPLOAD_MB} MB")
                 out.write(chunk)
+        if total == 0:
+            raise HTTPException(400, "Empty upload")
     except HTTPException:
         source.unlink(missing_ok=True)
         raise

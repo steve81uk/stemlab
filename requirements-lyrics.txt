@@ -1,3 +1,5 @@
-# Optional heavy extras for timed lyrics. Install only when needed.
-whisperx
+# Use an isolated environment. WhisperX requires NumPy 2, unlike the main app.
+# Tested on CPU with synthetic input. See builds/pendulum/README.md for VAD caveat.
+whisperx==3.7.0
+ctranslate2==4.6.0
 stable-ts

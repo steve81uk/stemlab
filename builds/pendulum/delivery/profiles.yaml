@@ -1,0 +1,32 @@
+# House edit limits in seconds. Margins are percentages of each dimension.
+profiles:
+  "16:9":
+    width: 1920
+    height: 1080
+    fps: 30
+    max_length_seconds: 226
+    safe_zone_percent: {top: 5, bottom: 10, left: 5, right: 5}
+    framing: full_frame
+  "9:16":
+    width: 1080
+    height: 1920
+    fps: 30
+    max_length_seconds: 60
+    safe_zone_percent: {top: 14, bottom: 35, left: 6, right: 6}
+    framing: track_eyes_and_crown
+  "1:1":
+    safe_zone_status: unverified placeholder
+    width: 1080
+    height: 1080
+    fps: 30
+    max_length_seconds: 60
+    safe_zone_percent: {top: 8, bottom: 14, left: 6, right: 6}
+    framing: centred_two_shot
+  "4:5":
+    safe_zone_status: unverified placeholder
+    width: 1080
+    height: 1350
+    fps: 30
+    max_length_seconds: 60
+    safe_zone_percent: {top: 14, bottom: 35, left: 6, right: 6}
+    framing: stack_faces_above_counter
