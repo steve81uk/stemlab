@@ -159,3 +159,21 @@ python -m scripts.review builds/pendulum/blender_job.json /tmp/hd --audio /tmp/p
 One scene gives preview.mp4 with the corresponding audio. Multiple named scenes give silent benchmark chunks. Omit --scene for a complete master. Choose --profile 9x16 --width 1080 for a vertical preview. Each scene writes four decoded frames into a JPEG sheet. progress.json tracks finished scenes. Repeating the command checks cached MP4 digests. The v2 stream cache isolates shot and envelope changes. Renderer or subtitle edits invalidate the batch. Keep scripts.film for individual PNG sequences.
 
 I chose raw Cairo frames streamed straight into FFmpeg to avoid storing 6,780 HD PNGs. Inspected midpoints of all shots and contact sheets from the encoded proxy. Tightened the dropout to avoid early falling tallies and stopped arm movement. The first preview mux rejected d=.2, corrected to 0.2. The first full join reported 6,780 frames but lasted only 225.433333 seconds because FFmpeg inferred short durations at scene joins. Specifying each scene duration and checking every presentation timestamp fixed the drift without encoding new frames.
+
+### V2 measurements
+
+Proxy 104.968 seconds plus 16.570 for the corrected join = 121.538 s (0.01793 wall seconds/frame), 36,423,424 bytes. V1 took 381.458 including encodes. Workloads and system contention differed.
+
+HD trial S001 315 frames 50.486 s, S010 156 frames 42.664 s, S016 864 frames 107.812 s. Concurrent wall 150.608 s for 1,335 frames projected 764.89 seconds. Reused those three scenes. Remaining run 436.638 s plus 10.825 s corrected join, total 598.071 s (0.08821 wall seconds/frame). The first HD job was already running when the mux fix landed. Both films used scripts.mux for final assembly. Both passed the 6,780 timestamp check. The original 133,692,864-byte HD file exceeded the Drive connector's 104,857,600-byte limit. A separate delivery encode used libx264 veryfast CRF 21 with 3150k maxrate, 5000k buffer, yuv420p, faststart and copied AAC. This extra encode is excluded from the render comparison.
+
+Full decode and review of the actual delivery files, 18 scene sheets inspected per size. The review measures silhouette before caption occlusion. The head stays at least 7 pixels inside the proxy, 20 pixels in HD. Wide S015 height 42.2% proxy and 42.1% HD. Audio correlation range 0.99668–0.99870. End frame max gray 0. Drive MD5 matched local copies. In-app playback unverified.
+
+```
+Pendulum.mp4 36423424 bytes 640 360 6780 30/1 aac 226.000000
+Pendulum.mp4 81342534 bytes 1920 1080 6780 30/1 aac 226.000000
+5 golden frames matched, changed pixels in crown area: 400
+Ran 47 tests in 21.815s
+OK
+```
+
+Next pass: turn the wall counter into a silent jury that votes on each tick. Let a paper bird steal the last vote and fold it into the closing stamp. Check silhouette contrast at the top of the paper stage before adding more detail.
