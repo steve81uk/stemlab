@@ -56,3 +56,14 @@ class TypeTests(unittest.TestCase):
                 for word in line['words']:
                     a,b,size=word['position'][name]
                     self.assertTrue(x<a<x+w and y<b<y+h and size>0)
+
+    def test_edit(self):
+        from app.storyboard import validate_storyboard,lint_storyboard
+        from scripts.rebuild import read
+        b,l=read('storyboard'),read('lyrics')
+        self.assertFalse(validate_storyboard(b,l))
+        self.assertEqual(sum(len(s.get('shots',[s])) for s in b['scenes']),33)
+        self.assertEqual(len(lint_storyboard(b,l)),10)
+        self.assertFalse(any(s.get('shots') for s in b['scenes'][14:16]))
+        b['scenes'][1]['shots'][0]['end']+=.1
+        self.assertTrue(validate_storyboard(b,l))

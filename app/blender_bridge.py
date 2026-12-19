@@ -26,6 +26,7 @@ def build_job(composition: dict[str, Any], lyrics: dict[str, Any], envelopes: di
             'id': meta.get('scene_id', clip['clip_id']), 'start': start, 'end': end,
             'frame': _frame(start, fps), 'end_frame': _frame(end, fps),
             'shot_type': meta.get('shot_type'), 'camera_note': meta.get('camera'),
+            **({'shots': meta['shots']} if meta.get('shots') else {}),
             'instrumental': meta.get('instrumental', False),
             **{key: meta.get(key) for key in ('look', 'director_id', 'reference_sheet')},
             **camera_plan(meta.get('shot_type'), meta.get('camera'), len(scenes), resolution[0]/resolution[1]),

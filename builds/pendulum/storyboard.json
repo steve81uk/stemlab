@@ -44,7 +44,24 @@
       "audio_event": "intro",
       "director_id": "symmetrist",
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
-      "reference_sheet": "1797451153284.jpg"
+      "reference_sheet": "1797451153284.jpg",
+      "shots": [
+        {
+          "start": 10.5,
+          "end": 16.3,
+          "focus": "establish"
+        },
+        {
+          "start": 16.3,
+          "end": 22.1,
+          "focus": "chair"
+        },
+        {
+          "start": 22.1,
+          "end": 27.8,
+          "focus": "line"
+        }
+      ]
     },
     {
       "id": "S003",
@@ -68,7 +85,24 @@
       "audio_event": "verse 1",
       "director_id": "symmetrist",
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
-      "reference_sheet": "1797449853188.jpg"
+      "reference_sheet": "1797449853188.jpg",
+      "shots": [
+        {
+          "start": 27.8,
+          "end": 32.4,
+          "focus": "sit"
+        },
+        {
+          "start": 32.4,
+          "end": 37,
+          "focus": "clock"
+        },
+        {
+          "start": 37,
+          "end": 41.6,
+          "focus": "offset"
+        }
+      ]
     },
     {
       "id": "S004",
@@ -91,7 +125,19 @@
       "audio_event": "verse 1",
       "director_id": "symmetrist",
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
-      "reference_sheet": "1797449918976.jpg"
+      "reference_sheet": "1797449918976.jpg",
+      "shots": [
+        {
+          "start": 41.6,
+          "end": 48.1,
+          "focus": "eyes"
+        },
+        {
+          "start": 48.1,
+          "end": 54.6,
+          "focus": "ear"
+        }
+      ]
     },
     {
       "id": "S005",
@@ -113,7 +159,24 @@
       "audio_event": "pre-chorus",
       "director_id": "symmetrist",
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
-      "reference_sheet": "1797449918976.jpg"
+      "reference_sheet": "1797449918976.jpg",
+      "shots": [
+        {
+          "start": 54.6,
+          "end": 59.6,
+          "focus": "ladder"
+        },
+        {
+          "start": 59.6,
+          "end": 64.6,
+          "focus": "paw"
+        },
+        {
+          "start": 64.6,
+          "end": 69.6,
+          "focus": "basket"
+        }
+      ]
     },
     {
       "id": "S006",
@@ -136,7 +199,24 @@
       "audio_event": "chorus 1",
       "director_id": "symmetrist",
       "look": "paper-cut wall counter against hyperreal-film",
-      "reference_sheet": "1797451153284.jpg"
+      "reference_sheet": "1797451153284.jpg",
+      "shots": [
+        {
+          "start": 69.6,
+          "end": 74.2,
+          "focus": "counter"
+        },
+        {
+          "start": 74.2,
+          "end": 78.8,
+          "focus": "group"
+        },
+        {
+          "start": 78.8,
+          "end": 83.4,
+          "focus": "bow"
+        }
+      ]
     },
     {
       "id": "S007",
@@ -155,7 +235,24 @@
       "director_id": "symmetrist",
       "look": "paper-cut wall counter against hyperreal-film",
       "reference_sheet": "1797449918976.jpg",
-      "instrumental": true
+      "instrumental": true,
+      "shots": [
+        {
+          "start": 83.4,
+          "end": 88,
+          "focus": "cutout"
+        },
+        {
+          "start": 88,
+          "end": 92.6,
+          "focus": "ticket"
+        },
+        {
+          "start": 92.6,
+          "end": 97.2,
+          "focus": "pocket"
+        }
+      ]
     },
     {
       "id": "S008",
@@ -186,7 +283,24 @@
       "audio_event": "verse 2",
       "director_id": "symmetrist",
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
-      "reference_sheet": "1797451153284.jpg"
+      "reference_sheet": "1797451153284.jpg",
+      "shots": [
+        {
+          "start": 97.2,
+          "end": 101.9,
+          "focus": "wobble"
+        },
+        {
+          "start": 101.9,
+          "end": 106.6,
+          "focus": "shim"
+        },
+        {
+          "start": 106.6,
+          "end": 111.3,
+          "focus": "inspect"
+        }
+      ]
     },
     {
       "id": "S009",
@@ -209,7 +323,24 @@
       "audio_event": "chorus 2",
       "director_id": "symmetrist",
       "look": "paper-cut wall counter against hyperreal-film",
-      "reference_sheet": "1797451153284.jpg"
+      "reference_sheet": "1797451153284.jpg",
+      "shots": [
+        {
+          "start": 111.3,
+          "end": 115.9,
+          "focus": "curl"
+        },
+        {
+          "start": 115.9,
+          "end": 120.6,
+          "focus": "catch"
+        },
+        {
+          "start": 120.6,
+          "end": 125.2,
+          "focus": "recoil"
+        }
+      ]
     },
     {
       "id": "S010",

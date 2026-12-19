@@ -60,6 +60,23 @@
       "end_frame": 835,
       "shot_type": "wide",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 10.5,
+          "end": 16.3,
+          "focus": "establish"
+        },
+        {
+          "start": 16.3,
+          "end": 22.1,
+          "focus": "chair"
+        },
+        {
+          "start": 22.1,
+          "end": 27.8,
+          "focus": "line"
+        }
+      ],
       "instrumental": false,
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
       "director_id": "symmetrist",
@@ -86,6 +103,23 @@
       "end_frame": 1249,
       "shot_type": "medium",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 27.8,
+          "end": 32.4,
+          "focus": "sit"
+        },
+        {
+          "start": 32.4,
+          "end": 37,
+          "focus": "clock"
+        },
+        {
+          "start": 37,
+          "end": 41.6,
+          "focus": "offset"
+        }
+      ],
       "instrumental": false,
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
       "director_id": "symmetrist",
@@ -112,6 +146,18 @@
       "end_frame": 1639,
       "shot_type": "close",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 41.6,
+          "end": 48.1,
+          "focus": "eyes"
+        },
+        {
+          "start": 48.1,
+          "end": 54.6,
+          "focus": "ear"
+        }
+      ],
       "instrumental": false,
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
       "director_id": "symmetrist",
@@ -138,6 +184,23 @@
       "end_frame": 2089,
       "shot_type": "medium close",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 54.6,
+          "end": 59.6,
+          "focus": "ladder"
+        },
+        {
+          "start": 59.6,
+          "end": 64.6,
+          "focus": "paw"
+        },
+        {
+          "start": 64.6,
+          "end": 69.6,
+          "focus": "basket"
+        }
+      ],
       "instrumental": false,
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
       "director_id": "symmetrist",
@@ -164,6 +227,23 @@
       "end_frame": 2503,
       "shot_type": "wide",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 69.6,
+          "end": 74.2,
+          "focus": "counter"
+        },
+        {
+          "start": 74.2,
+          "end": 78.8,
+          "focus": "group"
+        },
+        {
+          "start": 78.8,
+          "end": 83.4,
+          "focus": "bow"
+        }
+      ],
       "instrumental": false,
       "look": "paper-cut wall counter against hyperreal-film",
       "director_id": "symmetrist",
@@ -190,6 +270,23 @@
       "end_frame": 2917,
       "shot_type": "close",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 83.4,
+          "end": 88,
+          "focus": "cutout"
+        },
+        {
+          "start": 88,
+          "end": 92.6,
+          "focus": "ticket"
+        },
+        {
+          "start": 92.6,
+          "end": 97.2,
+          "focus": "pocket"
+        }
+      ],
       "instrumental": true,
       "look": "paper-cut wall counter against hyperreal-film",
       "director_id": "symmetrist",
@@ -216,6 +313,23 @@
       "end_frame": 3340,
       "shot_type": "medium",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 97.2,
+          "end": 101.9,
+          "focus": "wobble"
+        },
+        {
+          "start": 101.9,
+          "end": 106.6,
+          "focus": "shim"
+        },
+        {
+          "start": 106.6,
+          "end": 111.3,
+          "focus": "inspect"
+        }
+      ],
       "instrumental": false,
       "look": "hyperreal-film Wolfgang, saturday-cartoon pendulum",
       "director_id": "symmetrist",
@@ -242,6 +356,23 @@
       "end_frame": 3757,
       "shot_type": "wide",
       "camera_note": "centred, level lens",
+      "shots": [
+        {
+          "start": 111.3,
+          "end": 115.9,
+          "focus": "curl"
+        },
+        {
+          "start": 115.9,
+          "end": 120.6,
+          "focus": "catch"
+        },
+        {
+          "start": 120.6,
+          "end": 125.2,
+          "focus": "recoil"
+        }
+      ],
       "instrumental": false,
       "look": "paper-cut wall counter against hyperreal-film",
       "director_id": "symmetrist",

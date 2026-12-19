@@ -66,6 +66,13 @@ def validate_storyboard(storyboard: dict[str, Any], lyrics: dict[str, Any]) -> l
             if ref not in lines:
                 errors.append(f"{scene_id}: unknown lyric line ID {ref}")
 
+        cursor = start
+        for child in scene.get("shots", []):
+            if child["start"] != cursor or child["end"] <= cursor:
+                errors.append(f"{scene_id}: invalid child shot boundary")
+            cursor = child["end"]
+        if scene.get("shots") and cursor != end:
+            errors.append(f"{scene_id}: child shots do not cover parent")
         previous_end = max(previous_end, end)
 
     if abs(previous_end - duration) > TOLERANCE:
@@ -93,9 +100,10 @@ def lint_storyboard(storyboard: dict[str, Any], lyrics: dict[str, Any]) -> list[
         director = scene.get("director_id")
         if director in ranges:
             low, high = ranges[director]
-            duration = round(end - start, 6)
-            if not low <= duration <= high:
-                note = scene.get("duration_acknowledgement")
-                suffix = f" (acknowledged: {note})" if note else ""
-                warnings.append(f"{sid}: {duration:g}s outside {director} {low}–{high}s{suffix}")
+            for child in scene.get("shots") or [scene]:
+                duration = round(child["end"] - child["start"], 6)
+                if not low <= duration <= high:
+                    note = scene.get("duration_acknowledgement")
+                    suffix = f" (acknowledged: {note})" if note else ""
+                    warnings.append(f"{sid}: {duration:g}s outside {director} {low}–{high}s{suffix}")
     return warnings

@@ -27,6 +27,8 @@ def storyboard_to_composition(storyboard: dict[str, Any], lyrics: dict[str, Any]
     layers['background']['clips'].append(_clip('bg_001', 'color', 0.0, duration, color='#08090c'))
     for scene in storyboard.get('scenes', []):
         meta = {k: scene.get(k) for k in ('section', 'shot_type', 'camera', 'lighting', 'transition', 'audio_event')}
+        if scene.get('shots'):
+            meta['shots'] = scene['shots']
         meta.update(look=scene.get('look'), director_id=scene.get('director_id'),
                     reference_sheet=scene.get('reference_sheet'), instrumental=scene.get('instrumental') is True)
         meta.update(scene_id=scene['id'], lyric_line_ids=scene.get('lyric_line_ids', []))
