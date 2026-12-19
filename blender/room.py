@@ -105,12 +105,26 @@ def room(d,s,t,u,beat,palette,pan):
             count=8+int(u*40)
         if s>=17:
             count=int(48*(1-u)) if s==17 else 0
+        if s==16:
+            count=max(0,48-int(u*76))
         for k in range(count):
             x=517+(k%8)*34+(7 if k%8>=3 else 0)+(7 if k%8>=6 else 0)
             with d.at(x,100+(k//8)*49,(.24 if k%8==7 else -.06)+.05*sin(beat+k)):
                 d.box(INK,4,6,25,37,.68)
                 d.box(BONE,0,0,24,36)
-                d.line('bc4333',4,8,28,15,7)
+                if s in (6,9,17):
+                    # One juror casts a vote for each sung tick.
+                    yes=(k+d.tick)%3!=0
+                    d.box('214254' if yes else '9b302d',1,1,22,34)
+                    for eye in (7,17):
+                        d.oval(BONE,eye,10,3,4)
+                    if yes:
+                        d.line(BONE,3,5,23,10,29,19,17)
+                    else:
+                        d.line(BONE,3,6,19,18,30)
+                        d.line(BONE,3,6,30,18,19)
+                else:
+                    d.line('bc4333',4,8,28,15,7)
     if paper:
         for j in range(16):
             x=j*86

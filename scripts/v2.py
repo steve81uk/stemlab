@@ -46,7 +46,7 @@ def render(job, s, out, w, h, ass, fonts, version):
     cmd = ['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pixel_format','bgr0',
            '-video_size',f'{w}x{h}','-framerate','30','-i','pipe:0','-filter_threads','1',
            '-vf',vf,'-c:v','libx264','-threads','1','-pix_fmt','yuv420p','-preset','veryfast',
-           '-crf','19','-g','60',str(path)]
+           '-crf','20','-maxrate','3050k','-bufsize','4500k','-g','60',str(path)]
     bounds = []
     with sp.Popen(cmd,stdin=sp.PIPE) as enc:
         for n in range(s['frame'],s['end_frame']):

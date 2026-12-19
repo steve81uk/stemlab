@@ -18,6 +18,9 @@ GLYPHS = dict(zip('abcdefghijklmnopqrstuvwxyz',[
 def cut_letters(d,word,elapsed,rim,fan=False):
     letters=[c for c in word if c in GLYPHS]
     size=min(8,425/(6*max(1,len(letters))))
+    span=size*(len(letters)*6+4)
+    d.box(INK,640-span/2,49,span,90,.94)
+    d.box('ffcc72',640-span/2,49,4,90)
     with d.at(640,63,0,size):
         for i,ch in enumerate(letters):
             rise=min(1,max(0,elapsed*10-i*.10))
@@ -28,7 +31,7 @@ def cut_letters(d,word,elapsed,rim,fan=False):
             if fan:
                 angle+=(1-rise)*(i-len(letters)/2)*.21
             with d.at(x,(1-rise)*(34 if fan else 2),angle,1,rise):
-                for offset,col in ((.42,INK),(0,BONE if i%2 else rim)):
+                for offset,col in ((.42,INK),(0,BONE if i%2 else 'ffce7b')):
                     for j,row in enumerate(GLYPHS[ch]):
                         for k in range(5):
                             if row & (16>>k):

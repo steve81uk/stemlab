@@ -1,5 +1,5 @@
 """Wolfgang. Head and hand coordinates are local to individual articulated pivots."""
-from math import sin, cos, pi
+from math import sin, cos, pi, atan2
 from app.performance import POSES
 from ink import INK, BONE
 
@@ -74,13 +74,20 @@ def face(d, t, s, vocal, beat, gaze, rim, paper):
 
 
 def arm(d, shoulder, elbow, hand, rim, point):
+    # The upper arm follows the wrist with a smaller arc at the shoulder.
+    side=1 if shoulder[0]>0 else -1
+    lift=max(-24,min(29,(-hand[1]-72)*.32))
+    shoulder=(shoulder[0]+side*lift*.16,shoulder[1]-lift*.41)
+    elbow=(elbow[0]+.28*(hand[0]-elbow[0]),elbow[1]-lift)
     d.line(INK,41,*shoulder,*elbow)
     d.line(SUIT,33,*shoulder,*elbow)
     d.line(INK,34,*elbow,*hand)
     d.line('303b51',28,*elbow,*hand)
     d.line(rim,2,elbow[0]+10,elbow[1],hand[0]+10,hand[1],a=.8)
     d.oval(INK,hand[0]+3,hand[1]+7,17,11,.48)
-    with d.at(*hand):
+    roll=atan2(hand[1]-elbow[1],side*(hand[0]-elbow[0]))*.23*side
+    with d.at(*hand,roll):
+        d.box(WHITE,-13,6,26,8,edge=2)
         d.oval(WHITE,0,0,15,13,edge=3)
         if point:
             d.line(INK,13,1,-4,36,-12)
@@ -161,6 +168,14 @@ def wolf(d,s,t,u,beat,env,rim,paper=False):
             right=(134,-38)
         if s==8 and .25<u<.6:
             right=(134,-67)
+        prep=d.prep*(.28 if paper else 1)
+        if s not in (2,8,15):
+            left=(left[0]+8*prep,left[1]+10*prep)
+            right=(right[0]-18*prep,right[1]+16*prep)
+        if s==14:
+            catch=min(1,max(0,(t-145.6)*1.12))
+            right=(right[0]*(1-catch)+121*catch,right[1]*(1-catch)-98*catch)
+        d.paw=d.c.user_to_device(*right)
         arm(d,(-54,-124),(-81,-66),left,rim,False)
         arm(d,(55,-122),(87+32*reach,-65-23*reach),right,rim,name in ('point','count','conduct','cut') or s in (5,16))
         if s==7 and u<.63:

@@ -62,7 +62,19 @@ def performance(lines,t):
             weight *= .55+.45*max(0,1-abs(t-peak)/.41)
             for word in line['words']:
                 if word['start']<=t<word['end']:
-                    i=int(len(word['mouth'])*(t-word['start'])/(word['end']-word['start']))
-                    return line['gesture'],weight,word['mouth'][i]
+                    fraction = (t-word['start'])/(word['end']-word['start'])
+                    return line['gesture'],weight,articulation(word['mouth'], fraction)
             return line['gesture'],weight,'seal'
     return 'wait',0,'seal'
+
+
+def articulation(shapes, fraction):
+    """Prefer sustained vowel shapes to consonant transients within each Suno word."""
+    weights = {'seal': .85, 'bite': .75, 'teeth': .6, 'open': 2, 'round': 1.85, 'smile': 1.6}
+    durations = [weights[s] for s in shapes]
+    remaining = fraction * sum(durations)
+    for shape_name, duration in zip(shapes, durations):
+        remaining -= duration
+        if remaining < 0:
+            return shape_name
+    return shapes[-1]

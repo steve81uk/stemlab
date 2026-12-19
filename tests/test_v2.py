@@ -62,8 +62,8 @@ class TypeTests(unittest.TestCase):
         from scripts.rebuild import read
         b,l=read('storyboard'),read('lyrics')
         self.assertFalse(validate_storyboard(b,l))
-        self.assertEqual(sum(len(s.get('shots',[s])) for s in b['scenes']),33)
-        self.assertEqual(len(lint_storyboard(b,l)),10)
+        self.assertEqual(sum(len(s.get('shots',[s])) for s in b['scenes']),41)
+        self.assertEqual(len(lint_storyboard(b,l)),2)
         self.assertFalse(any(s.get('shots') for s in b['scenes'][14:16]))
         b['scenes'][1]['shots'][0]['end']+=.1
         self.assertTrue(validate_storyboard(b,l))
@@ -83,3 +83,21 @@ class TypeTests(unittest.TestCase):
         entries=playlist(scenes).splitlines()
         self.assertEqual(entries[1],'duration 10.500000')
         self.assertAlmostEqual(sum(float(row.split()[1]) for row in entries[1::2]),226)
+
+    def test_vowel_hold_and_closure(self):
+        from app.performance import articulation
+        sequence=['seal','open','teeth']
+        self.assertEqual([articulation(sequence,t) for t in (0,.3,.78,.99)],
+                         ['seal','open','open','teeth'])
+
+    def test_all_cuts_inside_original_scene_ranges(self):
+        from scripts.rebuild import read
+        scenes=read('blender_job')['scenes']
+        for s in scenes:
+            rows=s.get('shots') or [s]
+            self.assertEqual(rows[0]['start'],s['start'])
+            self.assertEqual(rows[-1]['end'],s['end'])
+            for a,b in zip(rows,rows[1:]):
+                self.assertEqual(a['end'],b['start'])
+                self.assertAlmostEqual(round(30*b['start']),30*b['start'])
+        self.assertEqual([s['id'] for s in scenes if not s.get('shots')],['S015','S016'])

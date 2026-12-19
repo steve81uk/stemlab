@@ -7,6 +7,7 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here), str(here.parent)]
 from app.performance import performance
+from verdict import appeal, penalty, ballot, bird, ease
 from lettering import cut_letters, closing
 LINES=json.loads((here.parent/'builds/pendulum/typography.json').read_text())['lines']
 from app.art import palette
@@ -27,6 +28,7 @@ def frame(job, shot, number, width, height):
     actual=t
     if actual>=223.3 and width>=height:
         closing(d,actual)
+        appeal(d,actual)
         return d
     if 149<=t<160:
         t=149
@@ -37,6 +39,11 @@ def frame(job, shot, number, width, height):
     beat=pi*t*138/60
     act,weight,d.mouth=performance(LINES,149 if t==149 else actual)
     d.pose=act,weight
+    # A small counter-move precedes each accent. Keep the rest locked.
+    d.prep = max((1-abs(t-line['accent']+.11)/.14 for line in LINES
+                  if abs(t-line['accent']+.11)<.14),default=0)
+    d.tick = sum(w['start']<=t for line in LINES for w in line['words']
+                 if w['word'].strip('.,!?')=='tick')
     env=job['envelopes']
     k=int(t*env['rate'])
     if s==16:
@@ -77,7 +84,7 @@ def frame(job, shot, number, width, height):
             y=350+375*scale
     # Background parallax and a reverse axis during the cross-examination.
     reverse=s in (5,8,12)
-    if cut==1:
+    if cut==1 and s not in (1,14,18):
         reverse=not reverse
     if reverse:
         d.c.translate(1280,0)
@@ -86,7 +93,7 @@ def frame(job, shot, number, width, height):
     with d.at(640,360,0,depth*(1+.16*cut)):
         with d.at(-640,-360):
             room(d,s,t,u,beat,colors,pan)
-    if s==1 and u<.8 and width>=height:
+    if s==1 and u<.53 and width>=height:
         with d.at(742,67):
             d.c.push_group()
             d.box(INK,-12,-30,464,113,.86)
@@ -94,7 +101,7 @@ def frame(job, shot, number, width, height):
             d.text('the absurdity bureau',rim,8,0,18)
             d.text('the pendulum leans',BONE,6,52,36)
             d.c.pop_group_to_source()
-            d.c.paint_with_alpha(min(1,10*u,10*(.8-u)))
+            d.c.paint_with_alpha(min(1,10*u,10*(.53-u)))
     if s in (6,9):
         # Paper dial turns a full revolution every eight eighth-notes.
         with d.at(1012,147,beat/4):
@@ -181,10 +188,13 @@ def frame(job, shot, number, width, height):
         for j in range(7):
             v=(u*1.5-j*.09)
             if 0<v<1:
-                with d.at(596+366*v,188+138*v-117*sin(pi*v)+j*12,.17,.56+v*.45):
-                    fold=9+29*sin(beat*.5+j)
-                    d.poly(BONE,-54,-fold,0,0,45,-15,12,16,-10,20,edge=2)
-                    d.poly('caa67a',-16,18,5,-fold,26,-fold-6,10,13,edge=2)
+                bx=596+366*v
+                by=216+116*v-96*sin(pi*v)+j*12
+                fold=ease(v*6)
+                if fold<1:
+                    ballot(d,bx,by,-.1,.48*(1-fold),'penalty')
+                if fold>.01:
+                    bird(d,bx,by,t+j,(.54+v*.46)*fold,fold)
     if s==3:
         mx-=150*min(1,3*u)
     if s==16:
@@ -199,7 +209,9 @@ def frame(job, shot, number, width, height):
             chair(d)
             if paper:
                 d.poly(BONE,45,-90,80,-90,350,0,270,0,edge=2)
-        my-=109*scale if not paper else 109*scale*min(1,max(0,(u-.4)/.5))
+        seat=1 if not paper else ease((u-.4)/.5)
+        my-=103*scale*seat
+        d.oval(INK,mx,my+2,57*scale,7*scale,.79*seat)
     else:
         d.box(INK,mx-168,my+9,338,270)
         d.box('77402f',mx-178,my+6,355,22,edge=4)
@@ -207,6 +219,8 @@ def frame(job, shot, number, width, height):
     d.oval(INK,mx,my+8,99*ms,10*ms,.72)
     with d.at(mx,my,.13*sin(beat) if s>=17 else 0,ms):
         king(d,s,t,u,beat,lamp)
+    if s==14:
+        issuer=d.c.user_to_device(mx,my-98*ms)
     if s==7 and cut==0:
         with d.at(760-116*u,439+260*u, .22-.51*u, .85):
             d.box(BONE,-67,-40,137,82,edge=4)
@@ -258,7 +272,8 @@ def frame(job, shot, number, width, height):
         if s>=17:
             cx,cy=mx+109,my+70
             d.box('4e2634',cx-11,my+27,22,26,edge=3)
-        d.oval(INK,cx,y if wide else cy+18,40,7,.55)
+        altitude=max(0,y-cy-12) if wide else 0
+        d.oval(INK,cx,y if wide else cy+18,35+altitude*.13,7,.68/(1+altitude*.028))
         with d.at(cx,cy,angle,.75 if wide else 1):
             crown(d)
     if s>=17:
@@ -269,12 +284,19 @@ def frame(job, shot, number, width, height):
     if reverse:
         d.c.scale(-1,1)
         d.c.translate(-1280,0)
-    if s>=16:
+    if s==14:
+        penalty(d,t,d.c.device_to_user(*issuer),d.c.device_to_user(*d.paw))
+    if s==18:
+        appeal(d,actual)
+    if s>=16 and actual<220.5:
         for line in LINES:
             if line['start']<=actual<line['end']:
                 for w in line['words']:
                     if w['start']<=actual<w['end']:
-                        cut_letters(d,w['word'],actual-w['start'],rim,s>=17)
+                        # Keep the paper strip on the opposite side of the face.
+                        shift=0 if portrait or s==16 else (-179 if reverse else 179)
+                        with d.at(shift,0):
+                            cut_letters(d,w['word'],actual-w['start'],rim,s>=17)
     # Darken the frame corners without closing down the actors.
     import cairo
     g=cairo.RadialGradient(640,345,265,640,345,752)
