@@ -46,10 +46,26 @@ class Shot:
     content_w: int | None = None
     kind: str = "normal"  # normal | flash | strobe
     tone: dict = field(default_factory=dict)
+    out_start: int | None = None  # output range after beat snapping (defaults to start/end)
+    out_end: int | None = None
 
     @property
     def frames(self) -> int:
         return self.end - self.start
+
+    @property
+    def out_frames(self) -> int:
+        return (self.out_end if self.out_end is not None else self.end) - (
+            self.out_start if self.out_start is not None else self.start)
+
+    def source_span(self) -> tuple[int, int]:
+        """Source frames that fill the output range: the same frames for a pure shift, else the overlap."""
+        oa = self.start if self.out_start is None else self.out_start
+        ob = self.end if self.out_end is None else self.out_end
+        if ob - oa == self.frames:
+            return self.start, self.end
+        a, b = max(self.start, oa), min(self.end, ob)
+        return (a, b) if b > a else (self.start, self.end)
 
 
 def shots_from_cuts(cuts_s: list[float], fps: float, total_frames: int) -> list[Shot]:
@@ -104,6 +120,44 @@ def tone_for(s: Shot, mono: bool = False) -> dict:
     gain = max(1.0, min(GAIN_MAX, (want - 16.0) / span))
     sat = 1.0 if mono or s.sat < 2.0 else max(1.0, min(1.25, 1.0 + (14.0 - s.sat) / 40.0))
     return {"black": round(black, 2), "gain": round(gain, 3), "sat": round(sat, 3)}
+
+
+def snap_to_beats(shots: list[Shot], beats_s: list[float], fps: float, *, max_frac: float = 0.45,
+                  min_frames: int = 6, pair_gap: int = 5) -> int:
+    """Move cuts onto the nearest beat. Total length is unchanged: one side of each moved cut is
+    trimmed, the other held slightly longer. Cuts a few frames apart (flash sandwiches) move together.
+    Strobe runs are left alone. Returns the number of cuts moved."""
+    if len(beats_s) < 2 or len(shots) < 2:
+        return 0
+    beat_f = sorted(round(b * fps) for b in beats_s)
+    period = (beat_f[-1] - beat_f[0]) / (len(beat_f) - 1)
+    bounds = [s.start for s in shots] + [shots[-1].end]
+    new = list(bounds)
+    moved, last_delta, last_orig = 0, 0, -10**9
+    for i in range(1, len(bounds) - 1):
+        a, b = shots[i - 1], shots[i]
+        e = bounds[i]
+        if a.kind == "strobe" or b.kind == "strobe":
+            last_orig = e
+            last_delta = 0
+            continue
+        if e - last_orig <= pair_gap:
+            delta = last_delta
+        else:
+            nearest = min(beat_f, key=lambda f: abs(f - e))
+            delta = nearest - e if abs(nearest - e) <= max_frac * period else 0
+        cand = e + delta
+        left = cand - new[i - 1]
+        right_len = bounds[i + 1] - cand
+        if delta and (left < min(min_frames, a.frames) or right_len < min(min_frames, b.frames)
+                      or left < 0.5 * a.frames or right_len < 0.5 * b.frames):
+            delta, cand = 0, e
+        new[i] = cand
+        moved += delta != 0
+        last_delta, last_orig = delta, e
+    for k, s in enumerate(shots):
+        s.out_start, s.out_end = new[k], new[k + 1]
+    return moved
 
 
 def merge_runs(shots: list[Shot]) -> list[Shot]:
@@ -195,7 +249,8 @@ ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420
 
 
 def render(src: Path, diag: dict, out: Path, *, out_size: tuple[int, int], fps_out: float | None = None,
-           mono: bool = False, pillar_fill: bool = False, workdir: Path | None = None) -> dict:
+           mono: bool = False, pillar_fill: bool = False, beats: list[float] | None = None,
+           workdir: Path | None = None) -> dict:
     if out.exists():
         raise FileExistsError(out)
     info = probe(src)
@@ -209,6 +264,7 @@ def render(src: Path, diag: dict, out: Path, *, out_size: tuple[int, int], fps_o
     for s in shots:
         s.tone = tone_for(s, mono)
     shots = merge_runs(shots)
+    snapped = snap_to_beats(shots, beats, fps) if beats else 0
     if pillar_fill:
         for s in shots:
             if s.kind == "normal":
@@ -224,11 +280,15 @@ def render(src: Path, diag: dict, out: Path, *, out_size: tuple[int, int], fps_o
         if seg.exists():
             continue
         vf = shot_filter(s, info["w"], info["h"], ow, oh, upscale=upscale)
+        sa, sb = s.source_span()
+        n_out = s.out_frames
+        if n_out > sb - sa:  # held longer to land the cut on the beat: stretch evenly
+            vf = f"setpts=PTS*{n_out / (sb - sa):.6f},fps={fps}," + vf
         if fps_out:
             vf += f",framerate=fps={fps_out}"
         tmp = seg.with_suffix(".tmp.mkv")
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{max(0.0, (s.start - 0.3) / fps):.6f}", "-i", str(src),
-                        "-frames:v", str(s.frames if not fps_out else round(s.frames * fps_out / fps)),
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{max(0.0, (sa - 0.3) / fps):.6f}", "-i", str(src),
+                        "-frames:v", str(n_out if not fps_out else round(n_out * fps_out / fps)),
                         "-filter_complex", f"[0:v]{vf}", "-an", *ENC, "-r", str(fps_out or fps), str(tmp)], check=True)
         tmp.rename(seg)
     (work / "list.txt").write_text("\n".join(listing) + "\n")
@@ -239,7 +299,7 @@ def render(src: Path, diag: dict, out: Path, *, out_size: tuple[int, int], fps_o
     want = info["frames"] if not fps_out else round(info["frames"] * fps_out / fps)
     return {"out": str(out), "shots": len(shots), "frames": got["frames"], "expected_frames": want,
             "kinds": {k: sum(1 for s in shots if s.kind == k) for k in ("normal", "flash", "strobe")},
-            "pillar_filled": sum(1 for s in shots if s.content_w and s.content_w < PILLAR_FRAC * info["w"])}
+            "cuts_snapped_to_beat": snapped, "pillar_filled": sum(1 for s in shots if s.content_w and s.content_w < PILLAR_FRAC * info["w"])}
 
 
 def cleanup(work: Path) -> None:

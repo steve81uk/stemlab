@@ -10,6 +10,7 @@ from app.remaster import (
     merge_runs,
     shot_filter,
     shots_from_cuts,
+    snap_to_beats,
     tone_for,
 )
 
@@ -44,6 +45,19 @@ class ShotPlanTests(unittest.TestCase):
         self.assertEqual(bright["gain"], 1.0)
         self.assertEqual(bright["sat"], 1.0)
         self.assertEqual(tone_for(Shot(0, 0, 10, sat=0.5), mono=True)["sat"], 1.0)
+
+    def test_snap_moves_cuts_onto_beats_and_keeps_length(self):
+        fps = 30
+        shots = shots_from_cuts([1.2, 2.1, 2.133, 4.0], fps, 180)  # 2.1|2.133 is a 1-frame flash
+        beats = [i * 0.5 for i in range(13)]  # 120 BPM, beat every 15 frames
+        moved = snap_to_beats(shots, beats, fps)
+        self.assertGreaterEqual(moved, 2)
+        self.assertEqual(sum(s.out_frames for s in shots), 180)
+        self.assertEqual(shots[0].out_end % 15, 0)  # 36 -> 30
+        self.assertEqual(shots[2].out_frames, 1)  # flash moved with its neighbour cut
+        self.assertEqual(shots[2].source_span(), (shots[2].start, shots[2].end))
+        for a, b in pairwise(shots):
+            self.assertEqual(a.out_end, b.out_start)
 
     def test_pillar_shot_gets_fill(self):
         s = Shot(0, 0, 10, content_w=1440)
