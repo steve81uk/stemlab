@@ -69,6 +69,37 @@ curl -X POST http://localhost:8000/api/mutate \
 
 Each result includes a WAV URL and a recipe containing the exact segment order and seed. A strength of `0` produces an unchanged render.
 
+## song.json: one analysis for every engine
+
+StemLab is the front of the music-video pipeline, so it writes the one file every engine reads instead of
+each engine analysing the audio again: `song.json`, schema `stemlab.song/1` ([schemas/song.schema.json](schemas/song.schema.json)).
+
+| Field | What it holds |
+|---|---|
+| `tempo`, `beats`, `downbeats` | BPM from a line fitted through every beat; downbeats where low-end attack and chord changes land |
+| `key` | tonic and mode (Albrecht–Shanahan profiles on the harmonic part, the bass breaks relative-key ties), with a confidence |
+| `sections` | bar-aligned sections from a novelty curve over the bar self-similarity matrix; repeats share a letter; per-section energy |
+| `frames.channels` | per-frame 0..1 `energy bright hue kick snare hats vocals drums bass melodic`, fast attack and slow release; `frames.estimated` lists stems that were estimated from the mix |
+| `onsets`, `lyrics` | drum and mix hits in seconds; lines and words from `lyrics.json` when there is one |
+
+```bash
+python -m app.song track.wav --stems data/outputs/<job>/htdemucs_6s/track --lyrics lyrics.json --out song.json
+# or, in the running app
+curl -X POST localhost:8000/api/projects/<id>/song -H 'content-type: application/json' -d '{"fps": 30}'
+curl localhost:8000/api/projects/<id>/song.json
+```
+
+**Song Scope** (`/song.html`) plays a track and draws its song.json live, one picture element per channel:
+kick is the core, snare throws bursts, hats spark the rim, bass is the wobbling body, vocals the outer ribbon,
+melodic the petals, chord colour the hue, and every beat and bar sends a ring. Lanes underneath show the whole
+song with sections; click to seek, or drop your own song.json and audio on the page.
+
+The demo it opens with is synthesised by [examples/make_demo_song.py](examples/make_demo_song.py), so its answer
+is known (120 BPM, A minor, a change every 8 bars, the verse repeated), and `tests/test_song.py` checks the analysis
+against that answer.
+
+![Song Scope](docs/song-scope.jpg)
+
 ## Roadmap
 
 - Mutation Deck browser UI with variation contact sheet.
