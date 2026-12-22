@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/steve81uk/stemlab/schemas/song.schema.json",
+  "title": "StemLab song.json (stemlab.song/1)",
+  "description": "One analysis of a track for every engine: grid, key, sections, per-frame 0..1 channels, onsets and lyrics. Order, range and length rules the schema cannot express are checked by app.song.validate_song.",
+  "type": "object",
+  "required": ["schema", "title", "source", "duration", "tempo", "key", "beats", "downbeats", "sections", "frames", "onsets", "stems"],
+  "properties": {
+    "schema": {"const": "stemlab.song/1"},
+    "title": {"type": "string"},
+    "source": {"type": "object", "required": ["file", "sha256"], "properties": {
+      "file": {"type": "string"},
+      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "duration": {"type": "number", "exclusiveMinimum": 0, "description": "seconds"},
+    "tempo": {"type": "object", "required": ["bpm", "meter"], "properties": {
+      "bpm": {"type": "number", "minimum": 0},
+      "meter": {"type": "integer", "minimum": 1}}},
+    "key": {"type": "object", "required": ["tonic", "mode", "name", "confidence"], "properties": {
+      "tonic": {"enum": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]},
+      "mode": {"enum": ["major", "minor"]},
+      "name": {"type": "string"},
+      "confidence": {"type": "number", "minimum": 0, "maximum": 1}}},
+    "beats": {"$ref": "#/$defs/times"},
+    "downbeats": {"$ref": "#/$defs/times"},
+    "sections": {"type": "array", "items": {"type": "object", "required": ["label", "start", "end", "energy"], "properties": {
+      "label": {"type": "string", "pattern": "^[A-Z]$", "description": "repeats share a letter"},
+      "start": {"type": "number", "minimum": 0},
+      "end": {"type": "number", "minimum": 0},
+      "energy": {"type": "number", "minimum": 0, "maximum": 1, "description": "loudness relative to the loudest section"}}}},
+    "frames": {"type": "object", "required": ["fps", "count", "estimated", "channels"], "properties": {
+      "fps": {"type": "number", "exclusiveMinimum": 0},
+      "count": {"type": "integer", "minimum": 1},
+      "estimated": {"type": "array", "items": {"enum": ["vocals", "drums", "bass", "melodic"]}, "description": "stem channels estimated from the mix because that stem was missing"},
+      "channels": {"type": "object",
+        "required": ["energy", "bright", "hue", "kick", "snare", "hats", "vocals", "drums", "bass", "melodic"],
+        "additionalProperties": {"$ref": "#/$defs/series"},
+        "properties": {
+          "energy": {"$ref": "#/$defs/series"}, "bright": {"$ref": "#/$defs/series"},
+          "hue": {"$ref": "#/$defs/series", "description": "dominant pitch class per beat as a position on the circle of fifths"},
+          "kick": {"$ref": "#/$defs/series"}, "snare": {"$ref": "#/$defs/series"}, "hats": {"$ref": "#/$defs/series"},
+          "vocals": {"$ref": "#/$defs/series"}, "drums": {"$ref": "#/$defs/series"},
+          "bass": {"$ref": "#/$defs/series"}, "melodic": {"$ref": "#/$defs/series"}}}}},
+    "onsets": {"type": "object", "required": ["drums", "mix"], "properties": {
+      "drums": {"$ref": "#/$defs/times"}, "mix": {"$ref": "#/$defs/times"}}},
+    "stems": {"type": "array", "items": {"type": "string"}},
+    "lyrics": {"type": "object", "required": ["lines"], "properties": {
+      "language": {"type": "string"},
+      "lines": {"type": "array", "items": {"type": "object", "required": ["id", "start", "end", "text"]}}}}
+  },
+  "$defs": {
+    "times": {"type": "array", "items": {"type": "number", "minimum": 0}},
+    "series": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}}
+  }
+}

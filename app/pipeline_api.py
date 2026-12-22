@@ -10,6 +10,7 @@ from app.composition import storyboard_to_composition, validate_composition
 from app.exports import to_srt, to_vtt
 from app.lyrics import align_with_whisperx, build_lyrics
 from app.presets import load_directors, load_styles
+from app.song import build_song, validate_song
 from app.storyboard import validate_lyrics, validate_storyboard
 
 router = APIRouter(prefix='/api')
@@ -30,6 +31,11 @@ class AlignIn(BaseModel):
     model: str = 'small'
     title: str = 'Untitled'
     overwrite: bool = False
+
+
+class SongIn(BaseModel):
+    fps: float = Field(default=30.0, gt=0, le=120)
+    title: str | None = None
 
 
 class CompositionIn(BaseModel):
@@ -141,3 +147,29 @@ def build_composition(pid: str, body: CompositionIn) -> dict:
         projects.save(pid, 'composition', comp)
         return comp
     return _guard(run)
+
+
+@router.post('/projects/{pid}/song')
+def build_song_json(pid: str, body: SongIn) -> dict:
+    """Analyse the project's upload (and its stems) into song.json, the file every engine reads."""
+    def run():
+        uploads = sorted((projects.DATA_DIR / 'uploads').glob(f'{projects.project_dir(pid, create=True).name}.*'))
+        if not uploads:
+            raise FileNotFoundError('No uploaded track for this project')
+        stems = projects.find_stems(pid)
+        stem_dir = (projects.DATA_DIR / next(iter(stems.values()))).parent if stems else None
+        song = build_song(uploads[0], stem_dir, projects.load(pid, 'lyrics'), body.fps, body.title)
+        errors = validate_song(song)
+        if errors:
+            raise HTTPException(422, {'errors': errors})
+        projects.save(pid, 'song', song)
+        return song
+    return _guard(run)
+
+
+@router.get('/projects/{pid}/song.json')
+def get_song_json(pid: str) -> dict:
+    song = _guard(lambda: projects.load(pid, 'song'))
+    if song is None:
+        raise HTTPException(404, 'No song.json yet; POST /api/projects/{pid}/song first')
+    return song
