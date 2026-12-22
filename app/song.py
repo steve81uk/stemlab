@@ -176,10 +176,12 @@ def find_sections(y: np.ndarray, beats: np.ndarray, duration: float, downbeats: 
             for lab, s in zip(labels, sections)]
 
 
-def hue_per_beat(harmonic: np.ndarray, beats: np.ndarray, n: int, fps: float) -> list[float]:
-    """Dominant pitch class per beat as a position on the circle of fifths (0..1): chord colour."""
-    import librosa
-    chroma = librosa.feature.chroma_cqt(y=harmonic, sr=SR, hop_length=HOP)
+def hue_per_beat(chroma: np.ndarray, beats: np.ndarray, n: int, fps: float) -> list[float]:
+    """Dominant pitch class per beat as a position on the circle of fifths (0..1): chord colour.
+
+    `chroma` is the chroma of the harmonic mix that build_song already computed for the key and the
+    downbeats, so it is calculated once and shared.
+    """
     tf = np.arange(chroma.shape[1]) * HOP / SR
     fifths = [(i * 7) % 12 for i in range(12)]
     hue = np.zeros(n)
@@ -233,7 +235,7 @@ def build_song(audio: Path, stems_dir: Path | None = None, lyrics: dict | None =
     estimated: list[str] = []
     ch['energy'] = _channel(_rms(y), n, fps, 0.4, 1.5)
     ch['bright'] = _channel(librosa.feature.spectral_centroid(y=y, sr=SR, hop_length=HOP)[0], n, fps, 0.3, 1.0)
-    ch['hue'] = hue_per_beat(harmonic_mix, beats, n, fps)
+    ch['hue'] = hue_per_beat(chroma, beats, n, fps)
     drum_src = loaded.get('drums', y)
     ch['kick'] = _channel(_band_onset(drum_src, 30, 150), n, fps, 0.01, 0.18)
     ch['snare'] = _channel(_band_onset(drum_src, 150, 2500), n, fps, 0.01, 0.15)
