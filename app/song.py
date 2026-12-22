@@ -207,6 +207,20 @@ def tempo_from_beats(beats: np.ndarray, fallback: float) -> float:
     return round(60.0 / float(slope), 2)
 
 
+def metrical_level(mix_bpm: float, kick: np.ndarray) -> float:
+    """Pick the tempo level the kick drum is playing. On a whole mix, librosa's tracker can lock onto a
+    neighbouring level: double, or a 3:4, 2:3 or 4:5 pulse that 16th hats and arpeggios invite. The low band
+    (30 to 150 Hz) carries far less of that, so when it has a clear pulse and disagrees, the kick wins. A kick
+    that is faint or has no clear pulse (ambient, spoken word) leaves the mix's reading alone."""
+    import librosa
+    if kick.size < 8 or float(np.median(kick)) <= 0 or float(np.percentile(kick, 99)) < 4 * float(np.median(kick)):
+        return mix_bpm
+    kick_bpm = float(librosa.feature.tempo(onset_envelope=kick, sr=SR, hop_length=HOP)[0])
+    if not 60 <= kick_bpm <= 200 or abs(kick_bpm / mix_bpm - 1) < 0.04:
+        return mix_bpm
+    return kick_bpm
+
+
 def find_stems(stems_dir: Path | None) -> dict[str, Path]:
     if not stems_dir:
         return {}
@@ -221,8 +235,11 @@ def build_song(audio: Path, stems_dir: Path | None = None, lyrics: dict | None =
     duration = round(len(y) / SR, 3)
     n = max(1, int(round(duration * fps)))
     tempo, beat_frames = librosa.beat.beat_track(y=y, sr=SR, hop_length=HOP)
-    beats = librosa.frames_to_time(beat_frames, sr=SR, hop_length=HOP)
     kick = _band_onset(y, 30, 150)
+    level = metrical_level(float(np.atleast_1d(tempo)[0]), kick)
+    if level != float(np.atleast_1d(tempo)[0]):   # same tracker and onsets, held to the kick's level
+        tempo, beat_frames = librosa.beat.beat_track(y=y, sr=SR, hop_length=HOP, bpm=level)
+    beats = librosa.frames_to_time(beat_frames, sr=SR, hop_length=HOP)
     harmonic_mix = librosa.effects.harmonic(y)  # drums smear noise across every pitch class
     chroma = librosa.feature.chroma_cqt(y=harmonic_mix, sr=SR, hop_length=HOP)
     downbeats = downbeats_from(beats, kick, chroma)
