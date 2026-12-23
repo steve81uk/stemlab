@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'examples'))
 
-from app.song import CHANNELS, SCHEMA, build_song, estimate_key, tempo_from_beats, validate_song  # noqa: E402
+from app.song import (CHANNELS, HOP, SCHEMA, SR, build_song, estimate_key, metrical_level,  # noqa: E402
+                      tempo_from_beats, validate_song)
 from make_demo_song import BEAT, PLAN, build  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -101,3 +102,24 @@ class PartsTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class MetricalLevelTests(unittest.TestCase):
+    """A whole-mix tracker that locks onto double or a 3:4 pulse is put back on the kick's level."""
+
+    @staticmethod
+    def kick_envelope(bpm: float, seconds: float = 40.0) -> np.ndarray:
+        fps = SR / HOP
+        env = np.full(int(seconds * fps), 0.1)
+        for t in np.arange(0, seconds, 60.0 / bpm):
+            env[int(t * fps)] = 5.0
+        return env
+
+    def test_kick_corrects_double_and_dotted_readings(self):
+        kick = self.kick_envelope(86)
+        for wrong in (172.0, 86 * 4 / 3, 86 * 2 / 3):
+            self.assertAlmostEqual(metrical_level(wrong, kick), 86, delta=2.5)
+
+    def test_agreeing_or_faint_kick_changes_nothing(self):
+        self.assertEqual(metrical_level(87.0, self.kick_envelope(86)), 87.0)
+        self.assertEqual(metrical_level(172.0, np.full(2000, 0.3)), 172.0)
