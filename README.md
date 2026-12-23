@@ -4,7 +4,17 @@ A local-first visual stem separation and music analysis studio. Drop in a track,
 
 ![status](https://img.shields.io/badge/status-MVP-c8ff3d)
 
-## Run it
+## Phone-only Quick Start with GitHub Codespaces
+
+1. Sign in to GitHub in your phone browser and [create a StemLab codespace](https://codespaces.new/steve81uk/stemlab). Tap **Create codespace**. If the editor controls are hidden, request the desktop site and rotate your phone sideways.
+2. Wait for setup to finish. The first build installs FFmpeg, libsndfile and Python dependencies, including CPU PyTorch. This can take several minutes.
+3. In the editor menu, choose **Terminal → New Terminal**, enter `make dev` and leave it running.
+4. Tap **Open in Browser** when prompted. Alternatively, open **Ports** beside the terminal and tap the forwarded address for **8000**. Keep the port private.
+5. Choose a track from your phone. The first separation downloads the model. Audio is processed and stored in the codespace. Download any stems you want to keep before deleting it.
+
+To check Python syntax and the health endpoint, run `make test` in a second terminal while the server is running. When finished, [stop your codespace](https://github.com/codespaces) from its **…** menu to save compute time.
+
+## Run locally with Docker (or `make docker` from the repo)
 
 You only need Docker.
 
